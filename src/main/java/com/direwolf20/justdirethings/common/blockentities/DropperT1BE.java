@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
 
 import java.util.ArrayList;
 import java.util.List;

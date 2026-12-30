@@ -1,8 +1,9 @@
 package com.direwolf20.justdirethings.setup;
 
+import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.common.items.interfaces.Ability;
 import com.mojang.logging.LogUtils;
-import net.neoforged.fml.ModContainer;
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.slf4j.Logger;
@@ -109,17 +110,17 @@ public class Config {
     public static ModConfigSpec.ConfigValue<List<? extends String>> TIME_CRYSTAL_STAGE2_DIMENSIONS;
     public static ModConfigSpec.ConfigValue<List<? extends String>> TIME_CRYSTAL_STAGE3_DIMENSIONS;
 
-    public static void register(ModContainer container) {
-        registerServerConfigs(container);
-        registerClientConfigs(container);
+    public static void register() {
+        registerServerConfigs();
+        registerClientConfigs();
     }
 
-    private static void registerClientConfigs(ModContainer container) {
+    private static void registerClientConfigs() {
         overlayConfig();
-        container.registerConfig(ModConfig.Type.CLIENT, CLIENT_BUILDER.build());
+        ConfigRegistry.INSTANCE.register(JustDireThings.MODID, ModConfig.Type.CLIENT, CLIENT_BUILDER.build());
     }
 
-    private static void registerServerConfigs(ModContainer container) {
+    private static void registerServerConfigs() {
         gooConfig();
         generalConfig();
         abilityConfigs();
@@ -135,7 +136,7 @@ public class Config {
         playerAccessorConfig();
         timeCrystalConfig();
         SERVER_CONFIG = SERVER_BUILDER.build();
-        container.registerConfig(ModConfig.Type.SERVER, SERVER_BUILDER.build());
+        ConfigRegistry.INSTANCE.register(JustDireThings.MODID, ModConfig.Type.SERVER, SERVER_CONFIG);
     }
 
     private static void overlayConfig() {

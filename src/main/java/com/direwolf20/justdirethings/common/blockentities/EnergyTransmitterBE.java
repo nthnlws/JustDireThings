@@ -27,11 +27,11 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.capabilities.BlockCapabilityCache;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.energy.EnergyHandler;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -360,7 +360,7 @@ public class EnergyTransmitterBE extends BaseMachineBE implements RedstoneContro
 
                     boolean foundAcceptableSide = false;
                     for (Direction direction : Direction.values()) {
-                        var cap = level.getCapability(Capabilities.Energy.BLOCK, blockPos, direction);
+                        var cap = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getBlockCapability(Capabilities.Energy.BLOCK, level, blockPos, null, null, direction);
                         if (cap != null) {
                             // Simulate a 1-unit insert to check if the target can receive energy.
                             try (Transaction tx = Transaction.openRoot()) {
@@ -374,7 +374,7 @@ public class EnergyTransmitterBE extends BaseMachineBE implements RedstoneContro
                     if (!foundAcceptableSide)
                         return;
 
-                    ItemStack blockItemStack = blockState.getCloneItemStack(blockPos, level, false, getUsefulFakePlayer((ServerLevel) level));
+                    ItemStack blockItemStack = blockState.getCloneItemStack(level, blockPos, false);
                     if (!isStackValidFilter(blockItemStack)) return;
 
                     if (blockState.getBlock() instanceof EnergyTransmitter)

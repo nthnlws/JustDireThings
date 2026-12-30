@@ -20,7 +20,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.FuelValues;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -69,7 +69,7 @@ public class FuelCanisterScreen extends AbstractContainerScreen<FuelCanisterCont
         if (this.menu.getCarried().isEmpty() && this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
             ItemStack itemstack = this.hoveredSlot.getItem();
             FuelValues fuelValues = minecraft != null && minecraft.level != null ? minecraft.level.fuelValues() : null;
-            int fuelPerPiece = fuelValues != null ? itemstack.getBurnTime(RecipeType.SMELTING, fuelValues) : 0;
+            int fuelPerPiece = fuelValues != null ? fuelValues.burnDuration(itemstack) : 0;
             List<Component> tooltip = new ArrayList<>(this.getTooltipFromContainerItem(itemstack));
             if (container.handler.isValid(0, ItemResource.of(itemstack))) {
                 if (Minecraft.getInstance().hasShiftDown()) {
@@ -84,7 +84,7 @@ public class FuelCanisterScreen extends AbstractContainerScreen<FuelCanisterCont
                             MagicHelpers.formatted((float) (fuelPerPiece * itemstack.getCount()) / 200)).withStyle(ChatFormatting.AQUA));
                 }
             }
-            graphics.setTooltipForNextFrame(this.font, tooltip, itemstack.getTooltipImage(), itemstack, mouseX, mouseY);
+            graphics.setTooltipForNextFrame(this.font, tooltip, itemstack.getTooltipImage(), mouseX, mouseY);
         }
     }
 
@@ -92,7 +92,7 @@ public class FuelCanisterScreen extends AbstractContainerScreen<FuelCanisterCont
     protected void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
         super.extractSlot(graphics, slot, mouseX, mouseY);
         if (!slot.getItem().isEmpty()
-                && !container.handler.isValid(slot.getSlotIndex(), ItemResource.of(slot.getItem()))) {
+                && !container.handler.isValid(slot.getContainerSlot(), ItemResource.of(slot.getItem()))) {
             graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, INVALID_SLOT_TINT_ARGB);
         }
     }
@@ -120,7 +120,7 @@ public class FuelCanisterScreen extends AbstractContainerScreen<FuelCanisterCont
     @Override
     public boolean keyPressed(KeyEvent event) {
         InputConstants.Key mouseKey = InputConstants.getKey(event);
-        if (event.key() == 256 || minecraft.options.keyInventory.isActiveAndMatches(mouseKey)) {
+        if (event.key() == 256 || net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(minecraft.options.keyInventory).equals(mouseKey)) {
             onClose();
             return true;
         }

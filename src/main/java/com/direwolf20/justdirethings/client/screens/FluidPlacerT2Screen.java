@@ -7,7 +7,7 @@ import com.direwolf20.justdirethings.common.containers.FluidPlacerT2Container;
 import com.direwolf20.justdirethings.common.network.data.DirectionSettingPayload;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 public class FluidPlacerT2Screen extends BaseMachineScreen<FluidPlacerT2Container> {
     public FluidPlacerT2Screen(FluidPlacerT2Container container, Inventory inv, Component name) {

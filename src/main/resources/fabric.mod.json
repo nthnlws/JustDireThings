@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "${mod_authors}"
+  ],
+  "contact": {
+    "sources": "https://github.com/nthnlws/JustDireThings"
+  },
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.direwolf20.justdirethings.JustDireThings"
+    ],
+    "client": [
+      "com.direwolf20.justdirethings.setup.ClientSetup"
+    ],
+    "jei_mod_plugin": [
+      "com.direwolf20.justdirethings.client.jei.JEIntegration"
+    ]
+  },
+  "mixins": [
+    "mixins.justdirethings.json"
+  ],
+  "accessWidener": "justdirethings.accesswidener",
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "${minecraft_version_range}",
+    "java": ">=25",
+    "fabric-api": "*",
+    "forgeconfigapiport": "*"
+  },
+  "suggests": {
+    "jei": "*",
+    "patchouli": "*"
+  },
+  "custom": {
+    "loom:injected_interfaces": {
+      "net/minecraft/world/level/block/entity/BlockEntity": [
+        "com/direwolf20/justdirethings/compat/attachments/IAttachmentHolder"
+      ],
+      "net/minecraft/world/entity/Entity": [
+        "com/direwolf20/justdirethings/compat/attachments/IAttachmentHolder"
+      ]
+    }
+  }
+}

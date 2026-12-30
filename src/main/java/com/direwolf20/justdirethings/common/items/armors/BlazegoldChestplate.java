@@ -16,8 +16,7 @@ public class BlazegoldChestplate extends BaseChestplate {
         registerAbility(Ability.EXTINGUISH, new AbilityParams(1, 1, 1, 1, 0, 200));
     }
 
-    @Override
-    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
+        public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
         if (canUseAbility(stack, Ability.LAVAREPAIR))
             return Helpers.doLavaRepair(stack, entity);
         return false;

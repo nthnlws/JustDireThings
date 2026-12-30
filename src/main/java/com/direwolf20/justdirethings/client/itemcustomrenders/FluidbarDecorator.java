@@ -5,7 +5,7 @@ import com.direwolf20.justdirethings.common.items.interfaces.PoweredItem;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.IItemDecorator;
+import com.direwolf20.justdirethings.compat.client.IItemDecorator;
 
 public class FluidbarDecorator implements IItemDecorator {
     @Override

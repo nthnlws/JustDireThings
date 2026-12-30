@@ -6,7 +6,7 @@ import com.direwolf20.justdirethings.common.network.data.FilterSettingPayload;
 import com.direwolf20.justdirethings.util.interfacehelpers.FilterData;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.direwolf20.justdirethings.compat.network.IPayloadContext;
 
 public class FilterSettingPacket {
     public static final FilterSettingPacket INSTANCE = new FilterSettingPacket();

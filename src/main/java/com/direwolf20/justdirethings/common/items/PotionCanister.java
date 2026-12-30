@@ -27,7 +27,7 @@ public class PotionCanister extends Item {
         ItemStack itemstack = player.getItemInHand(hand);
         if (level.isClientSide()) return InteractionResult.PASS;
 
-        player.openMenu(new SimpleMenuProvider(
+        com.direwolf20.justdirethings.compat.common.MenuHelper.openMenu((net.minecraft.server.level.ServerPlayer) player, new SimpleMenuProvider(
                 (windowId, playerInventory, playerEntity) -> new PotionCanisterContainer(windowId, playerInventory, player, itemstack), Component.translatable("")), (buf -> {
             ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, itemstack);
         }));
@@ -38,7 +38,7 @@ public class PotionCanister extends Item {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
-        Level level = context.level();
+        Level level = com.direwolf20.justdirethings.compat.common.TooltipHelper.level(context);
         if (level == null) {
             return;
         }
@@ -56,15 +56,15 @@ public class PotionCanister extends Item {
     }
 
     public static PotionContents getPotionContents(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+        return itemStack.getOrDefault(JustDireDataComponents.POTION_CONTENTS.get(), PotionContents.EMPTY);
     }
 
     public static void setPotionContents(ItemStack itemStack, PotionContents potionContents) {
-        itemStack.set(JustDireDataComponents.POTION_CONTENTS, potionContents);
+        itemStack.set(JustDireDataComponents.POTION_CONTENTS.get(), potionContents);
     }
 
     public static int getPotionAmount(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.POTION_AMOUNT, 0);
+        return itemStack.getOrDefault(JustDireDataComponents.POTION_AMOUNT.get(), 0);
     }
 
     public static void addPotionAmount(ItemStack itemStack, int amt) {
@@ -72,7 +72,7 @@ public class PotionCanister extends Item {
     }
 
     public static void setPotionAmount(ItemStack itemStack, int amt) {
-        itemStack.set(JustDireDataComponents.POTION_AMOUNT, Math.max(0, Math.min(getMaxMB(), amt)));
+        itemStack.set(JustDireDataComponents.POTION_AMOUNT.get(), Math.max(0, Math.min(getMaxMB(), amt)));
         if (getPotionAmount(itemStack) == 0)
             setPotionContents(itemStack, PotionContents.EMPTY);
     }

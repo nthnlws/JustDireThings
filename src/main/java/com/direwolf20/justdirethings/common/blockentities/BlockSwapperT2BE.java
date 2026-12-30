@@ -148,7 +148,7 @@ public class BlockSwapperT2BE extends BlockSwapperT1BE implements PoweredMachine
             return false;
         BlockState blockState = serverLevel.getBlockState(blockPos);
         if (blockState.isAir()) return true; //Don't need to filter AIR either way
-        ItemStack blockItemStack = blockState.getCloneItemStack(blockPos, serverLevel, false, getUsefulFakePlayer(serverLevel));
+        ItemStack blockItemStack = blockState.getCloneItemStack(serverLevel, blockPos, false);
         return isStackValidFilter(blockItemStack);
     }
 

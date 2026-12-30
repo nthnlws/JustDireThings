@@ -55,7 +55,7 @@ public final class RainbowFluidSpriteSource implements SpriteSource {
     private static @Nullable SpriteContents loadTinted(SpriteResourceLoader loader,
                                                        Identifier id,
                                                        Resource res) {
-        return loader.loadSprite(id, res, RainbowFluidSpriteContents::new);
+        return loader.loadSprite(id, res);
     }
 
     @Override

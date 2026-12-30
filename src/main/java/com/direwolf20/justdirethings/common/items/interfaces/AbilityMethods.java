@@ -44,14 +44,14 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.entity.PartEntity;
-import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.common.CommonHooks;
+import com.direwolf20.justdirethings.compat.common.Tags;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
+import com.direwolf20.justdirethings.compat.common.EventHooks;
+
+import com.direwolf20.justdirethings.compat.network.PacketDistributor;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -214,8 +214,7 @@ public class AbilityMethods {
         if (player.blockActionRestricted(serverLevel, blockPos, type)) return false;
         if (!serverLevel.getWorldBorder().isWithinBounds(blockPos)) return false;
         if (player instanceof ServerPlayer sp) {
-            BreakBlockEvent ev = CommonHooks.fireBlockBreak(serverLevel, type, sp, blockPos, blockState);
-            if (ev.isCanceled()) return false;
+            if (CommonHooks.fireBlockBreak(serverLevel, type, sp, blockPos, blockState)) return false;
         }
         return true;
     }
@@ -516,7 +515,7 @@ public class AbilityMethods {
                         newMob.setHealth(newMob.getMaxHealth()); // Reset health to maximum
                         ((ServerLevel) level).addFreshEntityWithPassengers(newMob);
 
-                        if (!newMob.isAddedToLevel())
+                        if (newMob.isRemoved())
                             return false; //If it failed to add for some reason?
 
                         // Play effects
@@ -550,8 +549,8 @@ public class AbilityMethods {
                 return false;
 
             if (entity instanceof Mob mob) {
-                if (!itemStack.has(ENTITIYTYPE)) return false;
-                EntityType<?> newType = EntityType.byString(itemStack.get(ENTITIYTYPE)).orElse(null);
+                if (!itemStack.has(ENTITIYTYPE.get())) return false;
+                EntityType<?> newType = EntityType.byString(itemStack.get(ENTITIYTYPE.get())).orElse(null);
                 if (newType == null) return false;
 
                 // Spawn new mob at the same location
@@ -575,7 +574,7 @@ public class AbilityMethods {
                     newMob.setHealth(newMob.getMaxHealth()); // Reset health to maximum
                     ((ServerLevel) level).addFreshEntity(newMob);
 
-                    if (!newMob.isAddedToLevel())
+                    if (newMob.isRemoved())
                         return false; //If it failed to add for some reason?
 
                     // Play effects
@@ -736,8 +735,8 @@ public class AbilityMethods {
         if (level.isClientSide()) return false;
         int currentCooldown = ToggleableTool.getAnyCooldown(itemStack, Ability.EPICARROW);
         if (currentCooldown != -1) return false;
-        if (itemStack.getItem() instanceof ToggleableTool toggleableTool && toggleableTool.canUseAbilityAndDurability(itemStack, Ability.EPICARROW) && !itemStack.getOrDefault(JustDireDataComponents.EPIC_ARROW, false)) {
-            itemStack.set(JustDireDataComponents.EPIC_ARROW, true);
+        if (itemStack.getItem() instanceof ToggleableTool toggleableTool && toggleableTool.canUseAbilityAndDurability(itemStack, Ability.EPICARROW) && !itemStack.getOrDefault(JustDireDataComponents.EPIC_ARROW.get(), false)) {
+            itemStack.set(JustDireDataComponents.EPIC_ARROW.get(), true);
             Helpers.playSoundToAll(player, SoundEvents.EVOKER_PREPARE_SUMMON, 1F, 0.5F);
             Helpers.damageTool(itemStack, player, Ability.EPICARROW);
         }
@@ -752,17 +751,17 @@ public class AbilityMethods {
     }
 
     public static boolean isValidStompEntity(Entity entity) {
-        if (entity.isMultipartEntity())
+        if (entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)
             return false;
-        if (entity instanceof PartEntity<?>)
+        if (entity instanceof EnderDragonPart)
             return false;
         return true;
     }
 
     public static boolean isValidNOAIEntity(Entity entity) {
-        if (entity.isMultipartEntity())
+        if (entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)
             return false;
-        if (entity instanceof PartEntity<?>)
+        if (entity instanceof EnderDragonPart)
             return false;
         if (entity.getType().builtInRegistryHolder().is(ModTags.Entities.NO_AI_DENY))
             return false;
@@ -772,9 +771,9 @@ public class AbilityMethods {
     public static boolean isValidEarthquake(Entity entity) {
         if (!entity.onGround())
             return false;
-        if (entity.isMultipartEntity())
+        if (entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)
             return false;
-        if (entity instanceof PartEntity<?>)
+        if (entity instanceof EnderDragonPart)
             return false;
         if (entity.getType().builtInRegistryHolder().is(ModTags.Entities.NO_EARTHQUAKE))
             return false;
@@ -788,11 +787,11 @@ public class AbilityMethods {
     public static void addStupefyTarget(ItemStack itemStack, String entityUUID) {
         List<String> stupefyTargets = new ArrayList<>(getStupefyTargets(itemStack));
         stupefyTargets.add(entityUUID);
-        itemStack.set(JustDireDataComponents.STUPEFY_TARGETS, stupefyTargets);
+        itemStack.set(JustDireDataComponents.STUPEFY_TARGETS.get(), stupefyTargets);
     }
 
     public static void clearStupefyTargets(ItemStack itemStack) {
-        itemStack.set(JustDireDataComponents.STUPEFY_TARGETS, new ArrayList<>());
+        itemStack.set(JustDireDataComponents.STUPEFY_TARGETS.get(), new ArrayList<>());
     }
 
     private static EntityType<?> getRandomMobTypeByCategory(Level level, boolean peaceful) {

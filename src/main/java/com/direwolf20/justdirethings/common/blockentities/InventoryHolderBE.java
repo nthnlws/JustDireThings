@@ -11,9 +11,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemStacksResourceHandler;
 
 import java.util.ArrayList;
 import java.util.HashMap;

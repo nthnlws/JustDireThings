@@ -1,8 +1,8 @@
 package com.direwolf20.justdirethings.common.capabilities;
 
 import com.direwolf20.justdirethings.common.items.datacomponents.JustDireDataComponents;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.energy.ItemAccessEnergyHandler;
 
 public class EnergyStorageItemstack extends ItemAccessEnergyHandler {
 

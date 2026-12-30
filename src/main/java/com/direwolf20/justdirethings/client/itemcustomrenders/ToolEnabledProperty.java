@@ -14,7 +14,7 @@ public record ToolEnabledProperty() implements ConditionalItemModelProperty {
 
     @Override
     public boolean get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext displayContext) {
-        return stack.getOrDefault(JustDireDataComponents.TOOL_ENABLED, true);
+        return stack.getOrDefault(JustDireDataComponents.TOOL_ENABLED.get(), true);
     }
 
     @Override

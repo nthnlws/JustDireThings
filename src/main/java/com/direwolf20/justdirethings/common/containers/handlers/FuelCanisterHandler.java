@@ -6,8 +6,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.FuelValues;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemStacksResourceHandler;
 
 public class FuelCanisterHandler extends ItemStacksResourceHandler {
     public ItemStack stack;
@@ -53,7 +53,7 @@ public class FuelCanisterHandler extends ItemStacksResourceHandler {
         ItemStack probe = resource.toStack();
         if (probe.is(ModTags.Items.FUEL_CANISTER_DENY)) return false;
         if (resource.getItem().getCraftingRemainder() != null) return false;
-        return probe.getBurnTime(RecipeType.SMELTING, fuelValues) > 0;
+        return fuelValues.burnDuration(probe) > 0;
     }
 
     @Override

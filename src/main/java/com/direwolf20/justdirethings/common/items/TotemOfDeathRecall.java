@@ -50,7 +50,7 @@ public class TotemOfDeathRecall extends Item {
             if (usedDuration >= 20) {  // 60 ticks = 3 seconds
                 // Retrieve death location from NBT and teleport
                 if (!world.isClientSide()) {
-                    if (stack.has(JustDireDataComponents.BOUND_GLOBAL_VEC3)) {
+                    if (stack.has(JustDireDataComponents.BOUND_GLOBAL_VEC3.get())) {
                         NBTHelpers.GlobalVec3 globalPos = getBoundTo(stack);
                         if (globalPos == null) return false;
                         Vec3 position = globalPos.position();
@@ -77,19 +77,19 @@ public class TotemOfDeathRecall extends Item {
     }
 
     public static NBTHelpers.GlobalVec3 getBoundTo(ItemStack stack) {
-        if (stack.has(JustDireDataComponents.BOUND_GLOBAL_VEC3))
-            return stack.get(JustDireDataComponents.BOUND_GLOBAL_VEC3);
+        if (stack.has(JustDireDataComponents.BOUND_GLOBAL_VEC3.get()))
+            return stack.get(JustDireDataComponents.BOUND_GLOBAL_VEC3.get());
         return null;
     }
 
     public static void setBoundTo(ItemStack stack, NBTHelpers.GlobalVec3 globalPos) {
-        stack.set(JustDireDataComponents.BOUND_GLOBAL_VEC3, globalPos);
+        stack.set(JustDireDataComponents.BOUND_GLOBAL_VEC3.get(), globalPos);
     }
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
-        Level level = context.level();
+        Level level = com.direwolf20.justdirethings.compat.common.TooltipHelper.level(context);
         if (level == null) {
             return;
         }

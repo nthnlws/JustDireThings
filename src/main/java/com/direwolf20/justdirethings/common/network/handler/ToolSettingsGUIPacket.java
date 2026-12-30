@@ -5,7 +5,7 @@ import com.direwolf20.justdirethings.common.network.data.ToolSettingsGUIPayload;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.direwolf20.justdirethings.compat.network.IPayloadContext;
 
 public class ToolSettingsGUIPacket {
     public static final ToolSettingsGUIPacket INSTANCE = new ToolSettingsGUIPacket();

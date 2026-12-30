@@ -1,8 +1,8 @@
 package com.direwolf20.justdirethings.common.capabilities;
 
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
+import com.direwolf20.justdirethings.compat.fluids.FluidStack;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidResource;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidStacksResourceHandler;
 
 import java.util.function.Predicate;
 

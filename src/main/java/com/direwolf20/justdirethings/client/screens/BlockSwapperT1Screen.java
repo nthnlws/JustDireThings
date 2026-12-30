@@ -16,7 +16,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 public class BlockSwapperT1Screen extends BaseMachineScreen<BlockSwapperT1Container> {
     protected final Identifier ACTIVE = Identifier.fromNamespaceAndPath(JustDireThings.MODID, "textures/gui/buttons/active.png");

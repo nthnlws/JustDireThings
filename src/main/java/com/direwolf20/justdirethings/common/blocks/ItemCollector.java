@@ -108,7 +108,7 @@ public class ItemCollector extends BaseMachineBlock {
 
     @Override
     public void openMenu(Player player, BlockPos blockPos) {
-        player.openMenu(new SimpleMenuProvider(
+        com.direwolf20.justdirethings.compat.common.MenuHelper.openMenu((net.minecraft.server.level.ServerPlayer) player, new SimpleMenuProvider(
                 (windowId, playerInventory, playerEntity) -> new ItemCollectorContainer(windowId, playerInventory, blockPos), Component.translatable("")), (buf -> {
             buf.writeBlockPos(blockPos);
         }));

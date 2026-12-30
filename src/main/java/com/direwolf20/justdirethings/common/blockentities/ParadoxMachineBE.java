@@ -33,13 +33,13 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.entity.PartEntity;
-import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.common.Tags;
+import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
+import com.direwolf20.justdirethings.compat.common.EventHooks;
+import com.direwolf20.justdirethings.compat.network.PacketDistributor;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidResource;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -658,9 +658,9 @@ public class ParadoxMachineBE extends BaseMachineBE implements PoweredMachineBE,
     }
 
     public boolean isValidEntity(Entity entity) {
-        if (entity.isMultipartEntity())
+        if (entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)
             return false;
-        if (entity instanceof PartEntity<?>)
+        if (entity instanceof EnderDragonPart)
             return false;
         if (entity.getType().builtInRegistryHolder().is(Tags.EntityTypes.TELEPORTING_NOT_SUPPORTED))
             return false;
@@ -683,8 +683,7 @@ public class ParadoxMachineBE extends BaseMachineBE implements PoweredMachineBE,
         return listTag;
     }
 
-    @Override
-    public void onDataPacket(Connection net, ValueInput input) {
+        public void onDataPacket(Connection net, ValueInput input) {
         boolean incomingRunning = input.getBooleanOr("isRunning", false);
         if (level.isClientSide() && isRunning && !incomingRunning) {
             Minecraft mc = Minecraft.getInstance();

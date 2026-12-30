@@ -2,11 +2,11 @@ package com.direwolf20.justdirethings.common.capabilities;
 
 import com.direwolf20.justdirethings.common.blockentities.ExperienceHolderBE;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.TransferPreconditions;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.TransferPreconditions;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidResource;
+import com.direwolf20.justdirethings.compat.transfer.transaction.SnapshotJournal;
+import com.direwolf20.justdirethings.compat.transfer.transaction.TransactionContext;
 
 import java.util.function.Predicate;
 

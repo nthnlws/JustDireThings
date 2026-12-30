@@ -114,7 +114,7 @@ public class MiscTools {
                 double distanceToHitVec = start.distanceTo(hitVec);
 
                 if (distanceToHitVec < closestDistance || closestDistance == 0.0D) {
-                    if (entity.getRootVehicle() == player.getRootVehicle() && !entity.canRiderInteract()) {
+                    if (entity.getRootVehicle() == player.getRootVehicle()) {
                         if (closestDistance == 0.0D) {
                             closestEntity = entity;
                             hitLocation = hitVec;

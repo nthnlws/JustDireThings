@@ -4,6 +4,7 @@ import com.direwolf20.justdirethings.common.items.interfaces.ToggleableTool;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -15,23 +16,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 
 import java.util.HashSet;
 import java.util.Set;
 
-
 public class RenderHighlight {
-    @SubscribeEvent
-    static void extractBlockOutline(ExtractBlockOutlineRenderStateEvent evt) {
+    public static void renderExtraOutlines(PoseStack poseStack, MultiBufferSource bufferSource, Vec3 cameraPos, BlockPos targetPos) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null) return;
         ItemStack toggleableToolStack = player.getMainHandItem();
         if (!(toggleableToolStack.getItem() instanceof ToggleableTool toggleableTool)) return;
         Level level = player.level();
-        BlockPos targetPos = evt.getBlockPos();
         Set<BlockPos> breakBlockPositions = toggleableTool.getBreakBlockPositions(toggleableToolStack, level, targetPos, player, level.getBlockState(targetPos));
         if (breakBlockPositions.isEmpty()) return;
 
@@ -39,19 +35,11 @@ public class RenderHighlight {
         extras.remove(targetPos);
         if (extras.isEmpty()) return;
 
-        Vec3 cameraPos = evt.getCamera().position();
-        double camX = cameraPos.x();
-        double camY = cameraPos.y();
-        double camZ = cameraPos.z();
-
-        evt.addCustomRenderer((renderState, bufferSource, poseStack, translucentPass, levelRenderState) -> {
-            VertexConsumer buffer = bufferSource.getBuffer(RenderTypes.lines());
-            for (BlockPos blockPos : extras) {
-                BlockState state = level.getBlockState(blockPos);
-                renderHitOutline(poseStack, buffer, player, camX, camY, camZ, level, blockPos, state);
-            }
-            return false;
-        });
+        VertexConsumer buffer = bufferSource.getBuffer(RenderTypes.lines());
+        for (BlockPos blockPos : extras) {
+            BlockState state = level.getBlockState(blockPos);
+            renderHitOutline(poseStack, buffer, player, cameraPos.x(), cameraPos.y(), cameraPos.z(), level, blockPos, state);
+        }
     }
 
     private static void renderHitOutline(

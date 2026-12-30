@@ -21,14 +21,13 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.EntityCapability;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.energy.EnergyHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.PlayerInventoryWrapper;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -40,10 +39,6 @@ import static com.direwolf20.justdirethings.util.TooltipHelpers.*;
 
 public class PocketGenerator extends Item implements PoweredItem, ToggleableItem {
 
-    public static final EntityCapability<ResourceHandler<ItemResource>, Void> CURIOS_INVENTORY =
-            EntityCapability.createVoid(Identifier.fromNamespaceAndPath("curios", "item_handler"),
-                    (Class<ResourceHandler<ItemResource>>) (Class<?>) ResourceHandler.class);
-
     public PocketGenerator(Properties pProperties) {
         super(pProperties);
     }
@@ -54,7 +49,7 @@ public class PocketGenerator extends Item implements PoweredItem, ToggleableItem
         if (level.isClientSide()) return InteractionResult.SUCCESS.heldItemTransformedTo(itemstack);
 
         if (!player.isShiftKeyDown()) {
-            player.openMenu(new SimpleMenuProvider(
+            com.direwolf20.justdirethings.compat.common.MenuHelper.openMenu((net.minecraft.server.level.ServerPlayer) player, new SimpleMenuProvider(
                     (windowId, playerInventory, playerEntity) -> new PocketGeneratorContainer(windowId, playerInventory, player, itemstack), Component.translatable("")), (buf -> {
                 ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, itemstack);
             }));
@@ -65,7 +60,7 @@ public class PocketGenerator extends Item implements PoweredItem, ToggleableItem
     @Override
     public void inventoryTick(@NotNull ItemStack itemStack, @NotNull ServerLevel world, @NotNull Entity entity, @Nullable EquipmentSlot slot) {
         if (entity instanceof Player player && itemStack.getItem() instanceof ToggleableItem toggleableItem && toggleableItem.getEnabled(itemStack)) {
-            EnergyHandler energyStorage = itemStack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(itemStack));
+            EnergyHandler energyStorage = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, itemStack, ItemAccess.forStack(itemStack));
             if (energyStorage == null) return;
             if (energyStorage instanceof EnergyStorageItemStackNoReceive pocketEnergy) {
                 tryBurn(pocketEnergy, itemStack, world);
@@ -74,13 +69,7 @@ public class PocketGenerator extends Item implements PoweredItem, ToggleableItem
                     for (int i = 0; i < inventory.size(); i++) {
                         transferEnergy(ItemAccess.forHandlerIndex(inventory, i), pocketEnergy);
                     }
-                    ResourceHandler<ItemResource> curios = player.getCapability(CURIOS_INVENTORY);
-                    if (curios != null) {
-                        for (int i = 0; i < curios.size(); i++) {
-                            if (curios.getResource(i).isEmpty()) continue;
-                            transferEnergy(ItemAccess.forHandlerIndex(curios, i), pocketEnergy);
-                        }
-                    }
+                    // Curios slot charging omitted on Fabric (no Curios mod)
                 }
             }
         }
@@ -109,7 +98,7 @@ public class PocketGenerator extends Item implements PoweredItem, ToggleableItem
 
     public void tryBurn(EnergyStorageItemStackNoReceive energyStorage, ItemStack itemStack, ServerLevel world) {
         boolean canInsertEnergy = energyStorage.forceReceiveEnergy(fePerTick(itemStack), true) > 0;
-        if (itemStack.getOrDefault(JustDireDataComponents.POCKETGEN_COUNTER, 0) > 0 && canInsertEnergy) {
+        if (itemStack.getOrDefault(JustDireDataComponents.POCKETGEN_COUNTER.get(), 0) > 0 && canInsertEnergy) {
             burn(energyStorage, itemStack);
         } else if (canInsertEnergy) {
             if (initBurn(itemStack, world))
@@ -120,11 +109,11 @@ public class PocketGenerator extends Item implements PoweredItem, ToggleableItem
 
     private void burn(EnergyStorageItemStackNoReceive energyStorage, ItemStack itemStack) {
         energyStorage.forceReceiveEnergy(fePerTick(itemStack), false);
-        int counter = itemStack.getOrDefault(JustDireDataComponents.POCKETGEN_COUNTER, 0);
+        int counter = itemStack.getOrDefault(JustDireDataComponents.POCKETGEN_COUNTER.get(), 0);
         counter--;
-        itemStack.set(JustDireDataComponents.POCKETGEN_COUNTER, counter);
+        itemStack.set(JustDireDataComponents.POCKETGEN_COUNTER.get(), counter);
         if (counter == 0) {
-            itemStack.set(JustDireDataComponents.POCKETGEN_MAXBURN, 0);
+            itemStack.set(JustDireDataComponents.POCKETGEN_MAXBURN.get(), 0);
             initBurn(itemStack, null);
         }
     }
@@ -137,7 +126,7 @@ public class PocketGenerator extends Item implements PoweredItem, ToggleableItem
         if (fuelResource.isEmpty() || fuelCount <= 0) return false;
         ItemStack fuelStack = fuelResource.toStack(fuelCount);
 
-        int burnTime = world != null ? fuelStack.getBurnTime(RecipeType.SMELTING, world.fuelValues()) : 0;
+        int burnTime = world != null ? world.fuelValues().burnDuration(fuelStack) : 0;
         if (burnTime > 0) {
             if (fuelStack.getItem() instanceof Coal_T1 direCoal) {
                 setFuelMultiplier(itemStack, direCoal.getBurnSpeedMultiplier());
@@ -160,8 +149,8 @@ public class PocketGenerator extends Item implements PoweredItem, ToggleableItem
 
             int counter = (int) (Math.floor(burnTime) / getBurnSpeedMultiplier(itemStack));
             int maxBurn = counter;
-            itemStack.set(JustDireDataComponents.POCKETGEN_COUNTER, counter);
-            itemStack.set(JustDireDataComponents.POCKETGEN_MAXBURN, maxBurn);
+            itemStack.set(JustDireDataComponents.POCKETGEN_COUNTER.get(), counter);
+            itemStack.set(JustDireDataComponents.POCKETGEN_MAXBURN.get(), maxBurn);
             return true;
         }
         return false;
@@ -170,7 +159,7 @@ public class PocketGenerator extends Item implements PoweredItem, ToggleableItem
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
-        Level level = context.level();
+        Level level = com.direwolf20.justdirethings.compat.common.TooltipHelper.level(context);
         if (level == null) {
             return;
         }
@@ -205,17 +194,16 @@ public class PocketGenerator extends Item implements PoweredItem, ToggleableItem
         return ItemUseAnimation.NONE;
     }
 
-    @Override
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return false;
     }
 
     public void setFuelMultiplier(ItemStack itemStack, int amount) {
-        itemStack.set(JustDireDataComponents.POCKETGEN_FUELMULT, amount);
+        itemStack.set(JustDireDataComponents.POCKETGEN_FUELMULT.get(), amount);
     }
 
     public int getFuelMultiplier(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.POCKETGEN_FUELMULT, 1);
+        return itemStack.getOrDefault(JustDireDataComponents.POCKETGEN_FUELMULT.get(), 1);
     }
 
     @Override

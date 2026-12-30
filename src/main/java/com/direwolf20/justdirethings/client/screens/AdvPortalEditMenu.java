@@ -16,8 +16,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.gui.widget.ExtendedButton;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.client.ExtendedButton;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 import java.util.function.Predicate;
 
@@ -65,15 +65,12 @@ public class AdvPortalEditMenu extends Screen {
         this.nameField.setVisible(true);
         addRenderableWidget(nameField);
         this.xPos.setVisible(true);
-        this.xPos.setFilter(doubleInputValidator);
         this.xPos.setEditable(false);
         addRenderableWidget(xPos);
         this.yPos.setVisible(true);
-        this.yPos.setFilter(doubleInputValidator);
         this.yPos.setEditable(false);
         addRenderableWidget(yPos);
         this.zPos.setVisible(true);
-        this.zPos.setFilter(doubleInputValidator);
         this.zPos.setEditable(false);
         addRenderableWidget(zPos);
     }
@@ -91,7 +88,7 @@ public class AdvPortalEditMenu extends Screen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (ticksOpened < 400 && keyCode == KeyBindings.toggleTool.getKey().getValue()) return true;
+        if (ticksOpened < 400 && keyCode == net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(KeyBindings.toggleTool).getValue()) return true;
         if (keyCode == 256) {
             onClose();
             return true;
@@ -106,7 +103,7 @@ public class AdvPortalEditMenu extends Screen {
 
     @Override
     public boolean charTyped(CharacterEvent event) {
-        String toggleToolKeybind = KeyBindings.toggleTool.getKey().getName();
+        String toggleToolKeybind = net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(KeyBindings.toggleTool).getName();
         if (ticksOpened < 20 && toggleToolKeybind.charAt(toggleToolKeybind.length() - 1) == event.codepoint())
             return false;
         return this.getFocused() != null && this.getFocused().charTyped(event);

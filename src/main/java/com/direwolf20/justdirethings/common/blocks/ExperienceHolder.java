@@ -27,11 +27,11 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidResource;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
 
 import javax.annotation.Nullable;
 import java.util.stream.Stream;
@@ -120,7 +120,7 @@ public class ExperienceHolder extends BaseMachineBlock {
 
     @Override
     public void openMenu(Player player, BlockPos blockPos) {
-        player.openMenu(new SimpleMenuProvider(
+        com.direwolf20.justdirethings.compat.common.MenuHelper.openMenu((net.minecraft.server.level.ServerPlayer) player, new SimpleMenuProvider(
                 (windowId, playerInventory, playerEntity) -> new ExperienceHolderContainer(windowId, playerInventory, blockPos), Component.translatable("")), (buf -> {
             buf.writeBlockPos(blockPos);
         }));
@@ -133,7 +133,7 @@ public class ExperienceHolder extends BaseMachineBlock {
         ItemAccess access = ItemAccess.forPlayerInteraction(player, hand);
         ResourceHandler<FluidResource> fluidHandlerItem = access.getCapability(Capabilities.Fluid.ITEM);
         if (fluidHandlerItem != null) {
-            ResourceHandler<FluidResource> cap = level.getCapability(Capabilities.Fluid.BLOCK, blockPos, blockHitResult.getDirection());
+            ResourceHandler<FluidResource> cap = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getBlockCapability(Capabilities.Fluid.BLOCK, level, blockPos, null, null, blockHitResult.getDirection());
             if (cap == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
             FluidResource itemResource = fluidHandlerItem.getResource(0);
             int itemAmount = fluidHandlerItem.getAmountAsInt(0);

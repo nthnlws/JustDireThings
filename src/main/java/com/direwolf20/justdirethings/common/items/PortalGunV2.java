@@ -34,11 +34,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidResource;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -75,11 +75,11 @@ public class PortalGunV2 extends BasePoweredItem implements PoweredItem, FluidCo
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
-        Level level = context.level();
+        Level level = com.direwolf20.justdirethings.compat.common.TooltipHelper.level(context);
         if (level == null) {
             return;
         }
-        ResourceHandler<FluidResource> fluidHandler = stack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(stack));
+        ResourceHandler<FluidResource> fluidHandler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Fluid.ITEM, stack, ItemAccess.forStack(stack));
         if (fluidHandler == null) {
             return;
         }
@@ -149,7 +149,7 @@ public class PortalGunV2 extends BasePoweredItem implements PoweredItem, FluidCo
     }
 
     public static boolean hasEnoughFluid(ItemStack itemStack, int amt) {
-        ResourceHandler<FluidResource> fluidHandler = itemStack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(itemStack));
+        ResourceHandler<FluidResource> fluidHandler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Fluid.ITEM, itemStack, ItemAccess.forStack(itemStack));
         if (fluidHandler == null) {
             return false;
         }
@@ -172,21 +172,20 @@ public class PortalGunV2 extends BasePoweredItem implements PoweredItem, FluidCo
         return ItemUseAnimation.NONE;
     }
 
-    @Override
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return false;
     }
 
     public static UUID setUUID(ItemStack itemStack) {
         UUID uuid = UUID.randomUUID();
-        itemStack.set(JustDireDataComponents.PORTALGUN_UUID, uuid);
+        itemStack.set(JustDireDataComponents.PORTALGUN_UUID.get(), uuid);
         return uuid;
     }
 
     public static UUID getUUID(ItemStack itemStack) {
-        if (!itemStack.has(JustDireDataComponents.PORTALGUN_UUID))
+        if (!itemStack.has(JustDireDataComponents.PORTALGUN_UUID.get()))
             return setUUID(itemStack);
-        return itemStack.get(JustDireDataComponents.PORTALGUN_UUID);
+        return itemStack.get(JustDireDataComponents.PORTALGUN_UUID.get());
     }
 
     public static NBTHelpers.PortalDestination getSelectedFavorite(ItemStack itemStack) {
@@ -202,19 +201,19 @@ public class PortalGunV2 extends BasePoweredItem implements PoweredItem, FluidCo
     }
 
     public static int getFavoritePosition(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.PORTALGUN_FAVORITE, 0);
+        return itemStack.getOrDefault(JustDireDataComponents.PORTALGUN_FAVORITE.get(), 0);
     }
 
     public static void setFavoritePosition(ItemStack itemStack, int favorite) {
-        itemStack.set(JustDireDataComponents.PORTALGUN_FAVORITE, favorite);
+        itemStack.set(JustDireDataComponents.PORTALGUN_FAVORITE.get(), favorite);
     }
 
     public static List<NBTHelpers.PortalDestination> getFavorites(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.PORTAL_GUN_FAVORITES, new ArrayList<>());
+        return itemStack.getOrDefault(JustDireDataComponents.PORTAL_GUN_FAVORITES.get(), new ArrayList<>());
     }
 
     public static void setFavorites(ItemStack itemStack, List<NBTHelpers.PortalDestination> favorites) {
-        itemStack.set(JustDireDataComponents.PORTAL_GUN_FAVORITES, favorites);
+        itemStack.set(JustDireDataComponents.PORTAL_GUN_FAVORITES.get(), favorites);
     }
 
     public static void setPrevious(Player player, ItemStack itemStack) {
@@ -223,15 +222,15 @@ public class PortalGunV2 extends BasePoweredItem implements PoweredItem, FluidCo
         if (facing == Direction.DOWN) facing = Direction.NORTH; //Down is bad
         ResourceKey<Level> dimension = player.level().dimension();
         NBTHelpers.PortalDestination newDestination = new NBTHelpers.PortalDestination(new NBTHelpers.GlobalVec3(dimension, position), facing, "previous");
-        itemStack.set(JustDireDataComponents.PORTAL_GUN_PREVIOUS, newDestination);
+        itemStack.set(JustDireDataComponents.PORTAL_GUN_PREVIOUS.get(), newDestination);
     }
 
     public static NBTHelpers.PortalDestination getPrevious(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.PORTAL_GUN_PREVIOUS, NBTHelpers.PortalDestination.EMPTY);
+        return itemStack.getOrDefault(JustDireDataComponents.PORTAL_GUN_PREVIOUS.get(), NBTHelpers.PortalDestination.EMPTY);
     }
 
     public static void addFavorite(ItemStack itemStack, int position, NBTHelpers.PortalDestination portalDestination) {
-        if (!itemStack.has(JustDireDataComponents.PORTAL_GUN_FAVORITES)) {
+        if (!itemStack.has(JustDireDataComponents.PORTAL_GUN_FAVORITES.get())) {
             List<NBTHelpers.PortalDestination> list = new ArrayList<>(MAX_FAVORITES);
             for (int i = 0; i < MAX_FAVORITES; i++) {
                 list.add(NBTHelpers.PortalDestination.EMPTY); //Prefill List
@@ -251,11 +250,11 @@ public class PortalGunV2 extends BasePoweredItem implements PoweredItem, FluidCo
     }
 
     public static boolean getStayOpen(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.PORTAL_GUN_STAY_OPEN, false);
+        return itemStack.getOrDefault(JustDireDataComponents.PORTAL_GUN_STAY_OPEN.get(), false);
     }
 
     public static void setStayOpen(ItemStack itemStack, boolean stayOpen) {
-        itemStack.set(JustDireDataComponents.PORTAL_GUN_STAY_OPEN, stayOpen);
+        itemStack.set(JustDireDataComponents.PORTAL_GUN_STAY_OPEN.get(), stayOpen);
     }
 
     public static ItemStack getPortalGunv2(Player player) {
@@ -269,7 +268,7 @@ public class PortalGunV2 extends BasePoweredItem implements PoweredItem, FluidCo
     }
 
     public static int getFullness(ItemStack itemStack) {
-        ResourceHandler<FluidResource> fluidHandler = itemStack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(itemStack));
+        ResourceHandler<FluidResource> fluidHandler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Fluid.ITEM, itemStack, ItemAccess.forStack(itemStack));
         if (fluidHandler != null && !fluidHandler.getResource(0).isEmpty()) {
             float percentFull = ((float) fluidHandler.getAmountAsInt(0) / maxMB) * 100;
             if (percentFull > 0 && percentFull <= 33) {

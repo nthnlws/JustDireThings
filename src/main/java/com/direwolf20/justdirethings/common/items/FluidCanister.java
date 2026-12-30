@@ -40,14 +40,14 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.fluids.FluidStack;
+import com.direwolf20.justdirethings.compat.fluids.SimpleFluidContent;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidResource;
+import com.direwolf20.justdirethings.compat.transfer.item.PlayerInventoryWrapper;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -127,7 +127,7 @@ public class FluidCanister extends Item implements FluidContainingItem {
                 ItemStack slotStack = player.getInventory().getItem(i);
                 if (slotStack.getItem() instanceof FluidCanister) continue;
                 if (fillMode == FillMode.JDTONLY
-                        && !slotStack.getItem().getCreatorModId(world.registryAccess(), slotStack).equals(JustDireThings.MODID))
+                        && !net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(slotStack.getItem()).getNamespace().equals(JustDireThings.MODID))
                     continue;
                 ResourceHandler<FluidResource> slotFluidHandler = ItemAccess.forHandlerIndex(inventory, i).getCapability(Capabilities.Fluid.ITEM);
                 if (slotFluidHandler == null) continue;
@@ -159,12 +159,12 @@ public class FluidCanister extends Item implements FluidContainingItem {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
-        Level level = context.level();
+        Level level = com.direwolf20.justdirethings.compat.common.TooltipHelper.level(context);
         if (level == null) {
             return;
         }
 
-        ResourceHandler<FluidResource> fluidHandler = stack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(stack));
+        ResourceHandler<FluidResource> fluidHandler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Fluid.ITEM, stack, ItemAccess.forStack(stack));
         if (fluidHandler == null) {
             return;
         }
@@ -259,8 +259,8 @@ public class FluidCanister extends Item implements FluidContainingItem {
             return false;
         }
         FluidStack fluidStack = new FluidStack(fluid, 1000);
-        if (fluid.getFluidType().isVaporizedOnPlacement(level, pos, fluidStack)) {
-            fluid.getFluidType().onVaporize(player, level, pos, fluidStack);
+        if (com.direwolf20.justdirethings.compat.fluids.FluidTypes.get(fluid).isVaporizedOnPlacement(level, pos, fluidStack)) {
+            com.direwolf20.justdirethings.compat.fluids.FluidTypes.get(fluid).onVaporize(player, level, pos, fluidStack);
             return true;
         }
 
@@ -276,7 +276,7 @@ public class FluidCanister extends Item implements FluidContainingItem {
     }
 
     protected void playEmptySound(@Nullable Player pPlayer, LevelAccessor pLevel, BlockPos pPos, Fluid fluid) {
-        SoundEvent soundevent = fluid.getFluidType().getSound(pPlayer, pLevel, pPos, net.neoforged.neoforge.common.SoundActions.BUCKET_EMPTY);
+        SoundEvent soundevent = com.direwolf20.justdirethings.compat.fluids.FluidTypes.get(fluid).getSound(pPlayer, pLevel instanceof Level l ? l : null, pPos, com.direwolf20.justdirethings.compat.common.SoundActions.BUCKET_EMPTY);
         if (soundevent == null)
             soundevent = fluid.is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
         pLevel.playSound(pPlayer, pPos, soundevent, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -296,7 +296,7 @@ public class FluidCanister extends Item implements FluidContainingItem {
     }
 
     public static SimpleFluidContent getFluidData(ItemStack itemStack) {
-        return itemStack.get(JustDireDataComponents.FLUID_CONTAINER);
+        return itemStack.get(JustDireDataComponents.FLUID_CONTAINER.get());
     }
 
     public static Fluid getFluid(ItemStack itemStack) {
@@ -321,21 +321,17 @@ public class FluidCanister extends Item implements FluidContainingItem {
         if (fluidData != null && !fluidData.isEmpty()) {
             if (fluidData.getFluid().isSame(Fluids.LAVA)) //Special case lava
                 return 0xFFFF4500;
-            net.neoforged.neoforge.fluids.FluidStack stack = new net.neoforged.neoforge.fluids.FluidStack(fluidData.getFluid(), fluidData.getAmount());
-            net.minecraft.client.renderer.block.FluidModel model =
-                    net.minecraft.client.Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(stack.getFluid().defaultFluidState());
-            net.neoforged.neoforge.client.fluid.FluidTintSource tintSource = model.fluidTintSource();
-            int tint = tintSource != null ? tintSource.colorAsStack(stack) : 0xFFFFFFFF;
+            int tint = com.direwolf20.justdirethings.compat.client.FluidModelHelper.getFluidColor(fluidData.getFluid());
             return tint | 0xFF000000;
         }
         return 0xFFFFFFFF;
     }
 
     public static FillMode getFillMode(ItemStack itemStack) {
-        return FillMode.values()[itemStack.getOrDefault(JustDireDataComponents.FLUID_CANISTER_MODE, 0)];
+        return FillMode.values()[itemStack.getOrDefault(JustDireDataComponents.FLUID_CANISTER_MODE.get(), 0)];
     }
 
     public static void nextFillMode(ItemStack itemStack) {
-        itemStack.set(JustDireDataComponents.FLUID_CANISTER_MODE, getFillMode(itemStack).next().ordinal());
+        itemStack.set(JustDireDataComponents.FLUID_CANISTER_MODE.get(), getFillMode(itemStack).next().ordinal());
     }
 }

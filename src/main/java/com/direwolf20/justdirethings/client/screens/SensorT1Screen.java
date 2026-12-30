@@ -22,7 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -170,7 +170,7 @@ public class SensorT1Screen extends BaseMachineScreen<SensorT1Container> impleme
                 ItemStack itemstack = this.hoveredSlot.getItem();
                 components.add(Component.translatable("justdirethings.screen.rightclicksettings").withStyle(ChatFormatting.RED));
                 components.addAll(this.getTooltipFromContainerItem(itemstack));
-                graphics.setTooltipForNextFrame(this.font, components, itemstack.getTooltipImage(), itemstack, mouseX, mouseY);
+                graphics.setTooltipForNextFrame(this.font, components, itemstack.getTooltipImage(), mouseX, mouseY);
             } else {
                 graphics.setTooltipForNextFrame(this.font,
                         Component.translatable("justdirethings.screen.rightclicksettings").withStyle(ChatFormatting.RED),
@@ -192,7 +192,7 @@ public class SensorT1Screen extends BaseMachineScreen<SensorT1Container> impleme
                         scrollPanel.setStateStack(ItemStack.EMPTY);
                         this.removeWidget(scrollPanel);
                     } else {
-                        blockStateSlot = hoveredSlot.getSlotIndex();
+                        blockStateSlot = hoveredSlot.getContainerSlot();
                         stateItemStack = hoveredSlot.getItem();
                         scrollPanel.setStateStack(stateItemStack);
                         this.addRenderableWidget(scrollPanel);

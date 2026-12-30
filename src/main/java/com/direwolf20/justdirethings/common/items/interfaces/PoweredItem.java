@@ -4,14 +4,14 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.energy.EnergyHandler;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
 
 public interface PoweredItem {
     static int getAvailableEnergy(ItemStack stack) {
-        EnergyHandler energy = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+        EnergyHandler energy = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
         if (energy == null) {
             return -1;
         }
@@ -19,7 +19,7 @@ public interface PoweredItem {
     }
 
     static int getMaxEnergyFor(ItemStack stack) {
-        EnergyHandler energy = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+        EnergyHandler energy = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
         if (energy == null) {
             return 0;
         }
@@ -27,7 +27,7 @@ public interface PoweredItem {
     }
 
     default boolean isPowerBarVisible(ItemStack stack) {
-        EnergyHandler energy = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+        EnergyHandler energy = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
         if (energy == null) {
             return false;
         }
@@ -35,7 +35,7 @@ public interface PoweredItem {
     }
 
     default int getPowerBarWidth(ItemStack stack) {
-        EnergyHandler energy = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+        EnergyHandler energy = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
         if (energy == null) {
             return 13;
         }
@@ -45,7 +45,7 @@ public interface PoweredItem {
     }
 
     default int getPowerBarColor(ItemStack stack) {
-        EnergyHandler energy = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+        EnergyHandler energy = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
         if (energy == null) {
             return -1; //Tell caller to call super
         }

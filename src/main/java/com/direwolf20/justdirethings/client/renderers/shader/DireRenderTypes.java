@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.TextureTransform;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
 import org.joml.Math;
 import org.joml.Matrix4f;
 
@@ -22,11 +21,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
 
-// Iris/Optifine fallback path dropped (1.21.1 used per-draw ShaderInstance swap via ShaderStateShard,
-// which does not exist in 26.1 — the pipeline's shader is baked in). The portal does not composite
-// with shaderpacks; ShaderMods becomes a dead call site until Stage 18 cleanup.
-// Animated texture swirl is driven by a TextureTransform whose Matrix4f supplier is re-evaluated
-// every draw by RenderType.draw() → DynamicUniforms.writeTransform(..., textureMatrix).
 public class DireRenderTypes {
 
     public static final RenderPipeline PORTAL_ENTITY_PIPELINE = RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
@@ -60,24 +54,13 @@ public class DireRenderTypes {
 
     private static Matrix4f buildSwirlMatrix() {
         long millis = Util.getMillis();
-        // Use unbounded continuous offsets instead of modulo wraps. The 1.21.1 code wrapped at
-        // 110000/60000ms intervals, which produced visible UV jumps on 26.1 (the previous wrap
-        // values weren't exactly integer multiples of the texture period after the rotate/scale
-        // transform). Float precision is fine here for many days of session length.
         float horizontal = (float) (millis * 8L) / 110000.0F;
         float vertical = (float) (millis * 8L) / 60000.0F;
         Matrix4f transformation = new Matrix4f().setTranslation(-horizontal, vertical, 0.0F);
         transformation.rotateZ(Math.sin((float) millis / 2000.0f) / 18).scale(1.2f);
-        // Smuggle a wallclock seconds value through an unused slot of the 2D UV texture matrix
-        // so the fragment shader has a smooth time source. Vanilla's GameTime uniform wraps every
-        // 20 minutes and pauses with the world, which caused visible stutter/reset.
         float seconds = (float) ((millis % 600000L) / 1000.0);
         transformation.m32(seconds);
         return transformation;
-    }
-
-    public static void registerPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(PORTAL_ENTITY_PIPELINE);
     }
 
     public static Map<String, ShaderRenderType> getRenderTypes() {
@@ -88,7 +71,8 @@ public class DireRenderTypes {
         return RENDER_TYPES.get(name);
     }
 
-    private DireRenderTypes() {}
+    private DireRenderTypes() {
+    }
 
     public static class ShaderRenderType {
         private final String name;

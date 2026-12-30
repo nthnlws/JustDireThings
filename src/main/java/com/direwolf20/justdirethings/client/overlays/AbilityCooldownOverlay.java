@@ -6,6 +6,7 @@ import com.direwolf20.justdirethings.common.items.interfaces.AbilityParams;
 import com.direwolf20.justdirethings.common.items.interfaces.ToggleableTool;
 import com.direwolf20.justdirethings.common.items.interfaces.ToolRecords;
 import com.direwolf20.justdirethings.setup.Config;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,13 +15,11 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.gui.GuiLayer;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-
-public class AbilityCooldownOverlay implements GuiLayer {
+public class AbilityCooldownOverlay implements HudElement {
     public static final AbilityCooldownOverlay INSTANCE = new AbilityCooldownOverlay();
     private static final EquipmentSlot[] EQUIPMENT_ORDER = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND};
 
@@ -30,7 +29,7 @@ public class AbilityCooldownOverlay implements GuiLayer {
     private static final int COLOR_RED_TINT_QUARTER = 0x40FF8080;
 
     @Override
-    public void render(@NotNull GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.options.hideGui) return;
         Player player = mc.player;
@@ -42,8 +41,8 @@ public class AbilityCooldownOverlay implements GuiLayer {
         for (EquipmentSlot slot : EQUIPMENT_ORDER) {
             ItemStack itemStack = player.getItemBySlot(slot);
             if (!(itemStack.getItem() instanceof ToggleableTool toggleableTool)) continue;
-            if (!itemStack.has(JustDireDataComponents.ABILITY_COOLDOWNS)) continue;
-            List<ToolRecords.AbilityCooldown> abilityCooldowns = itemStack.get(JustDireDataComponents.ABILITY_COOLDOWNS);
+            if (!itemStack.has(JustDireDataComponents.ABILITY_COOLDOWNS.get())) continue;
+            List<ToolRecords.AbilityCooldown> abilityCooldowns = itemStack.get(JustDireDataComponents.ABILITY_COOLDOWNS.get());
             if (abilityCooldowns == null) continue;
 
             for (ToolRecords.AbilityCooldown abilityCooldown : abilityCooldowns) {

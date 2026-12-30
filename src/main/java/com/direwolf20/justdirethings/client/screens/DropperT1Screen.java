@@ -11,7 +11,7 @@ import com.direwolf20.justdirethings.common.network.data.DropperSettingPayload;
 import com.direwolf20.justdirethings.util.MiscHelpers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 public class DropperT1Screen extends BaseMachineScreen<DropperT1Container> {
     protected int dropCount;

@@ -33,7 +33,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 import org.joml.Matrix3x2f;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
@@ -127,7 +127,7 @@ public class AdvPortalRadialMenu extends Screen {
         float delayBetweenSegments = 1f;
         float speedOfSegmentGrowth = 25f;
         Matrix3x2f capturedPose = new Matrix3x2f(graphics.pose());
-        ScreenRectangle scissor = graphics.peekScissorStack();
+        ScreenRectangle scissor = graphics.scissorStack.peek();
         for (int seg = 0; seg < SEGMENTS; seg++) {
             boolean mouseInSector = this.isCursorInSlice(angle, totalDeg, degPer, inRange);
             float radius = Math.max(0F, Math.min((this.timeIn + partialTicks - seg * delayBetweenSegments / SEGMENTS) * speedOfSegmentGrowth, radiusMax));
@@ -146,7 +146,7 @@ public class AdvPortalRadialMenu extends Screen {
                 a = (int) (0.6F * 255);
             }
             int color = (a << 24) | (r << 16) | (g << 8) | b;
-            graphics.submitGuiElementRenderState(new PieSliceRenderState(
+            graphics.guiRenderState.addGuiElement(new PieSliceRenderState(
                     OurRenderTypes.TRIANGLE_STRIP_PIPELINE, capturedPose, x, y, totalDeg, degPer, radius, color, scissor));
             totalDeg += degPer;
         }
@@ -219,7 +219,7 @@ public class AdvPortalRadialMenu extends Screen {
     @Override
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
-        if (staysOpen && (keyCode == 256 || keyCode == KeyBindings.toggleTool.getKey().getValue())) {
+        if (staysOpen && (keyCode == 256 || keyCode == net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(KeyBindings.toggleTool).getValue())) {
             onClose();
             return true;
         }
@@ -228,7 +228,7 @@ public class AdvPortalRadialMenu extends Screen {
 
     @Override
     public void tick() {
-        if (!staysOpen && !InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), KeyBindings.toggleTool.getKey().getValue())) {
+        if (!staysOpen && !InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(KeyBindings.toggleTool).getValue())) {
             onClose();
         }
         this.timeIn++;

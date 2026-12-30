@@ -22,9 +22,9 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.FuelValues;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.energy.EnergyHandler;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,14 +40,14 @@ public class PocketGeneratorScreen extends AbstractContainerScreen<PocketGenerat
         super(container, inv, name);
         this.container = container;
         this.pocketGenerator = container.playerEntity.getMainHandItem();
-        this.energyStorage = pocketGenerator.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(pocketGenerator));
+        this.energyStorage = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, pocketGenerator, ItemAccess.forStack(pocketGenerator));
     }
 
     @Override
     public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractContents(graphics, mouseX, mouseY, partialTicks);
         if (energyStorage != null && mouseX > (leftPos + 7) && mouseX < (leftPos + 7) + 18 && mouseY > (topPos + 7) && mouseY < (topPos + 7) + 73) {
-            int counter = pocketGenerator.getOrDefault(JustDireDataComponents.POCKETGEN_COUNTER, 0);
+            int counter = pocketGenerator.getOrDefault(JustDireDataComponents.POCKETGEN_COUNTER.get(), 0);
             int feBurnPerTick = 0;
             if (pocketGenerator.getItem() instanceof PocketGenerator pocketGeneratorItem) {
                 feBurnPerTick = pocketGeneratorItem.getFePerFuelTick() * pocketGeneratorItem.getBurnSpeedMultiplier(pocketGenerator);
@@ -73,7 +73,7 @@ public class PocketGeneratorScreen extends AbstractContainerScreen<PocketGenerat
         if (this.menu.getCarried().isEmpty() && this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
             ItemStack fuelStack = this.hoveredSlot.getItem();
             FuelValues fuelValues = minecraft != null && minecraft.level != null ? minecraft.level.fuelValues() : null;
-            int burnTime = fuelValues != null ? fuelStack.getBurnTime(RecipeType.SMELTING, fuelValues) : 0;
+            int burnTime = fuelValues != null ? fuelValues.burnDuration(fuelStack) : 0;
             if (burnTime > 0) {
                 int fuelBurnMultiplier = 1;
                 if (fuelStack.getItem() instanceof Coal_T1 direCoal) {
@@ -85,7 +85,7 @@ public class PocketGeneratorScreen extends AbstractContainerScreen<PocketGenerat
                 }
                 List<Component> tooltip = new ArrayList<>(this.getTooltipFromContainerItem(fuelStack));
                 tooltip.add(Component.translatable("justdirethings.screen.burnspeedmultiplier", fuelBurnMultiplier).withStyle(ChatFormatting.RED));
-                graphics.setTooltipForNextFrame(this.font, tooltip, fuelStack.getTooltipImage(), fuelStack, mouseX, mouseY);
+                graphics.setTooltipForNextFrame(this.font, tooltip, fuelStack.getTooltipImage(), mouseX, mouseY);
                 return;
             }
         }
@@ -112,11 +112,11 @@ public class PocketGeneratorScreen extends AbstractContainerScreen<PocketGenerat
         this.pocketGenerator = container.playerEntity.getMainHandItem();
         if (pocketGenerator.isEmpty() || !(pocketGenerator.getItem() instanceof PocketGenerator))
             return;
-        this.energyStorage = pocketGenerator.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(pocketGenerator));
+        this.energyStorage = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, pocketGenerator, ItemAccess.forStack(pocketGenerator));
         if (energyStorage == null)
             return;
-        int maxBurn = pocketGenerator.getOrDefault(JustDireDataComponents.POCKETGEN_MAXBURN, 0);
-        int counter = pocketGenerator.getOrDefault(JustDireDataComponents.POCKETGEN_COUNTER, 0);
+        int maxBurn = pocketGenerator.getOrDefault(JustDireDataComponents.POCKETGEN_MAXBURN.get(), 0);
+        int counter = pocketGenerator.getOrDefault(JustDireDataComponents.POCKETGEN_COUNTER.get(), 0);
         int maxHeight = 13;
         if (maxBurn > 0) {
             int remaining = (counter * maxHeight) / maxBurn;
@@ -139,7 +139,7 @@ public class PocketGeneratorScreen extends AbstractContainerScreen<PocketGenerat
     @Override
     public boolean keyPressed(KeyEvent event) {
         InputConstants.Key mouseKey = InputConstants.getKey(event);
-        if (event.key() == 256 || minecraft.options.keyInventory.isActiveAndMatches(mouseKey)) {
+        if (event.key() == 256 || net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(minecraft.options.keyInventory).equals(mouseKey)) {
             onClose();
             return true;
         }

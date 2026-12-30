@@ -8,7 +8,7 @@ import com.direwolf20.justdirethings.common.containers.EnergyTransmitterContaine
 import com.direwolf20.justdirethings.common.network.data.EnergyTransmitterSettingPayload;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 public class EnergyTransmitterScreen extends BaseMachineScreen<EnergyTransmitterContainer> {
     public boolean showParticles;

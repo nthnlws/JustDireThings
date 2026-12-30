@@ -4,7 +4,7 @@ import com.direwolf20.justdirethings.common.containers.InventoryHolderContainer;
 import com.direwolf20.justdirethings.common.network.data.InventoryHolderMoveItemsPayload;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.direwolf20.justdirethings.compat.network.IPayloadContext;
 
 public class InventoryHolderMoveItemsPacket {
     public static final InventoryHolderMoveItemsPacket INSTANCE = new InventoryHolderMoveItemsPacket();

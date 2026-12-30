@@ -28,9 +28,9 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.entity.PartEntity;
+import com.direwolf20.justdirethings.compat.common.Tags;
+import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -318,9 +318,9 @@ public class BlockSwapperT1BE extends BaseMachineBE implements RedstoneControlle
 
 
     public boolean isValidEntity(Entity entity) {
-        if (entity.isMultipartEntity())
+        if (entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)
             return false;
-        if (entity instanceof PartEntity<?>)
+        if (entity instanceof EnderDragonPart)
             return false;
         if (!entity.canTeleport(level, getPartnerBE().level) && !isSameLevel())
             return false;
@@ -422,7 +422,7 @@ public class BlockSwapperT1BE extends BaseMachineBE implements RedstoneControlle
             level.setBlockAndUpdate(blockPos, adjustedBlockState);
         else { //Do this to ensure buttons/torches pop off if we swapped air into a spot
             LevelChunk levelchunk = level.getChunkAt(blockPos);
-            level.markAndNotifyBlock(blockPos, levelchunk, blockState, blockState, 3, 512);
+            level.sendBlockUpdated(blockPos, blockState, blockState, 3);
         }
     }
 

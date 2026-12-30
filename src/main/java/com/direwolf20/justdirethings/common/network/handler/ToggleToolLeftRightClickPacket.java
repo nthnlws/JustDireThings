@@ -6,7 +6,7 @@ import com.direwolf20.justdirethings.common.items.interfaces.ToolRecords;
 import com.direwolf20.justdirethings.common.network.data.ToggleToolLeftRightClickPayload;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.direwolf20.justdirethings.compat.network.IPayloadContext;
 
 import java.util.Locale;
 

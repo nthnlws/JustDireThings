@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -113,9 +113,9 @@ public class BlockPlacerT1BE extends BaseMachineBE implements RedstoneControlled
             // cleanup step's dropAll() would spill leftover items on the ground.
             ItemStack postUse = fakePlayer.getMainHandItem();
             if (postUse.isEmpty()) {
-                getMachineHandler().set(0, net.neoforged.neoforge.transfer.item.ItemResource.EMPTY, 0);
+                getMachineHandler().set(0, com.direwolf20.justdirethings.compat.transfer.item.ItemResource.EMPTY, 0);
             } else {
-                getMachineHandler().set(0, net.neoforged.neoforge.transfer.item.ItemResource.of(postUse), postUse.getCount());
+                getMachineHandler().set(0, com.direwolf20.justdirethings.compat.transfer.item.ItemResource.of(postUse), postUse.getCount());
             }
             setChanged();
             FakePlayerUtil.cleanupFakePlayerFromUse(fakePlayer, fakePlayer.getMainHandItem());

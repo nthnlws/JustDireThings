@@ -27,8 +27,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.gui.widget.ExtendedSlider;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.client.ExtendedSlider;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.*;
@@ -359,7 +359,7 @@ public class ToolSettingScreen extends AbstractContainerScreen<ToolSettingContai
             }
         }
         InputConstants.Key mouseKey = InputConstants.getKey(event);
-        if (keyCode == 256 || minecraft.options.keyInventory.isActiveAndMatches(mouseKey)) {
+        if (keyCode == 256 || net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(minecraft.options.keyInventory).equals(mouseKey)) {
             onClose();
             return true;
         }
@@ -381,7 +381,7 @@ public class ToolSettingScreen extends AbstractContainerScreen<ToolSettingContai
         }
         if (hoveredSlot != null && hoveredSlot.getItem().getItem() instanceof ToggleableTool toggleableTool) {
             tool = hoveredSlot.getItem();
-            toolSlot = hoveredSlot.getSlotIndex();
+            toolSlot = hoveredSlot.getContainerSlot();
             this.abilities = toggleableTool.getAbilities();
             refreshButtons();
             refreshToolAndSlots();

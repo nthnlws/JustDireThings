@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -121,7 +121,7 @@ public class BlockBreakerT2BE extends BlockBreakerT1BE implements PoweredMachine
         if (!super.isBlockValid(fakePlayer, blockPos))
             return false; //Do the same checks as normal, then check the filters
         if (filterData.blockItemFilter == 0) { //Block Comparison
-            ItemStack blockItemStack = level.getBlockState(blockPos).getCloneItemStack(blockPos, level, false, fakePlayer);
+            ItemStack blockItemStack = level.getBlockState(blockPos).getCloneItemStack(level, blockPos, false);
             return isStackValidFilter(blockItemStack);
         } else { //Item Drop Comparison
             ItemStack tool = getTool();

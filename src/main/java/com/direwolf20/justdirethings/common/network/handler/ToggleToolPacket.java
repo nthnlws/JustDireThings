@@ -4,7 +4,7 @@ import com.direwolf20.justdirethings.common.items.interfaces.ToggleableItem;
 import com.direwolf20.justdirethings.common.network.data.ToggleToolPayload;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.direwolf20.justdirethings.compat.network.IPayloadContext;
 
 public class ToggleToolPacket {
     public static final ToggleToolPacket INSTANCE = new ToggleToolPacket();

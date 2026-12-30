@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 
 import java.util.Comparator;
 import java.util.List;
@@ -99,7 +99,7 @@ public class ClickerT2BE extends ClickerT1BE implements PoweredMachineBE, AreaAf
         BlockState blockState = level.getBlockState(blockPos);
         if ((blockState.getBlock() instanceof LiquidBlock liquidBlock))
             return isStackValidFilter(liquidBlock);
-        ItemStack blockItemStack = blockState.getCloneItemStack(blockPos, level, false, fakePlayer);
+        ItemStack blockItemStack = blockState.getCloneItemStack(level, blockPos, false);
         return isStackValidFilter(blockItemStack);
     }
 

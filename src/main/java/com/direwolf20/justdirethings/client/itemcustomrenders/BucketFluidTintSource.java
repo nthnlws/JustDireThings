@@ -10,8 +10,8 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.client.fluid.FluidTintSource;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.direwolf20.justdirethings.compat.client.FluidTintSource;
+import com.direwolf20.justdirethings.compat.fluids.FluidStack;
 import org.jspecify.annotations.Nullable;
 
 public record BucketFluidTintSource() implements ItemTintSource {
@@ -23,8 +23,7 @@ public record BucketFluidTintSource() implements ItemTintSource {
         Fluid fluid = bucket.content;
         if (fluid == Fluids.EMPTY) return 0xFFFFFFFF;
         FluidModel model = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluid.defaultFluidState());
-        FluidTintSource tintSource = model.fluidTintSource();
-        int tint = tintSource != null ? tintSource.colorAsStack(new FluidStack(fluid, 1000)) : 0xFFFFFFFF;
+        int tint = com.direwolf20.justdirethings.compat.client.FluidModelHelper.getFluidColor(fluid);
         return tint | 0xFF000000;
     }
 

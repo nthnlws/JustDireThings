@@ -68,20 +68,19 @@ public class PortalGun extends BasePoweredItem implements PoweredItem {
         return ItemUseAnimation.NONE;
     }
 
-    @Override
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return false;
     }
 
     public static UUID setUUID(ItemStack itemStack) {
         UUID uuid = UUID.randomUUID();
-        itemStack.set(JustDireDataComponents.PORTALGUN_UUID, uuid);
+        itemStack.set(JustDireDataComponents.PORTALGUN_UUID.get(), uuid);
         return uuid;
     }
 
     public static UUID getUUID(ItemStack itemStack) {
-        if (!itemStack.has(JustDireDataComponents.PORTALGUN_UUID))
+        if (!itemStack.has(JustDireDataComponents.PORTALGUN_UUID.get()))
             return setUUID(itemStack);
-        return itemStack.get(JustDireDataComponents.PORTALGUN_UUID);
+        return itemStack.get(JustDireDataComponents.PORTALGUN_UUID.get());
     }
 }

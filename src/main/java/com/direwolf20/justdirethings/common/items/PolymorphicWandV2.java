@@ -29,10 +29,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidResource;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -66,7 +66,6 @@ public class PolymorphicWandV2 extends BaseToggleableTool implements LeftClickab
         return super.useOn(pContext);
     }
 
-    @Override
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
         Level level = player.level();
         if (level.isClientSide()) return true;
@@ -96,7 +95,7 @@ public class PolymorphicWandV2 extends BaseToggleableTool implements LeftClickab
 
     public static void savePolymorphTarget(ItemStack stack, Player player, LivingEntity interactionTarget) {
         if (interactionTarget instanceof Mob mob && !interactionTarget.getType().builtInRegistryHolder().is(ModTags.Entities.POLYMORPHIC_TARGET_DENY)) {
-            stack.set(ENTITIYTYPE, EntityType.getKey(mob.getType()).toString());
+            stack.set(ENTITIYTYPE.get(), EntityType.getKey(mob.getType()).toString());
 
             TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, mob.registryAccess());
             mob.save(output);
@@ -112,19 +111,19 @@ public class PolymorphicWandV2 extends BaseToggleableTool implements LeftClickab
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
-        Level level = context.level();
+        Level level = com.direwolf20.justdirethings.compat.common.TooltipHelper.level(context);
         if (level == null) {
             return;
         }
-        ResourceHandler<FluidResource> fluidHandler = stack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(stack));
+        ResourceHandler<FluidResource> fluidHandler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Fluid.ITEM, stack, ItemAccess.forStack(stack));
         if (fluidHandler == null) {
             return;
         }
         List<Component> buffer = new ArrayList<>();
         buffer.add(Component.translatable("justdirethings.polymorphicfluidamt", MagicHelpers.formatted(fluidHandler.getAmountAsInt(0)), MagicHelpers.formatted(fluidHandler.getCapacityAsInt(0, fluidHandler.getResource(0)))).withStyle(ChatFormatting.GREEN));
 
-        if (stack.has(ENTITIYTYPE)) {
-            EntityType<?> newType = EntityType.byString(stack.get(ENTITIYTYPE)).orElse(null);
+        if (stack.has(ENTITIYTYPE.get())) {
+            EntityType<?> newType = EntityType.byString(stack.get(ENTITIYTYPE.get())).orElse(null);
             if (newType != null) {
                 buffer.add(Component.translatable("justdirethings.polymorphset", newType.getDescription())
                         .withStyle(ChatFormatting.AQUA));
@@ -143,8 +142,7 @@ public class PolymorphicWandV2 extends BaseToggleableTool implements LeftClickab
         return ItemUseAnimation.NONE;
     }
 
-    @Override
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return false;
     }
 

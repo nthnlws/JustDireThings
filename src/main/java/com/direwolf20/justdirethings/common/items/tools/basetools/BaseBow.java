@@ -31,12 +31,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.energy.EnergyHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -86,16 +86,16 @@ public class BaseBow extends BowItem implements ToggleableTool, LeftClickableToo
             if (crit) {
                 justDireArrow.setCritArrow(true);
             }
-            if (itemStack.getOrDefault(JustDireDataComponents.EPIC_ARROW, false)) {
+            if (itemStack.getOrDefault(JustDireDataComponents.EPIC_ARROW.get(), false)) {
                 justDireArrow.setEpicArrow(true);
                 justDireArrow.setBaseDamage(20d);
                 AbilityParams abilityParams = toggleableTool.getAbilityParams(Ability.EPICARROW);
                 ToggleableTool.addCooldown(itemStack, Ability.EPICARROW, abilityParams.cooldown, false);
-                itemStack.set(JustDireDataComponents.EPIC_ARROW, false);
+                itemStack.set(JustDireDataComponents.EPIC_ARROW.get(), false);
             }
 
             if (!toggleableTool.getEnabled(itemStack))
-                return customArrow(justDireArrow, stack, itemStack);
+                return justDireArrow;
 
             if (canUseAbilityAndDurability(itemStack, Ability.PHASE)) {
                 justDireArrow.setPhase(true);
@@ -113,9 +113,9 @@ public class BaseBow extends BowItem implements ToggleableTool, LeftClickableToo
             }
 
             if (noPotionAbilitiesActive(itemStack))
-                return customArrow(justDireArrow, stack, itemStack);
+                return justDireArrow;
 
-            ResourceHandler<ItemResource> handler = itemStack.getCapability(Capabilities.Item.ITEM, ItemAccess.forStack(itemStack));
+            ResourceHandler<ItemResource> handler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Item.ITEM, itemStack, ItemAccess.forStack(itemStack));
             if (handler != null) {
                 PotionContents potionContents = PotionContents.EMPTY;
                 for (int slot = 0; slot < handler.size(); slot++) {
@@ -160,7 +160,7 @@ public class BaseBow extends BowItem implements ToggleableTool, LeftClickableToo
                 }
             }
 
-            return customArrow(justDireArrow, stack, itemStack);
+            return justDireArrow;
         }
         return super.createProjectile(level, livingEntity, itemStack, stack, crit);
     }
@@ -246,7 +246,7 @@ public class BaseBow extends BowItem implements ToggleableTool, LeftClickableToo
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
-        Level level = context.level();
+        Level level = com.direwolf20.justdirethings.compat.common.TooltipHelper.level(context);
         if (level == null) {
             return;
         }
@@ -263,15 +263,14 @@ public class BaseBow extends BowItem implements ToggleableTool, LeftClickableToo
         buffer.forEach(tooltip);
     }
 
-    @Override
-    public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
+        public <T extends LivingEntity> int damageItem(ItemStack stack, int amount, @Nullable T entity, Consumer<Item> onBroken) {
         if (stack.getItem() instanceof PoweredTool) {
-            EnergyHandler energyStorage = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+            EnergyHandler energyStorage = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
             if (energyStorage == null) return amount;
             double reductionFactor = 0;
             if (entity != null && entity.level().getServer() != null) {
                 HolderLookup.RegistryLookup<Enchantment> registrylookup = entity.level().getServer().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-                int unbreakingLevel = stack.getEnchantmentLevel(registrylookup.getOrThrow(Enchantments.UNBREAKING));
+                int unbreakingLevel = net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(registrylookup.getOrThrow(Enchantments.UNBREAKING), stack);
                 reductionFactor = Math.min(1.0, unbreakingLevel * 0.1);
             }
             int finalEnergyCost = (int) Math.max(0, amount - (amount * reductionFactor));
@@ -284,19 +283,17 @@ public class BaseBow extends BowItem implements ToggleableTool, LeftClickableToo
         return amount;
     }
 
-    @Override
-    public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+        public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
         if (stack.getItem() instanceof PoweredTool)
-            return super.isPrimaryItemFor(stack, enchantment) && canAcceptEnchantments(enchantment);
-        return super.isPrimaryItemFor(stack, enchantment);
+            return enchantment.value().isPrimaryItem(stack) && canAcceptEnchantments(enchantment);
+        return enchantment.value().isPrimaryItem(stack);
     }
 
     private boolean canAcceptEnchantments(Holder<Enchantment> enchantment) {
         return !enchantment.value().effects().has(EnchantmentEffectComponents.REPAIR_WITH_XP);
     }
 
-    @Override
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return false;
     }
 }

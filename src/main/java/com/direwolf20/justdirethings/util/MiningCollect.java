@@ -97,7 +97,7 @@ public class MiningCollect {
             return false;
         if (tool.getItem() instanceof BaseHoe && player instanceof Player player1) {
             UseOnContext useOnContext = new UseOnContext(level, player1, InteractionHand.MAIN_HAND, tool, new BlockHitResult(pos.getCenter(), side, pos, false));
-            BlockState toolModifiedState = level.getBlockState(pos).getToolModifiedState(useOnContext, net.neoforged.neoforge.common.ItemAbilities.HOE_TILL, true);
+            BlockState toolModifiedState = com.direwolf20.justdirethings.compat.common.ToolModifiedStateHelper.getToolModifiedState(level.getBlockState(pos), useOnContext, com.direwolf20.justdirethings.compat.common.ItemAbilities.HOE_TILL, true);
             if (toolModifiedState != null)
                 return true;
         }

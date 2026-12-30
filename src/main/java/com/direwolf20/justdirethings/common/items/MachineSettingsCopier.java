@@ -67,8 +67,8 @@ public class MachineSettingsCopier extends Item {
     }
 
     public void loadSettings(Level level, BlockEntity blockEntity, ItemStack itemStack) {
-        if (!itemStack.has(JustDireDataComponents.COPIED_MACHINE_DATA)) return;
-        CompoundTag compoundTag = itemStack.get(JustDireDataComponents.COPIED_MACHINE_DATA).copyTag();
+        if (!itemStack.has(JustDireDataComponents.COPIED_MACHINE_DATA.get())) return;
+        CompoundTag compoundTag = itemStack.get(JustDireDataComponents.COPIED_MACHINE_DATA.get()).copyTag();
         if (compoundTag.isEmpty()) return;
         ValueInput input = TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), compoundTag);
 
@@ -110,29 +110,29 @@ public class MachineSettingsCopier extends Item {
 
         CompoundTag compoundTag = output.buildResult();
         if (!compoundTag.isEmpty())
-            itemStack.set(JustDireDataComponents.COPIED_MACHINE_DATA, CustomData.of(compoundTag));
+            itemStack.set(JustDireDataComponents.COPIED_MACHINE_DATA.get(), CustomData.of(compoundTag));
     }
 
     public static void setSettings(ItemStack itemStack, boolean area, boolean offset, boolean filter, boolean redstone) {
-        itemStack.set(JustDireDataComponents.COPY_AREA_SETTINGS, area);
-        itemStack.set(JustDireDataComponents.COPY_OFFSET_SETTINGS, offset);
-        itemStack.set(JustDireDataComponents.COPY_FILTER_SETTINGS, filter);
-        itemStack.set(JustDireDataComponents.COPY_REDSTONE_SETTINGS, redstone);
+        itemStack.set(JustDireDataComponents.COPY_AREA_SETTINGS.get(), area);
+        itemStack.set(JustDireDataComponents.COPY_OFFSET_SETTINGS.get(), offset);
+        itemStack.set(JustDireDataComponents.COPY_FILTER_SETTINGS.get(), filter);
+        itemStack.set(JustDireDataComponents.COPY_REDSTONE_SETTINGS.get(), redstone);
     }
 
     public static boolean getCopyArea(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.COPY_AREA_SETTINGS, true);
+        return itemStack.getOrDefault(JustDireDataComponents.COPY_AREA_SETTINGS.get(), true);
     }
 
     public static boolean getCopyOffset(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.COPY_OFFSET_SETTINGS, true);
+        return itemStack.getOrDefault(JustDireDataComponents.COPY_OFFSET_SETTINGS.get(), true);
     }
 
     public static boolean getCopyFilter(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.COPY_FILTER_SETTINGS, true);
+        return itemStack.getOrDefault(JustDireDataComponents.COPY_FILTER_SETTINGS.get(), true);
     }
 
     public static boolean getCopyRedstone(ItemStack itemStack) {
-        return itemStack.getOrDefault(JustDireDataComponents.COPY_REDSTONE_SETTINGS, true);
+        return itemStack.getOrDefault(JustDireDataComponents.COPY_REDSTONE_SETTINGS.get(), true);
     }
 }

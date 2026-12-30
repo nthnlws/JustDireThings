@@ -111,7 +111,7 @@ public class PotionCanisterScreen extends AbstractContainerScreen<PotionCanister
     @Override
     public boolean keyPressed(KeyEvent event) {
         InputConstants.Key mouseKey = InputConstants.getKey(event);
-        if (event.key() == 256 || minecraft.options.keyInventory.isActiveAndMatches(mouseKey)) {
+        if (event.key() == 256 || net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(minecraft.options.keyInventory).equals(mouseKey)) {
             onClose();
             return true;
         }

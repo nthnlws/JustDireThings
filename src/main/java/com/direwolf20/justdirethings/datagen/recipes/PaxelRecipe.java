@@ -53,7 +53,7 @@ public class PaxelRecipe implements SmithingRecipe {
         if (pickaxe.getItem() instanceof BasePickaxe && pickaxe.getItem() instanceof ToggleableTool pickaxetoggleableTool) {
             for (Ability ability : pickaxetoggleableTool.getAbilities()) {
                 if (ToggleableTool.hasUpgrade(pickaxe, ability))
-                    result.set(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability), true);
+                    result.set(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability).get(), true);
             }
         } else {
             return ItemStack.EMPTY;
@@ -61,7 +61,7 @@ public class PaxelRecipe implements SmithingRecipe {
         if (axe.getItem() instanceof BaseAxe && axe.getItem() instanceof ToggleableTool axetoggleableTool) {
             for (Ability ability : axetoggleableTool.getAbilities()) {
                 if (ToggleableTool.hasUpgrade(axe, ability))
-                    result.set(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability), true);
+                    result.set(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability).get(), true);
             }
         } else {
             return ItemStack.EMPTY;
@@ -69,7 +69,7 @@ public class PaxelRecipe implements SmithingRecipe {
         if (shovel.getItem() instanceof BaseShovel && shovel.getItem() instanceof ToggleableTool shoveltoggleableTool) {
             for (Ability ability : shoveltoggleableTool.getAbilities()) {
                 if (ToggleableTool.hasUpgrade(shovel, ability))
-                    result.set(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability), true);
+                    result.set(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability).get(), true);
             }
         } else {
             return ItemStack.EMPTY;

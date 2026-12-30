@@ -3,11 +3,11 @@ package com.direwolf20.justdirethings.common.capabilities;
 import com.direwolf20.justdirethings.common.blockentities.InventoryHolderBE;
 import com.direwolf20.justdirethings.util.ItemStackKey;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemStacksResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.transfer.transaction.TransactionContext;
 
 import java.util.List;
 

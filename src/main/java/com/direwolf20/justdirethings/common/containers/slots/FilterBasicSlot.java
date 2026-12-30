@@ -1,10 +1,10 @@
 package com.direwolf20.justdirethings.common.containers.slots;
 
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.transfer.IndexModifier;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
+import com.direwolf20.justdirethings.compat.transfer.IndexModifier;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.ResourceHandlerSlot;
 
 public class FilterBasicSlot extends ResourceHandlerSlot {
     public FilterBasicSlot(ResourceHandler<ItemResource> handler, IndexModifier<ItemResource> slotModifier, int index, int xPosition, int yPosition) {

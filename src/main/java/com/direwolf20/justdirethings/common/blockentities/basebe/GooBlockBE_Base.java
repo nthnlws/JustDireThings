@@ -197,7 +197,7 @@ public class GooBlockBE_Base extends BlockEntity {
         if (!(getLevel() instanceof net.minecraft.server.level.ServerLevel serverLevel)) return null;
         RecipeManager recipeManager = serverLevel.recipeAccess();
 
-        for (RecipeHolder<GooSpreadRecipe> recipe : recipeManager.recipeMap().byType(JDTRegistration.GOO_SPREAD_RECIPE_TYPE.get())) {
+        for (RecipeHolder<GooSpreadRecipe> recipe : recipeManager.getAllOfType(JDTRegistration.GOO_SPREAD_RECIPE_TYPE.get())) {
             GooSpreadRecipe gooSpreadRecipe = recipe.value();
             if (gooSpreadRecipe.matches(this, state)) {
                 return gooSpreadRecipe;
@@ -249,8 +249,7 @@ public class GooBlockBE_Base extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public void handleUpdateTag(ValueInput input) {
+        public void handleUpdateTag(ValueInput input) {
         this.loadWithComponents(input);
     }
 
@@ -259,8 +258,7 @@ public class GooBlockBE_Base extends BlockEntity {
         return saveCustomOnly(provider);
     }
 
-    @Override
-    public void onDataPacket(Connection net, ValueInput input) {
+        public void onDataPacket(Connection net, ValueInput input) {
         this.loadWithComponents(input);
     }
 

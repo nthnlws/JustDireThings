@@ -6,6 +6,7 @@ import com.direwolf20.justdirethings.client.renderers.OurRenderTypes;
 import com.direwolf20.justdirethings.client.renderers.RenderHelpers;
 import com.direwolf20.justdirethings.common.items.interfaces.Ability;
 import com.direwolf20.justdirethings.common.items.interfaces.ToggleableTool;
+import com.direwolf20.justdirethings.compat.client.RenderLevelStageEvent;
 import com.direwolf20.justdirethings.util.NBTHelpers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -15,15 +16,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4f;
 
 import java.awt.*;
 
 public class RenderLevelLast {
-    @SubscribeEvent
-    static void renderWorldLastEvent(RenderLevelStageEvent.AfterTranslucentBlocks evt) {
+    public static void renderWorldLastEvent(RenderLevelStageEvent.AfterTranslucentBlocks evt) {
         Player player = Minecraft.getInstance().player;
         if (player == null)
             return;
@@ -57,9 +55,7 @@ public class RenderLevelLast {
 
     public static void renderSelectedBlock(RenderLevelStageEvent event, BlockPos pos, Direction direction) {
         final Minecraft mc = Minecraft.getInstance();
-
         MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-
         Vec3 view = mc.gameRenderer.getMainCamera().position();
 
         PoseStack matrix = event.getPoseStack();

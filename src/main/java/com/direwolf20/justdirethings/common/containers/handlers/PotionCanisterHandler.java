@@ -5,9 +5,9 @@ import net.minecraft.world.item.BottleItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemAccessItemHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemAccessItemHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
 
 public class PotionCanisterHandler extends ItemAccessItemHandler {
     public PotionCanisterHandler(ItemAccess itemAccess, DataComponentType<ItemContainerContents> component, int size) {

@@ -51,7 +51,8 @@ public class PortalRegistryData extends SavedData {
     public static final SavedDataType<PortalRegistryData> TYPE = new SavedDataType<>(
             Identifier.fromNamespaceAndPath(JustDireThings.MODID, "portal_registry"),
             PortalRegistryData::new,
-            CODEC);
+            CODEC,
+            null);
 
     private final Map<UUID, Entry> entries = new HashMap<>();
 

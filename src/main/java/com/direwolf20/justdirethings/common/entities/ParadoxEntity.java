@@ -26,8 +26,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.entity.PartEntity;
+import com.direwolf20.justdirethings.compat.common.Tags;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -219,9 +219,9 @@ public class ParadoxEntity extends Entity {
     }
 
     private boolean isValidEntity(Entity entity) {
-        if (entity.isMultipartEntity())
+        if (entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)
             return false;
-        if (entity instanceof PartEntity<?>)
+        if (entity instanceof EnderDragonPart)
             return false;
         if (entity instanceof Player)
             return false;

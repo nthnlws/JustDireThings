@@ -4,7 +4,7 @@ import com.direwolf20.justdirethings.client.OurSounds;
 import com.direwolf20.justdirethings.common.network.data.ClientSoundPayload;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.direwolf20.justdirethings.compat.network.IPayloadContext;
 
 public class ClientSoundPacket {
     public static final ClientSoundPacket INSTANCE = new ClientSoundPacket();

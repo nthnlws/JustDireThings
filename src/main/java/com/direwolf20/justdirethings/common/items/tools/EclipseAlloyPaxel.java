@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.ItemAbility;
+import com.direwolf20.justdirethings.compat.common.ItemAbility;
 
 public class EclipseAlloyPaxel extends BasePaxel implements PoweredTool, GooTieredItem {
     public EclipseAlloyPaxel(Item.Properties pProperties) {
@@ -57,11 +57,10 @@ public class EclipseAlloyPaxel extends BasePaxel implements PoweredTool, GooTier
         return 500000;
     }
 
-    @Override
-    public boolean canPerformAction(ItemInstance stack, ItemAbility itemAbility) {
+        public boolean canPerformAction(ItemInstance stack, ItemAbility itemAbility) {
         // DEFAULT_PICKAXE_ACTIONS was removed in 26.1 — pickaxes have no item abilities.
-        return net.neoforged.neoforge.common.ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(itemAbility) ||
-                net.neoforged.neoforge.common.ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility);
+        return com.direwolf20.justdirethings.compat.common.ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(itemAbility) ||
+                com.direwolf20.justdirethings.compat.common.ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility);
     }
 
     @Override

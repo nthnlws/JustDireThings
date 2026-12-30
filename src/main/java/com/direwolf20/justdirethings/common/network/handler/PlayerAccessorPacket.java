@@ -6,7 +6,7 @@ import com.direwolf20.justdirethings.common.network.data.PlayerAccessorPayload;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.direwolf20.justdirethings.compat.network.IPayloadContext;
 
 public class PlayerAccessorPacket {
     public static final PlayerAccessorPacket INSTANCE = new PlayerAccessorPacket();

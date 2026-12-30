@@ -8,12 +8,12 @@ import net.minecraft.world.item.ItemStack;
 
 public interface ToggleableItem {
     default boolean getEnabled(ItemStack stack) {
-        return stack.getOrDefault(JustDireDataComponents.TOOL_ENABLED, true); //True by default
+        return stack.getOrDefault(JustDireDataComponents.TOOL_ENABLED.get(), true); //True by default
     }
 
     default void toggleEnabled(ItemStack stack, Player player) {
-        stack.update(JustDireDataComponents.TOOL_ENABLED, true, v -> !v);
-        boolean nowEnabled = stack.getOrDefault(JustDireDataComponents.TOOL_ENABLED, true);
+        stack.set(JustDireDataComponents.TOOL_ENABLED.get(), !stack.getOrDefault(JustDireDataComponents.TOOL_ENABLED.get(), true));
+        boolean nowEnabled = stack.getOrDefault(JustDireDataComponents.TOOL_ENABLED.get(), true);
         player.sendOverlayMessage(Component.translatable("justdirethings.toolenabled", stack.getDisplayName(), nowEnabled ? Component.translatable("justdirethings.enabled") : Component.translatable("justdirethings.disabled")));
         if (nowEnabled)
             Helpers.playSoundToAll(player, SoundEvents.END_PORTAL_FRAME_FILL, 1.0F, 1.0F);

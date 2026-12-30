@@ -6,7 +6,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import com.direwolf20.justdirethings.compat.fluids.BaseFlowingFluid;
 
 public abstract class UnrefinedT3Fuel extends BaseFlowingFluid {
     public static final Properties PROPERTIES = new Properties(

@@ -62,7 +62,7 @@ public class PortalEntityRender<T extends PortalEntity> extends EntityRenderer<T
     public void submit(PortalEntityRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         super.submit(state, poseStack, submitNodeCollector, camera);
 
-        float partialTicks = state.partialTick;
+        float partialTicks = net.minecraft.client.Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
 
         float startValue = 0.0f;
         float endValueStart = -0.5f;

@@ -28,12 +28,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.util.BlockSnapshot;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
-import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.direwolf20.justdirethings.compat.common.BlockSnapshot;
+import net.fabricmc.fabric.api.entity.FakePlayer;
+import com.direwolf20.justdirethings.compat.common.EventHooks;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemStacksResourceHandler;
 
 import java.util.Map;
 import java.util.UUID;
@@ -137,12 +136,12 @@ public class BaseMachineBE extends BlockEntity implements Clearable {
     }
 
     protected FakePlayer getFakePlayer(ServerLevel level) {
-        return FakePlayerFactory.get(level, getPlacedByProfile());
+        return net.fabricmc.fabric.api.entity.FakePlayer.get(level, getPlacedByProfile());
     }
 
     protected FakePlayer getFakePlayer(ServerLevel level, UUID uuid) {
         GameProfile gameProfile = new GameProfile(uuid, "[JustDiresFakePlayer]");
-        return FakePlayerFactory.get(level, gameProfile);
+        return net.fabricmc.fabric.api.entity.FakePlayer.get(level, gameProfile);
     }
 
     protected UsefulFakePlayer getUsefulFakePlayer(ServerLevel level) {
@@ -183,7 +182,6 @@ public class BaseMachineBE extends BlockEntity implements Clearable {
         }
     }
     
-    @Override
     public void handleUpdateTag(ValueInput input) {
         this.loadWithComponents(input);
     }
@@ -193,7 +191,6 @@ public class BaseMachineBE extends BlockEntity implements Clearable {
         return saveCustomOnly(provider);
     }
 
-    @Override
     public void onDataPacket(Connection net, ValueInput input) {
         this.loadWithComponents(input);
         if (this instanceof AreaAffectingBE areaAffectingBE)

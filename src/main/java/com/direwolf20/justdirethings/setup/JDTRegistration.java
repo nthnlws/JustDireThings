@@ -95,15 +95,15 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.common.world.chunk.TicketController;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.direwolf20.justdirethings.compat.attachments.AttachmentStore;
+import com.direwolf20.justdirethings.compat.attachments.AttachmentType;
+import com.direwolf20.justdirethings.compat.common.IMenuTypeExtension;
+import com.direwolf20.justdirethings.compat.common.TicketController;
+import com.direwolf20.justdirethings.compat.fluids.FluidType;
+import com.direwolf20.justdirethings.compat.fluids.FluidTypes;
+import com.direwolf20.justdirethings.compat.registries.DeferredHolder;
+import com.direwolf20.justdirethings.compat.registries.DeferredRegister;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemStacksResourceHandler;
 
 import java.util.function.Supplier;
 
@@ -115,7 +115,7 @@ public class JDTRegistration {
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     public static final DeferredRegister.Blocks FLUID_BLOCKS = DeferredRegister.createBlocks(MODID);
-    public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, MODID);
+    public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(MODID, "fluid_types")), MODID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, MODID);
     public static final DeferredRegister.Blocks SIDEDBLOCKS = DeferredRegister.createBlocks(MODID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
@@ -127,15 +127,25 @@ public class JDTRegistration {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, MODID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
     private static final DeferredRegister<MenuType<?>> CONTAINERS = DeferredRegister.create(Registries.MENU, MODID);
-    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, MODID);
+    private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(MODID, "attachment_types")), MODID);
     private static final DeferredRegister<Attribute> ATTRIBUTES = DeferredRegister.create(Registries.ATTRIBUTE, MODID);
 
 
     public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, MODID);
-    public static final Supplier<RecipeType<GooSpreadRecipe>> GOO_SPREAD_RECIPE_TYPE = RECIPE_TYPES.register("goospreadrecipe", () -> RecipeType.simple(Identifier.fromNamespaceAndPath(MODID, "goospreadrecipe")));
-    public static final Supplier<RecipeType<FluidDropRecipe>> FLUID_DROP_RECIPE_TYPE = RECIPE_TYPES.register("fluiddroprecipe", () -> RecipeType.simple(Identifier.fromNamespaceAndPath(MODID, "fluiddroprecipe")));
-    public static final Supplier<RecipeType<AbilityRecipe>> ABILITY_RECIPE_TYPE = RECIPE_TYPES.register("abilityrecipe", () -> RecipeType.simple(Identifier.fromNamespaceAndPath(MODID, "abilityrecipe")));
-    public static final Supplier<RecipeType<PaxelRecipe>> PAXEL_RECIPE_TYPE = RECIPE_TYPES.register("paxelrecipe", () -> RecipeType.simple(Identifier.fromNamespaceAndPath(MODID, "paxelrecipe")));
+    public static final Supplier<RecipeType<GooSpreadRecipe>> GOO_SPREAD_RECIPE_TYPE = RECIPE_TYPES.register("goospreadrecipe", () -> simpleRecipeType("goospreadrecipe"));
+    public static final Supplier<RecipeType<FluidDropRecipe>> FLUID_DROP_RECIPE_TYPE = RECIPE_TYPES.register("fluiddroprecipe", () -> simpleRecipeType("fluiddroprecipe"));
+    public static final Supplier<RecipeType<AbilityRecipe>> ABILITY_RECIPE_TYPE = RECIPE_TYPES.register("abilityrecipe", () -> simpleRecipeType("abilityrecipe"));
+    public static final Supplier<RecipeType<PaxelRecipe>> PAXEL_RECIPE_TYPE = RECIPE_TYPES.register("paxelrecipe", () -> simpleRecipeType("paxelrecipe"));
+
+    private static <T extends net.minecraft.world.item.crafting.Recipe<?>> RecipeType<T> simpleRecipeType(String name) {
+        final String str = Identifier.fromNamespaceAndPath(MODID, name).toString();
+        return new RecipeType<>() {
+            @Override
+            public String toString() {
+                return str;
+            }
+        };
+    }
 
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, JustDireThings.MODID);
     public static final Supplier<RecipeSerializer<GooSpreadRecipe>> GOO_SPREAD_RECIPE_SERIALIZER = RECIPE_SERIALIZERS.register("goospread", () -> new RecipeSerializer<>(GooSpreadRecipe.CODEC, GooSpreadRecipe.STREAM_CODEC));
@@ -150,31 +160,55 @@ public class JDTRegistration {
     public static final Supplier<SoundEvent> PARADOX_AMBIENT = SOUND_REGISTRY.register("paradox_ambient", () -> SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(JustDireThings.MODID, "paradox_ambient")));
 
 
-    public static void init(IEventBus eventBus) {
-        BLOCKS.register(eventBus);
-        FLUID_BLOCKS.register(eventBus);
-        FLUID_TYPES.register(eventBus);
-        FLUIDS.register(eventBus);
-        SIDEDBLOCKS.register(eventBus);
-        ITEMS.register(eventBus);
-        BUCKET_ITEMS.register(eventBus);
-        TOOLS.register(eventBus);
-        BOWS.register(eventBus);
-        BLOCK_ENTITIES.register(eventBus);
-        CONTAINERS.register(eventBus);
-        ATTACHMENT_TYPES.register(eventBus);
-        RECIPE_SERIALIZERS.register(eventBus);
-        RECIPE_TYPES.register(eventBus);
-        PARTICLE_TYPES.register(eventBus);
-        ENTITY_TYPES.register(eventBus);
-        ARMORS.register(eventBus);
-        SOUND_REGISTRY.register(eventBus);
-        ATTRIBUTES.register(eventBus);
-        UPGRADES.register(eventBus);
+    public static void init() {
+        FLUID_TYPES.registerAll();
+        FLUIDS.registerAll();
+        BLOCKS.registerAll();
+        FLUID_BLOCKS.registerAll();
+        SIDEDBLOCKS.registerAll();
+        ITEMS.registerAll();
+        BUCKET_ITEMS.registerAll();
+        TOOLS.registerAll();
+        BOWS.registerAll();
+        BLOCK_ENTITIES.registerAll();
+        CONTAINERS.registerAll();
+        ATTACHMENT_TYPES.registerAll();
+        RECIPE_SERIALIZERS.registerAll();
+        RECIPE_TYPES.registerAll();
+        PARTICLE_TYPES.registerAll();
+        ENTITY_TYPES.registerAll();
+        ARMORS.registerAll();
+        SOUND_REGISTRY.registerAll();
+        ATTRIBUTES.registerAll();
+        UPGRADES.registerAll();
 
         JustDireDataComponents.genAbilityData();
-        JustDireDataComponents.COMPONENTS.register(eventBus);
+        JustDireDataComponents.COMPONENTS.registerAll();
 
+        ATTACHMENT_TYPES.getEntries().forEach(e -> AttachmentStore.register(e.getId().toString(), e.get()));
+
+        FluidTypes.register(POLYMORPHIC_FLUID_SOURCE.get(), POLYMORPHIC_FLUID_TYPE.get());
+        FluidTypes.register(POLYMORPHIC_FLUID_FLOWING.get(), POLYMORPHIC_FLUID_TYPE.get());
+        FluidTypes.register(PORTAL_FLUID_SOURCE.get(), PORTAL_FLUID_TYPE.get());
+        FluidTypes.register(PORTAL_FLUID_FLOWING.get(), PORTAL_FLUID_TYPE.get());
+        FluidTypes.register(UNSTABLE_PORTAL_FLUID_SOURCE.get(), UNSTABLE_PORTAL_FLUID_TYPE.get());
+        FluidTypes.register(UNSTABLE_PORTAL_FLUID_FLOWING.get(), UNSTABLE_PORTAL_FLUID_TYPE.get());
+        FluidTypes.register(TIME_FLUID_SOURCE.get(), TIME_FLUID_TYPE.get());
+        FluidTypes.register(TIME_FLUID_FLOWING.get(), TIME_FLUID_TYPE.get());
+        FluidTypes.register(XP_FLUID_SOURCE.get(), XP_FLUID_TYPE.get());
+        FluidTypes.register(XP_FLUID_FLOWING.get(), XP_FLUID_TYPE.get());
+        FluidTypes.register(UNREFINED_T2_FLUID_SOURCE.get(), UNREFINED_T2_FLUID_TYPE.get());
+        FluidTypes.register(UNREFINED_T2_FLUID_FLOWING.get(), UNREFINED_T2_FLUID_TYPE.get());
+        FluidTypes.register(REFINED_T2_FLUID_SOURCE.get(), REFINED_T2_FLUID_TYPE.get());
+        FluidTypes.register(REFINED_T2_FLUID_FLOWING.get(), REFINED_T2_FLUID_TYPE.get());
+        FluidTypes.register(UNREFINED_T3_FLUID_SOURCE.get(), UNREFINED_T3_FLUID_TYPE.get());
+        FluidTypes.register(UNREFINED_T3_FLUID_FLOWING.get(), UNREFINED_T3_FLUID_TYPE.get());
+        FluidTypes.register(REFINED_T3_FLUID_SOURCE.get(), REFINED_T3_FLUID_TYPE.get());
+        FluidTypes.register(REFINED_T3_FLUID_FLOWING.get(), REFINED_T3_FLUID_TYPE.get());
+        FluidTypes.register(UNREFINED_T4_FLUID_SOURCE.get(), UNREFINED_T4_FLUID_TYPE.get());
+        FluidTypes.register(UNREFINED_T4_FLUID_FLOWING.get(), UNREFINED_T4_FLUID_TYPE.get());
+        FluidTypes.register(REFINED_T4_FLUID_SOURCE.get(), REFINED_T4_FLUID_TYPE.get());
+        FluidTypes.register(REFINED_T4_FLUID_FLOWING.get(), REFINED_T4_FLUID_TYPE.get());
     }
 
     //Gooblocks
@@ -525,36 +559,36 @@ public class JDTRegistration {
     public static final DeferredHolder<Item, BlockItem> CharcoalBlock_ITEM = ITEMS.registerSimpleBlockItem("charcoal", CharcoalBlock);
 
     //BlockEntities (Not TileEntities - Honest)
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooBlockBE_Tier1>> GooBlockBE_Tier1 = BLOCK_ENTITIES.register("gooblock_tier1", () -> new BlockEntityType<>(GooBlockBE_Tier1::new, GooBlock_Tier1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooBlockBE_Tier2>> GooBlockBE_Tier2 = BLOCK_ENTITIES.register("gooblock_tier2", () -> new BlockEntityType<>(GooBlockBE_Tier2::new, GooBlock_Tier2.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooBlockBE_Tier3>> GooBlockBE_Tier3 = BLOCK_ENTITIES.register("gooblock_tier3", () -> new BlockEntityType<>(GooBlockBE_Tier3::new, GooBlock_Tier3.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooBlockBE_Tier4>> GooBlockBE_Tier4 = BLOCK_ENTITIES.register("gooblock_tier4", () -> new BlockEntityType<>(GooBlockBE_Tier4::new, GooBlock_Tier4.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooSoilBE>> GooSoilBE = BLOCK_ENTITIES.register("goosoilbe", () -> new BlockEntityType<>(GooSoilBE::new, GooSoil_Tier3.get(), GooSoil_Tier4.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ItemCollectorBE>> ItemCollectorBE = BLOCK_ENTITIES.register("itemcollectorbe", () -> new BlockEntityType<>(ItemCollectorBE::new, ItemCollector.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockBreakerT1BE>> BlockBreakerT1BE = BLOCK_ENTITIES.register("blockbreakert1", () -> new BlockEntityType<>(BlockBreakerT1BE::new, BlockBreakerT1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockBreakerT2BE>> BlockBreakerT2BE = BLOCK_ENTITIES.register("blockbreakert2", () -> new BlockEntityType<>(BlockBreakerT2BE::new, BlockBreakerT2.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockPlacerT1BE>> BlockPlacerT1BE = BLOCK_ENTITIES.register("blockplacert1", () -> new BlockEntityType<>(BlockPlacerT1BE::new, BlockPlacerT1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockPlacerT2BE>> BlockPlacerT2BE = BLOCK_ENTITIES.register("blockplacert2", () -> new BlockEntityType<>(BlockPlacerT2BE::new, BlockPlacerT2.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClickerT1BE>> ClickerT1BE = BLOCK_ENTITIES.register("clickert1", () -> new BlockEntityType<>(ClickerT1BE::new, ClickerT1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClickerT2BE>> ClickerT2BE = BLOCK_ENTITIES.register("clickert2", () -> new BlockEntityType<>(ClickerT2BE::new, ClickerT2.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SensorT1BE>> SensorT1BE = BLOCK_ENTITIES.register("sensort1be", () -> new BlockEntityType<>(SensorT1BE::new, SensorT1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SensorT2BE>> SensorT2BE = BLOCK_ENTITIES.register("sensort2be", () -> new BlockEntityType<>(SensorT2BE::new, SensorT2.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DropperT1BE>> DropperT1BE = BLOCK_ENTITIES.register("droppert1", () -> new BlockEntityType<>(DropperT1BE::new, DropperT1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DropperT2BE>> DropperT2BE = BLOCK_ENTITIES.register("droppert2", () -> new BlockEntityType<>(DropperT2BE::new, DropperT2.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeneratorT1BE>> GeneratorT1BE = BLOCK_ENTITIES.register("generatort1", () -> new BlockEntityType<>(GeneratorT1BE::new, GeneratorT1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeneratorFluidT1BE>> GeneratorFluidT1BE = BLOCK_ENTITIES.register("generatorfluidt1", () -> new BlockEntityType<>(GeneratorFluidT1BE::new, GeneratorFluidT1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyTransmitterBE>> EnergyTransmitterBE = BLOCK_ENTITIES.register("energytransmitter", () -> new BlockEntityType<>(EnergyTransmitterBE::new, EnergyTransmitter.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockSwapperT1BE>> BlockSwapperT1BE = BLOCK_ENTITIES.register("blockswappert1", () -> new BlockEntityType<>(BlockSwapperT1BE::new, BlockSwapperT1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockSwapperT2BE>> BlockSwapperT2BE = BLOCK_ENTITIES.register("blockswappert2", () -> new BlockEntityType<>(BlockSwapperT2BE::new, BlockSwapperT2.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlayerAccessorBE>> PlayerAccessorBE = BLOCK_ENTITIES.register("playeraccessorbe", () -> new BlockEntityType<>(PlayerAccessorBE::new, PlayerAccessor.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EclipseGateBE>> EclipseGateBE = BLOCK_ENTITIES.register("eclipsegatebe", () -> new BlockEntityType<>(EclipseGateBE::new, EclipseGateBlock.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPlacerT1BE>> FluidPlacerT1BE = BLOCK_ENTITIES.register("fluidplacert1", () -> new BlockEntityType<>(FluidPlacerT1BE::new, FluidPlacerT1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPlacerT2BE>> FluidPlacerT2BE = BLOCK_ENTITIES.register("fluidplacert2", () -> new BlockEntityType<>(FluidPlacerT2BE::new, FluidPlacerT2.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidCollectorT1BE>> FluidCollectorT1BE = BLOCK_ENTITIES.register("fluidcollectort1", () -> new BlockEntityType<>(FluidCollectorT1BE::new, FluidCollectorT1.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidCollectorT2BE>> FluidCollectorT2BE = BLOCK_ENTITIES.register("fluidcollectort2", () -> new BlockEntityType<>(FluidCollectorT2BE::new, FluidCollectorT2.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ParadoxMachineBE>> ParadoxMachineBE = BLOCK_ENTITIES.register("paradoxmachine", () -> new BlockEntityType<>(ParadoxMachineBE::new, ParadoxMachine.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InventoryHolderBE>> InventoryHolderBE = BLOCK_ENTITIES.register("inventory_holder", () -> new BlockEntityType<>(InventoryHolderBE::new, InventoryHolder.get()));
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExperienceHolderBE>> ExperienceHolderBE = BLOCK_ENTITIES.register("experienceholder", () -> new BlockEntityType<>(ExperienceHolderBE::new, ExperienceHolder.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooBlockBE_Tier1>> GooBlockBE_Tier1 = BLOCK_ENTITIES.register("gooblock_tier1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(GooBlockBE_Tier1::new, GooBlock_Tier1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooBlockBE_Tier2>> GooBlockBE_Tier2 = BLOCK_ENTITIES.register("gooblock_tier2", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(GooBlockBE_Tier2::new, GooBlock_Tier2.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooBlockBE_Tier3>> GooBlockBE_Tier3 = BLOCK_ENTITIES.register("gooblock_tier3", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(GooBlockBE_Tier3::new, GooBlock_Tier3.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooBlockBE_Tier4>> GooBlockBE_Tier4 = BLOCK_ENTITIES.register("gooblock_tier4", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(GooBlockBE_Tier4::new, GooBlock_Tier4.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooSoilBE>> GooSoilBE = BLOCK_ENTITIES.register("goosoilbe", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(GooSoilBE::new, GooSoil_Tier3.get(), GooSoil_Tier4.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ItemCollectorBE>> ItemCollectorBE = BLOCK_ENTITIES.register("itemcollectorbe", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(ItemCollectorBE::new, ItemCollector.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockBreakerT1BE>> BlockBreakerT1BE = BLOCK_ENTITIES.register("blockbreakert1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(BlockBreakerT1BE::new, BlockBreakerT1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockBreakerT2BE>> BlockBreakerT2BE = BLOCK_ENTITIES.register("blockbreakert2", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(BlockBreakerT2BE::new, BlockBreakerT2.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockPlacerT1BE>> BlockPlacerT1BE = BLOCK_ENTITIES.register("blockplacert1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(BlockPlacerT1BE::new, BlockPlacerT1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockPlacerT2BE>> BlockPlacerT2BE = BLOCK_ENTITIES.register("blockplacert2", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(BlockPlacerT2BE::new, BlockPlacerT2.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClickerT1BE>> ClickerT1BE = BLOCK_ENTITIES.register("clickert1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(ClickerT1BE::new, ClickerT1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ClickerT2BE>> ClickerT2BE = BLOCK_ENTITIES.register("clickert2", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(ClickerT2BE::new, ClickerT2.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SensorT1BE>> SensorT1BE = BLOCK_ENTITIES.register("sensort1be", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(SensorT1BE::new, SensorT1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SensorT2BE>> SensorT2BE = BLOCK_ENTITIES.register("sensort2be", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(SensorT2BE::new, SensorT2.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DropperT1BE>> DropperT1BE = BLOCK_ENTITIES.register("droppert1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(DropperT1BE::new, DropperT1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DropperT2BE>> DropperT2BE = BLOCK_ENTITIES.register("droppert2", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(DropperT2BE::new, DropperT2.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeneratorT1BE>> GeneratorT1BE = BLOCK_ENTITIES.register("generatort1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(GeneratorT1BE::new, GeneratorT1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeneratorFluidT1BE>> GeneratorFluidT1BE = BLOCK_ENTITIES.register("generatorfluidt1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(GeneratorFluidT1BE::new, GeneratorFluidT1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnergyTransmitterBE>> EnergyTransmitterBE = BLOCK_ENTITIES.register("energytransmitter", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(EnergyTransmitterBE::new, EnergyTransmitter.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockSwapperT1BE>> BlockSwapperT1BE = BLOCK_ENTITIES.register("blockswappert1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(BlockSwapperT1BE::new, BlockSwapperT1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BlockSwapperT2BE>> BlockSwapperT2BE = BLOCK_ENTITIES.register("blockswappert2", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(BlockSwapperT2BE::new, BlockSwapperT2.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PlayerAccessorBE>> PlayerAccessorBE = BLOCK_ENTITIES.register("playeraccessorbe", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(PlayerAccessorBE::new, PlayerAccessor.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EclipseGateBE>> EclipseGateBE = BLOCK_ENTITIES.register("eclipsegatebe", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(EclipseGateBE::new, EclipseGateBlock.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPlacerT1BE>> FluidPlacerT1BE = BLOCK_ENTITIES.register("fluidplacert1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(FluidPlacerT1BE::new, FluidPlacerT1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidPlacerT2BE>> FluidPlacerT2BE = BLOCK_ENTITIES.register("fluidplacert2", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(FluidPlacerT2BE::new, FluidPlacerT2.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidCollectorT1BE>> FluidCollectorT1BE = BLOCK_ENTITIES.register("fluidcollectort1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(FluidCollectorT1BE::new, FluidCollectorT1.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FluidCollectorT2BE>> FluidCollectorT2BE = BLOCK_ENTITIES.register("fluidcollectort2", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(FluidCollectorT2BE::new, FluidCollectorT2.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ParadoxMachineBE>> ParadoxMachineBE = BLOCK_ENTITIES.register("paradoxmachine", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(ParadoxMachineBE::new, ParadoxMachine.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InventoryHolderBE>> InventoryHolderBE = BLOCK_ENTITIES.register("inventory_holder", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(InventoryHolderBE::new, InventoryHolder.get()).build());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ExperienceHolderBE>> ExperienceHolderBE = BLOCK_ENTITIES.register("experienceholder", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(ExperienceHolderBE::new, ExperienceHolder.get()).build());
 
     //Items - Raw Resources
     public static final DeferredHolder<Item, RawFerricore> RawFerricore = ITEMS.registerItem("raw_ferricore", RawFerricore::new, Item.Properties::new);
@@ -887,9 +921,9 @@ public class JDTRegistration {
     public static final Supplier<AttachmentType<CompoundTag>> DEATH_DATA = ATTACHMENT_TYPES.register(
             "death_data",
             () -> AttachmentType.builder(() -> new CompoundTag())
-                    .serialize(new net.neoforged.neoforge.attachment.IAttachmentSerializer<CompoundTag>() {
+                    .serialize(new AttachmentType.Serializer<CompoundTag>() {
                         @Override
-                        public CompoundTag read(net.neoforged.neoforge.attachment.IAttachmentHolder holder, net.minecraft.world.level.storage.ValueInput input) {
+                        public CompoundTag read(Object holder, net.minecraft.world.level.storage.ValueInput input) {
                             return input.read("data", CompoundTag.CODEC).orElseGet(CompoundTag::new);
                         }
 

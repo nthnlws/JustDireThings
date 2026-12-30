@@ -10,32 +10,27 @@ import com.direwolf20.justdirethings.common.items.interfaces.ToggleableTool;
 import com.direwolf20.justdirethings.common.network.data.LeftClickPayload;
 import com.direwolf20.justdirethings.common.network.data.ToggleToolPayload;
 import com.direwolf20.justdirethings.common.network.data.ToolSettingsGUIPayload;
-import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.client.KeyMapping;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.client.settings.KeyModifier;
 
 import java.util.List;
 
 import static com.direwolf20.justdirethings.util.MiscTools.getHitResult;
 
 public class EventKeyInput {
+    public static void register() {
+        ClientTickEvents.END_CLIENT_TICK.register(EventKeyInput::handleEventInput);
+    }
 
-    @SubscribeEvent
-    public static void handleEventInput(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
+    public static void handleEventInput(Minecraft mc) {
         if (mc.player == null)
             return;
 
@@ -43,11 +38,9 @@ public class EventKeyInput {
             ClientPacketDistributor.sendToServer(new ToolSettingsGUIPayload());
         }
 
-        KeyMapping keyMapping = KeyBindings.toggleTool;
         ItemStack portalGun = PortalGunV2.getPortalGunv2(mc.player);
         if (!portalGun.isEmpty()) {
-            if (!(mc.screen instanceof AdvPortalRadialMenu) && keyMapping.consumeClick() && ((keyMapping.getKeyModifier() == KeyModifier.NONE
-                    && KeyModifier.getActiveModifiers().isEmpty()) || keyMapping.getKeyModifier() != KeyModifier.NONE)) {
+            if (!(mc.screen instanceof AdvPortalRadialMenu) && KeyBindings.toggleTool.consumeClick()) {
                 mc.setScreen(new AdvPortalRadialMenu(portalGun));
             }
         }
@@ -60,35 +53,29 @@ public class EventKeyInput {
         }
     }
 
-    // Handling key presses
-    @SubscribeEvent
-    public static void onKeyInput(InputEvent.Key event) {
+    public static void onKeyPress(int key) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || mc.screen != null)
             return;
         Player player = mc.player;
-        if (event.getAction() == InputConstants.PRESS) {
-            int totalSize = mc.player.getInventory().getContainerSize();
-            for (int i = 0; i < totalSize; i++) {
-                ItemStack itemStack = mc.player.getInventory().getItem(i);
-                if (itemStack.getItem() instanceof ToggleableTool toggleableTool && itemStack.getItem() instanceof LeftClickableTool) {
-                    activateAbilities(itemStack, event.getKey(), toggleableTool, player, i, false);
-                }
+        int totalSize = mc.player.getInventory().getContainerSize();
+        for (int i = 0; i < totalSize; i++) {
+            ItemStack itemStack = mc.player.getInventory().getItem(i);
+            if (itemStack.getItem() instanceof ToggleableTool toggleableTool && itemStack.getItem() instanceof LeftClickableTool) {
+                activateAbilities(itemStack, key, toggleableTool, player, i, false);
             }
         }
     }
 
-    // Handling mouse clicks
-    @SubscribeEvent
-    public static void onMouseInput(InputEvent.MouseButton.Post event) {
+    public static void onMousePress(int button) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.screen != null || event.getButton() == 0 || event.getButton() == 1 || event.getAction() != InputConstants.PRESS)
+        if (mc.level == null || mc.player == null || mc.screen != null || button == 0 || button == 1)
             return;
         Player player = mc.player;
-        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack itemStack = mc.player.getInventory().getItem(i);
             if (itemStack.getItem() instanceof ToggleableTool toggleableTool && itemStack.getItem() instanceof LeftClickableTool) {
-                activateAbilities(itemStack, event.getButton(), toggleableTool, player, i, true);
+                activateAbilities(itemStack, button, toggleableTool, player, i, true);
             }
         }
     }
@@ -96,14 +83,13 @@ public class EventKeyInput {
     private static void activateAbilities(ItemStack itemStack, int key, ToggleableTool toggleableTool, Player player, int invSlot, boolean isMouse) {
         List<Ability> abilities = LeftClickableTool.getCustomBindingListFor(itemStack, key, isMouse, player);
         if (!abilities.isEmpty()) {
-            //Do them client side and Server side, since some abilities (like ore scanner) are client side activated.
             toggleableTool.useAbility(player.level(), player, itemStack, key, isMouse);
             BlockHitResult blockHitResult = getHitResult(player);
             if (blockHitResult.getType() == HitResult.Type.BLOCK) {
                 UseOnContext useoncontext = new UseOnContext(player.level(), player, InteractionHand.MAIN_HAND, itemStack, blockHitResult);
                 toggleableTool.useOnAbility(useoncontext, itemStack, key, isMouse);
             }
-            ClientPacketDistributor.sendToServer(new LeftClickPayload(0, false, BlockPos.ZERO, -1, invSlot, key, isMouse)); //Type 0 == air
+            ClientPacketDistributor.sendToServer(new LeftClickPayload(0, false, BlockPos.ZERO, -1, invSlot, key, isMouse));
         }
     }
 }

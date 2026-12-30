@@ -33,15 +33,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemUtil;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.common.CommonHooks;
+import com.direwolf20.justdirethings.compat.common.Tags;
+
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.energy.EnergyHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemUtil;
 
 import java.util.*;
 import java.util.function.Predicate;
@@ -66,8 +66,7 @@ public class Helpers {
         if (pPlayer instanceof ServerPlayer player && level instanceof ServerLevel serverLevel) {
             BlockState state = level.getBlockState(pos);
             GameType type = player.getAbilities().instabuild ? GameType.CREATIVE : GameType.SURVIVAL;
-            BreakBlockEvent exp = CommonHooks.fireBlockBreak(serverLevel, type, player, pos, state);
-            if (exp.isCanceled()) {
+            if (CommonHooks.fireBlockBreak(serverLevel, type, player, pos, state)) {
                 return;
             }
             BlockEntity blockEntity = level.getBlockEntity(pos);
@@ -87,7 +86,7 @@ public class Helpers {
                 return;
             }
             ItemStack toolCopy = pStack.copy();
-            boolean canHarvest = removedBlockState.canHarvestBlock(level, pos, player);
+            boolean canHarvest = !removedBlockState.requiresCorrectToolForDrops() || pStack.isCorrectToolForDrops(removedBlockState);
             //pStack.mineBlock(level, removedBlockState, pos, player); Removed because I handle this below, and its only ever called from MY tools
             boolean removed = removeBlock(serverLevel, player, pos, removedBlockState, canHarvest);
             if (canHarvest && removed) {
@@ -106,7 +105,7 @@ public class Helpers {
     }
 
     public static boolean removeBlock(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, boolean canHarvest) {
-        boolean removed = state.onDestroyedByPlayer(level, pos, player, player.getMainHandItem(), canHarvest, level.getFluidState(pos));
+        boolean removed = level.removeBlock(pos, false);
         if (removed) {
             state.getBlock().destroy(level, pos, state);
         }
@@ -171,7 +170,7 @@ public class Helpers {
             ItemStack cloneStack = stack.copy();
             stack.hurtAndBreak(1, player, InteractionHand.MAIN_HAND.asEquipmentSlot());
             if (stack.isEmpty() && !cloneStack.isEmpty() && player instanceof Player player1)
-                net.neoforged.neoforge.event.EventHooks.onPlayerDestroyItem(player1, cloneStack, InteractionHand.MAIN_HAND);
+                com.direwolf20.justdirethings.compat.common.EventHooks.onPlayerDestroyItem(player1, cloneStack, InteractionHand.MAIN_HAND);
         }
     }
 
@@ -184,7 +183,7 @@ public class Helpers {
             ItemStack cloneStack = stack.copy();
             stack.hurtAndBreak(amount, player, InteractionHand.MAIN_HAND.asEquipmentSlot());
             if (stack.isEmpty() && !cloneStack.isEmpty() && player instanceof Player player1)
-                net.neoforged.neoforge.event.EventHooks.onPlayerDestroyItem(player1, cloneStack, InteractionHand.MAIN_HAND);
+                com.direwolf20.justdirethings.compat.common.EventHooks.onPlayerDestroyItem(player1, cloneStack, InteractionHand.MAIN_HAND);
         }
     }
 
@@ -197,7 +196,7 @@ public class Helpers {
             ItemStack cloneStack = stack.copy();
             stack.hurtAndBreak(ability.getDurabilityCost(), player, InteractionHand.MAIN_HAND.asEquipmentSlot());
             if (stack.isEmpty() && !cloneStack.isEmpty() && player instanceof Player player1)
-                net.neoforged.neoforge.event.EventHooks.onPlayerDestroyItem(player1, cloneStack, InteractionHand.MAIN_HAND);
+                com.direwolf20.justdirethings.compat.common.EventHooks.onPlayerDestroyItem(player1, cloneStack, InteractionHand.MAIN_HAND);
         }
     }
 
@@ -210,13 +209,13 @@ public class Helpers {
             ItemStack cloneStack = stack.copy();
             stack.hurtAndBreak(ability.getDurabilityCost() * multiplier, player, InteractionHand.MAIN_HAND.asEquipmentSlot());
             if (stack.isEmpty() && !cloneStack.isEmpty() && player instanceof Player player1)
-                net.neoforged.neoforge.event.EventHooks.onPlayerDestroyItem(player1, cloneStack, InteractionHand.MAIN_HAND);
+                com.direwolf20.justdirethings.compat.common.EventHooks.onPlayerDestroyItem(player1, cloneStack, InteractionHand.MAIN_HAND);
         }
     }
 
     public static int testUseTool(ItemStack stack) {
         if (stack.getItem() instanceof PoweredTool poweredTool) {
-            EnergyHandler energyStorage = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+            EnergyHandler energyStorage = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
             if (energyStorage == null) return -1; //Shouldn't Happen!
             return energyStorage.getAmountAsInt() - poweredTool.getBlockBreakFECost();
         } else {
@@ -227,7 +226,7 @@ public class Helpers {
 
     public static int testUseTool(ItemStack stack, int cost) {
         if (stack.getItem() instanceof PoweredItem) {
-            EnergyHandler energyStorage = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+            EnergyHandler energyStorage = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
             if (energyStorage == null) return -1; //Shouldn't Happen!
             return energyStorage.getAmountAsInt() - cost;
         } else {
@@ -237,7 +236,7 @@ public class Helpers {
 
     public static int testUseTool(ItemStack stack, Ability ability) {
         if (stack.getItem() instanceof PoweredItem) {
-            EnergyHandler energyStorage = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+            EnergyHandler energyStorage = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
             if (energyStorage == null) return -1; //Shouldn't Happen!
             return energyStorage.getAmountAsInt() - ability.getFeCost();
         } else {
@@ -247,7 +246,7 @@ public class Helpers {
 
     public static int testUseTool(ItemStack stack, Ability ability, int multiplier) {
         if (stack.getItem() instanceof PoweredItem) {
-            EnergyHandler energyStorage = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+            EnergyHandler energyStorage = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
             if (energyStorage == null) return -1; //Shouldn't Happen!
             return energyStorage.getAmountAsInt() - (ability.getFeCost() * multiplier);
         } else {
@@ -537,39 +536,39 @@ public class Helpers {
 
     public static boolean doLavaRepair(ItemStack stack, ItemEntity entity) {
         if (isInLava(entity)) {
-            stack.set(JustDireDataComponents.FLOATINGTICKS, 0);
-            stack.set(JustDireDataComponents.LAVAREPAIR_LAVAPOS, entity.blockPosition());
+            stack.set(JustDireDataComponents.FLOATINGTICKS.get(), 0);
+            stack.set(JustDireDataComponents.LAVAREPAIR_LAVAPOS.get(), entity.blockPosition());
             entity.setPickUpDelay(85);
             entity.setOnGround(true);
         }
         if (!validateLava(stack, entity)) {
-            stack.remove(JustDireDataComponents.FLOATINGTICKS);
-            stack.remove(JustDireDataComponents.LAVAREPAIR_LAVAPOS);
+            stack.remove(JustDireDataComponents.FLOATINGTICKS.get());
+            stack.remove(JustDireDataComponents.LAVAREPAIR_LAVAPOS.get());
             entity.setOnGround(false);
         }
-        if (stack.has(JustDireDataComponents.FLOATINGTICKS)) {
+        if (stack.has(JustDireDataComponents.FLOATINGTICKS.get())) {
             if (entity.position().y - getLavaPos(stack).getY() < 3)
                 entity.setDeltaMovement(new Vec3(0, 0.05, 0)); // Slower floating effect
             else
                 entity.setDeltaMovement(new Vec3(0, 0.005, 0)); // Slower floating effect
             entity.move(MoverType.SELF, entity.getDeltaMovement());
-            stack.update(JustDireDataComponents.FLOATINGTICKS, 0, v -> v + 1);
+            stack.set(JustDireDataComponents.FLOATINGTICKS.get(), stack.getOrDefault(JustDireDataComponents.FLOATINGTICKS.get(), 0) + 1);
             entity.setOnGround(true);
-            if (stack.getOrDefault(JustDireDataComponents.FLOATINGTICKS, 0) >= 80) {
+            if (stack.getOrDefault(JustDireDataComponents.FLOATINGTICKS.get(), 0) >= 80) {
                 turnLavaIntoObsidian(stack, entity);
                 repairItem(stack);
-                stack.remove(JustDireDataComponents.FLOATINGTICKS);
-                stack.remove(JustDireDataComponents.LAVAREPAIR_LAVAPOS);
+                stack.remove(JustDireDataComponents.FLOATINGTICKS.get());
+                stack.remove(JustDireDataComponents.LAVAREPAIR_LAVAPOS.get());
                 entity.setOnGround(false);
             }
-            if (!entity.level().isClientSide() && stack.getOrDefault(JustDireDataComponents.FLOATINGTICKS, 0) < 40)
+            if (!entity.level().isClientSide() && stack.getOrDefault(JustDireDataComponents.FLOATINGTICKS.get(), 0) < 40)
                 doParticles(stack, entity);
         }
         return false; // Return false to allow normal item update processing
     }
 
     private static BlockPos getLavaPos(ItemStack stack) {
-        return stack.getOrDefault(JustDireDataComponents.LAVAREPAIR_LAVAPOS, BlockPos.ZERO);
+        return stack.getOrDefault(JustDireDataComponents.LAVAREPAIR_LAVAPOS.get(), BlockPos.ZERO);
     }
 
     private static void doParticles(ItemStack itemStack, ItemEntity entity) {

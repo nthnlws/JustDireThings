@@ -22,8 +22,8 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.ItemAbility;
+import com.direwolf20.justdirethings.compat.common.ItemAbilities;
+import com.direwolf20.justdirethings.compat.common.ItemAbility;
 
 import javax.annotation.Nullable;
 import java.util.Optional;
@@ -60,13 +60,13 @@ public class BasePaxel extends BasePickaxe {
         }
 
         if (context.getClickedFace() != Direction.DOWN) {
-            BlockState flattened = oldState.getToolModifiedState(context, ItemAbilities.SHOVEL_FLATTEN, false);
+            BlockState flattened = com.direwolf20.justdirethings.compat.common.ToolModifiedStateHelper.getToolModifiedState(oldState, context, ItemAbilities.SHOVEL_FLATTEN, false);
             BlockState updatedState = null;
             if (flattened != null && level.getBlockState(pos.above()).isAir()) {
                 level.playSound(player, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.BLOCKS, 1.0F, 1.0F);
                 updatedState = flattened;
             } else {
-                BlockState doused = oldState.getToolModifiedState(context, ItemAbilities.SHOVEL_DOUSE, false);
+                BlockState doused = com.direwolf20.justdirethings.compat.common.ToolModifiedStateHelper.getToolModifiedState(oldState, context, ItemAbilities.SHOVEL_DOUSE, false);
                 if (doused != null) {
                     if (!level.isClientSide()) {
                         level.levelEvent(null, 1009, pos, 0);
@@ -99,17 +99,17 @@ public class BasePaxel extends BasePickaxe {
     }
 
     private Optional<BlockState> evaluateAxeState(Level level, BlockPos pos, @Nullable Player player, BlockState oldState, UseOnContext context) {
-        BlockState stripped = oldState.getToolModifiedState(context, ItemAbilities.AXE_STRIP, false);
+        BlockState stripped = com.direwolf20.justdirethings.compat.common.ToolModifiedStateHelper.getToolModifiedState(oldState, context, ItemAbilities.AXE_STRIP, false);
         if (stripped != null) {
             level.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0F, 1.0F);
             return Optional.of(stripped);
         }
-        BlockState scraped = oldState.getToolModifiedState(context, ItemAbilities.AXE_SCRAPE, false);
+        BlockState scraped = com.direwolf20.justdirethings.compat.common.ToolModifiedStateHelper.getToolModifiedState(oldState, context, ItemAbilities.AXE_SCRAPE, false);
         if (scraped != null) {
             spawnSoundAndParticle(level, pos, player, oldState, SoundEvents.AXE_SCRAPE, 3005);
             return Optional.of(scraped);
         }
-        BlockState waxOff = oldState.getToolModifiedState(context, ItemAbilities.AXE_WAX_OFF, false);
+        BlockState waxOff = com.direwolf20.justdirethings.compat.common.ToolModifiedStateHelper.getToolModifiedState(oldState, context, ItemAbilities.AXE_WAX_OFF, false);
         if (waxOff != null) {
             spawnSoundAndParticle(level, pos, player, oldState, SoundEvents.AXE_WAX_OFF, 3004);
             return Optional.of(waxOff);
@@ -127,8 +127,7 @@ public class BasePaxel extends BasePickaxe {
         }
     }
 
-    @Override
-    public boolean canPerformAction(ItemInstance stack, ItemAbility itemAbility) {
+        public boolean canPerformAction(ItemInstance stack, ItemAbility itemAbility) {
         return ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(itemAbility) ||
                 ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility);
     }
@@ -143,9 +142,8 @@ public class BasePaxel extends BasePickaxe {
         return (state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL) || state.is(BlockTags.MINEABLE_WITH_AXE)) ? super.getDestroySpeed(pStack, Blocks.COBBLESTONE.defaultBlockState()) : 1.0F;
     }
 
-    @Override
-    public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
+        public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
         if (oldStack.is(newStack.getItem())) return false;
-        return super.shouldCauseBlockBreakReset(oldStack, newStack);
+        return !ItemStack.isSameItem(oldStack, newStack);
     }
 }

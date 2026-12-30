@@ -16,8 +16,7 @@ public class BlazegoldHelmet extends BaseHelmet {
         registerAbility(Ability.STUPEFY, new AbilityParams(1, 1, 1, 1, 100, 600));
     }
 
-    @Override
-    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
+        public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
         if (canUseAbility(stack, Ability.LAVAREPAIR))
             return Helpers.doLavaRepair(stack, entity);
         return false;

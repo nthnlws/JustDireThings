@@ -32,7 +32,7 @@ public class FuelCanister extends Item {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
-        Level level = context.level();
+        Level level = com.direwolf20.justdirethings.compat.common.TooltipHelper.level(context);
         if (level == null) {
             return;
         }
@@ -51,7 +51,7 @@ public class FuelCanister extends Item {
         ItemStack itemstack = player.getItemInHand(hand);
         if (level.isClientSide()) return InteractionResult.PASS;
 
-        player.openMenu(new SimpleMenuProvider(
+        com.direwolf20.justdirethings.compat.common.MenuHelper.openMenu((net.minecraft.server.level.ServerPlayer) player, new SimpleMenuProvider(
                 (windowId, playerInventory, playerEntity) -> new FuelCanisterContainer(windowId, playerInventory, player, itemstack), Component.translatable("")), (buf -> {
             ItemStack.OPTIONAL_STREAM_CODEC.encode(buf, itemstack);
         }));
@@ -59,13 +59,11 @@ public class FuelCanister extends Item {
         return InteractionResult.PASS;
     }
 
-    @Override
-    public int getBurnTime(ItemStack stack, @Nullable RecipeType<?> recipeType, FuelValues fuelValues) {
+        public int getBurnTime(ItemStack stack, @Nullable RecipeType<?> recipeType, FuelValues fuelValues) {
         return getFuelLevel(stack) >= Config.FUEL_CANISTER_MINIMUM_TICKS_CONSUMED.get() ? Config.FUEL_CANISTER_MINIMUM_TICKS_CONSUMED.get() : 0;
     }
 
-    @Override
-    public @Nullable ItemStackTemplate getCraftingRemainder(net.minecraft.world.item.ItemInstance instance) {
+        public @Nullable ItemStackTemplate getCraftingRemainder(net.minecraft.world.item.ItemInstance instance) {
         // Retain crafting-remainder semantics: return a decremented-fuel copy of this canister.
         if (!(instance instanceof ItemStack source)) return null;
         ItemStack copy = source.copy();
@@ -74,15 +72,15 @@ public class FuelCanister extends Item {
     }
 
     public static int getFuelLevel(ItemStack stack) {
-        return stack.getOrDefault(JustDireDataComponents.FUELCANISTER_FUELLEVEL, 0);
+        return stack.getOrDefault(JustDireDataComponents.FUELCANISTER_FUELLEVEL.get(), 0);
     }
 
     public static void setFuelLevel(ItemStack stack, int fuelLevel) {
-        stack.set(JustDireDataComponents.FUELCANISTER_FUELLEVEL, fuelLevel);
+        stack.set(JustDireDataComponents.FUELCANISTER_FUELLEVEL.get(), fuelLevel);
     }
 
     public static double getBurnSpeed(ItemStack stack) {
-        return stack.getOrDefault(JustDireDataComponents.FUELCANISTER_BURNSPEED, 1.0);
+        return stack.getOrDefault(JustDireDataComponents.FUELCANISTER_BURNSPEED.get(), 1.0);
     }
 
     public static int getBurnSpeedMultiplier(ItemStack stack) {
@@ -91,7 +89,7 @@ public class FuelCanister extends Item {
     }
 
     public static void setBurnSpeed(ItemStack stack, double burnSpeed) {
-        stack.set(JustDireDataComponents.FUELCANISTER_BURNSPEED, burnSpeed);
+        stack.set(JustDireDataComponents.FUELCANISTER_BURNSPEED.get(), burnSpeed);
     }
 
     public static void decrementFuel(ItemStack stack) {
@@ -110,7 +108,7 @@ public class FuelCanister extends Item {
 
     public static int incrementFuel(ItemStack stack, ItemStack fuelStack, FuelValues fuelValues) {
         int currentFuel = getFuelLevel(stack);
-        int fuelPerPiece = fuelStack.getBurnTime(RecipeType.SMELTING, fuelValues);
+        int fuelPerPiece = fuelValues.burnDuration(fuelStack);
         if (fuelPerPiece == 0) return 0;
         double currentBurnSpeedMultiplier = getBurnSpeed(stack);
         int fuelMultiplier = 1;

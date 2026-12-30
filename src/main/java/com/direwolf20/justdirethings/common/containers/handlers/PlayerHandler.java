@@ -2,12 +2,12 @@ package com.direwolf20.justdirethings.common.containers.handlers;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.transfer.DelegatingResourceHandler;
-import net.neoforged.neoforge.transfer.RangedResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.direwolf20.justdirethings.compat.transfer.DelegatingResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.RangedResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.PlayerInventoryWrapper;
+import com.direwolf20.justdirethings.compat.transfer.transaction.TransactionContext;
 
 public class PlayerHandler extends DelegatingResourceHandler<ItemResource> {
     public final Player player;

@@ -134,8 +134,7 @@ public class AreaAffectingBER<T extends BlockEntity, S extends AreaAffectingBER.
         buffer.addVertex(pose.pose(), x3, y3, z3).setColor(r, g, b, alpha);
     }
 
-    @Override
-    public AABB getRenderBoundingBox(T blockEntity) {
+        public AABB getRenderBoundingBox(T blockEntity) {
         return AABB.encapsulatingFullBlocks(blockEntity.getBlockPos().above(10).north(10).east(10),
                 blockEntity.getBlockPos().below(10).south(10).west(10));
     }

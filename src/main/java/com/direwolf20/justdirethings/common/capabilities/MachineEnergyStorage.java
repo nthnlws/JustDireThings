@@ -1,8 +1,8 @@
 package com.direwolf20.justdirethings.common.capabilities;
 
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.direwolf20.justdirethings.compat.transfer.energy.SimpleEnergyHandler;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.transfer.transaction.TransactionContext;
 
 public class MachineEnergyStorage extends SimpleEnergyHandler {
 

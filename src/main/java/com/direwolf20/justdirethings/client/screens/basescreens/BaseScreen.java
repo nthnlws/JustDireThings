@@ -27,6 +27,14 @@ public abstract class BaseScreen<T extends BaseContainer> extends AbstractContai
         }
     }
 
+    public int getLeftPos() {
+        return this.leftPos;
+    }
+
+    public int getTopPos() {
+        return this.topPos;
+    }
+
     @Override
     public boolean isPauseScreen() {
         return false;
@@ -35,7 +43,7 @@ public abstract class BaseScreen<T extends BaseContainer> extends AbstractContai
     @Override
     public boolean keyPressed(KeyEvent event) {
         InputConstants.Key mouseKey = InputConstants.getKey(event);
-        if (event.key() == 256 || minecraft.options.keyInventory.isActiveAndMatches(mouseKey)) {
+        if (event.key() == 256 || net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(minecraft.options.keyInventory).equals(mouseKey)) {
             onClose();
             return true;
         }

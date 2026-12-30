@@ -8,7 +8,7 @@ import com.direwolf20.justdirethings.common.containers.ItemCollectorContainer;
 import com.direwolf20.justdirethings.common.network.data.ItemCollectorSettingsPayload;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 public class ItemCollectorScreen extends BaseMachineScreen<ItemCollectorContainer> {
     public boolean respectPickupDelay = false;

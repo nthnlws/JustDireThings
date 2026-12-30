@@ -47,7 +47,7 @@ public class InventoryHolder extends BaseMachineBlock {
 
     @Override
     public void openMenu(Player player, BlockPos blockPos) {
-        player.openMenu(new SimpleMenuProvider(
+        com.direwolf20.justdirethings.compat.common.MenuHelper.openMenu((net.minecraft.server.level.ServerPlayer) player, new SimpleMenuProvider(
                 (windowId, playerInventory, playerEntity) -> new InventoryHolderContainer(windowId, playerInventory, blockPos), Component.translatable("")), (buf -> {
             buf.writeBlockPos(blockPos);
         }));
@@ -64,8 +64,8 @@ public class InventoryHolder extends BaseMachineBlock {
         if (!world.isClientSide() && entity instanceof Player player) {
             BlockEntity blockEntity = world.getBlockEntity(pos);
             if (blockEntity instanceof InventoryHolderBE inventoryHolderBE) {
-                if (stack.has(JustDireDataComponents.CUSTOM_DATA_1)) {
-                    CompoundTag compound = stack.get(JustDireDataComponents.CUSTOM_DATA_1).copyTag();
+                if (stack.has(JustDireDataComponents.CUSTOM_DATA_1.get())) {
+                    CompoundTag compound = stack.get(JustDireDataComponents.CUSTOM_DATA_1.get()).copyTag();
                     if (!compound.isEmpty()) {
                         ValueInput input = TagValueInput.create(ProblemReporter.DISCARDING, world.registryAccess(), compound);
                         inventoryHolderBE.loadInventory(input);
@@ -87,7 +87,7 @@ public class InventoryHolder extends BaseMachineBlock {
             ((InventoryHolderBE) blockEntity).saveInventory(output);
             CompoundTag compoundTag = output.buildResult();
             if (!compoundTag.isEmpty()) {
-                itemStack.set(JustDireDataComponents.CUSTOM_DATA_1, CustomData.of(compoundTag));
+                itemStack.set(JustDireDataComponents.CUSTOM_DATA_1.get(), CustomData.of(compoundTag));
             }
             drops.clear(); // Clear any default drops
             drops.add(itemStack); // Add your custom item stack with NBT data

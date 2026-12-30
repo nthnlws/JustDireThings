@@ -12,11 +12,11 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.energy.EnergyHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
 
 import java.util.List;
 
@@ -26,7 +26,7 @@ public class TooltipHelpers {
         if (!(stack.getItem() instanceof PoweredItem poweredItem))
             return;
 
-        EnergyHandler energy = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+        EnergyHandler energy = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Energy.ITEM, stack, ItemAccess.forStack(stack));
         if (energy == null) {
             return;
         }
@@ -44,14 +44,14 @@ public class TooltipHelpers {
                 tooltip.add(Component.translatable("justdirethings.enabled")
                         .withStyle(ChatFormatting.GREEN)
                         .append(Component.literal(" ")
-                                .append(Component.translatable("justdirethings.presshotkey", KeyBindings.toggleTool.getKey().getDisplayName())
+                                .append(Component.translatable("justdirethings.presshotkey", net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(KeyBindings.toggleTool).getDisplayName())
                                         .withStyle(ChatFormatting.DARK_GRAY)))
                 );
             else
                 tooltip.add(Component.translatable("justdirethings.disabled")
                         .withStyle(ChatFormatting.DARK_RED)
                         .append(Component.literal(" ")
-                                .append(Component.translatable("justdirethings.presshotkey", KeyBindings.toggleTool.getKey().getDisplayName())
+                                .append(Component.translatable("justdirethings.presshotkey", net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(KeyBindings.toggleTool).getDisplayName())
                                         .withStyle(ChatFormatting.DARK_GRAY)))
                 );
         }
@@ -111,7 +111,7 @@ public class TooltipHelpers {
         ResourceHandler<ItemResource> handler = ItemAccess.forStack(stack).getCapability(Capabilities.Item.ITEM);
         ItemStack fuelStack = handler == null ? ItemStack.EMPTY : handler.getResource(0).toStack(handler.getAmountAsInt(0));
         if (Minecraft.getInstance().hasShiftDown()) {
-            tooltip.add(Component.translatable("justdirethings.pocketgeneratorburntime", stack.getOrDefault(JustDireDataComponents.POCKETGEN_COUNTER, 0), stack.getOrDefault(JustDireDataComponents.POCKETGEN_MAXBURN, 0)).withStyle(ChatFormatting.DARK_RED));
+            tooltip.add(Component.translatable("justdirethings.pocketgeneratorburntime", stack.getOrDefault(JustDireDataComponents.POCKETGEN_COUNTER.get(), 0), stack.getOrDefault(JustDireDataComponents.POCKETGEN_MAXBURN.get(), 0)).withStyle(ChatFormatting.DARK_RED));
             if (fuelStack.isEmpty())
                 tooltip.add(Component.translatable("justdirethings.pocketgeneratornofuel").withStyle(ChatFormatting.RED));
             else

@@ -3,8 +3,8 @@ package com.direwolf20.justdirethings.common.capabilities;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemStacksResourceHandler;
 import org.jetbrains.annotations.Nullable;
 
 public class GeneratorItemHandler extends ItemStacksResourceHandler {
@@ -28,6 +28,6 @@ public class GeneratorItemHandler extends ItemStacksResourceHandler {
         if (resource.isEmpty()) return false;
         Level level = holder == null ? null : holder.getLevel();
         if (level == null) return true;
-        return resource.toStack().getBurnTime(RecipeType.SMELTING, level.fuelValues()) > 0;
+        return level.fuelValues().burnDuration(resource.toStack()) > 0;
     }
 }

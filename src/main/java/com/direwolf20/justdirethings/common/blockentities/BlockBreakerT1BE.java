@@ -24,9 +24,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+
+import net.fabricmc.fabric.api.entity.FakePlayer;
+
 
 import java.util.*;
 
@@ -228,19 +228,18 @@ public class BlockBreakerT1BE extends BaseMachineBE implements RedstoneControlle
         float toolDestroySpeed = tool.getDestroySpeed(blockState);
         if (toolDestroySpeed > 1.0F) {
             HolderLookup.RegistryLookup<Enchantment> registrylookup = level.getServer().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-            int efficiency = tool.getEnchantmentLevel(registrylookup.getOrThrow(Enchantments.EFFICIENCY));
+            int efficiency = net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(registrylookup.getOrThrow(Enchantments.EFFICIENCY), tool);
             if (efficiency > 0) {
                 toolDestroySpeed += (float) (efficiency * efficiency + 1);
             }
         }
-        toolDestroySpeed = net.neoforged.neoforge.event.EventHooks.getBreakSpeed(player, blockState, toolDestroySpeed, blockPos);
+        toolDestroySpeed = com.direwolf20.justdirethings.compat.common.EventHooks.getBreakSpeed(player, blockState, toolDestroySpeed, blockPos);
         return toolDestroySpeed;
     }
 
     public boolean tryBreakBlock(ItemStack tool, FakePlayer fakePlayer, BlockPos breakPos, BlockState blockState) {
         setFakePlayerData(tool, fakePlayer, breakPos, getFacing());
-        BreakBlockEvent event = new BreakBlockEvent(level, breakPos, level.getBlockState(breakPos), fakePlayer);
-        boolean cancelled = NeoForge.EVENT_BUS.post(event).isCanceled();
+        boolean cancelled = !net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(level, fakePlayer, breakPos, level.getBlockState(breakPos), level.getBlockEntity(breakPos));
         if (!cancelled) {
             breakBlock(fakePlayer, breakPos, tool, blockState);
         }
@@ -264,9 +263,9 @@ public class BlockBreakerT1BE extends BaseMachineBE implements RedstoneControlle
 
     private void writeToolBack(ItemStack itemStack) {
         if (itemStack.isEmpty()) {
-            getMachineHandler().set(0, net.neoforged.neoforge.transfer.item.ItemResource.EMPTY, 0);
+            getMachineHandler().set(0, com.direwolf20.justdirethings.compat.transfer.item.ItemResource.EMPTY, 0);
         } else {
-            getMachineHandler().set(0, net.neoforged.neoforge.transfer.item.ItemResource.of(itemStack), itemStack.getCount());
+            getMachineHandler().set(0, com.direwolf20.justdirethings.compat.transfer.item.ItemResource.of(itemStack), itemStack.getCount());
         }
         setChanged();
     }

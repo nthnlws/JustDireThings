@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.client.fluid.FluidTintSource;
+import com.direwolf20.justdirethings.compat.client.FluidTintSource;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Random;
@@ -70,10 +70,7 @@ public class ParadoxParticle extends BreakingItemParticle {
             FluidModel fluidModel = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluidState);
             TextureAtlasSprite fluidSprite = fluidModel.stillMaterial().sprite();
             this.setSprite(fluidSprite);
-            FluidTintSource tintSource = fluidModel.fluidTintSource();
-            int tint = tintSource != null
-                    ? tintSource.colorInWorld(fluidState, blockState, (net.minecraft.client.renderer.block.BlockAndTintGetter) level, sourcePos)
-                    : -1;
+            int tint = com.direwolf20.justdirethings.compat.client.FluidModelHelper.getFluidColor(liquidBlock.fluid);
             this.rCol *= (float) (tint >> 16 & 255) / 255.0F;
             this.gCol *= (float) (tint >> 8 & 255) / 255.0F;
             this.bCol *= (float) (tint & 255) / 255.0F;

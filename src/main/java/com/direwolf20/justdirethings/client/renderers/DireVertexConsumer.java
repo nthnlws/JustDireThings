@@ -2,7 +2,7 @@ package com.direwolf20.justdirethings.client.renderers;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.util.Mth;
-import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
+import com.direwolf20.justdirethings.compat.client.VertexConsumerWrapper;
 
 
 public class DireVertexConsumer extends VertexConsumerWrapper {

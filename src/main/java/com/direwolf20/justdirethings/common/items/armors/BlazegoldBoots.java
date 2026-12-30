@@ -17,8 +17,7 @@ public class BlazegoldBoots extends BaseBoots {
         registerAbility(Ability.GROUNDSTOMP, new AbilityParams(1, 2, 1, 2, 0, 200));
     }
 
-    @Override
-    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
+        public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
         if (canUseAbility(stack, Ability.LAVAREPAIR))
             return Helpers.doLavaRepair(stack, entity);
         return false;

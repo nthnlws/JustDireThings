@@ -10,7 +10,7 @@ import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 
 import javax.annotation.Nullable;
 import java.util.OptionalInt;
@@ -32,7 +32,6 @@ public class UsefulFakePlayer extends FakePlayer {
         return OptionalInt.empty();
     }
 
-    @Override
     public OptionalInt openMenu(@Nullable MenuProvider menu, @Nullable Consumer<RegistryFriendlyByteBuf> extraDataWriter) {
         return OptionalInt.empty();
     }

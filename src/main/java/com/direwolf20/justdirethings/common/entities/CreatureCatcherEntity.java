@@ -25,8 +25,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.entity.PartEntity;
+import com.direwolf20.justdirethings.compat.common.Tags;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
@@ -199,7 +199,7 @@ public class CreatureCatcherEntity extends ThrowableItemProjectile {
         TagValueOutput entityOutput = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, entity.registryAccess());
         entity.save(entityOutput);
         ItemStack itemStack = new ItemStack(getDefaultItem());
-        itemStack.set(ENTITIYTYPE, EntityType.getKey(entity.getType()).toString());
+        itemStack.set(ENTITIYTYPE.get(), EntityType.getKey(entity.getType()).toString());
         itemStack.set(DataComponents.ENTITY_DATA, TypedEntityData.of(entity.getType(), entityOutput.buildResult()));
         return itemStack;
     }
@@ -212,8 +212,8 @@ public class CreatureCatcherEntity extends ThrowableItemProjectile {
     }
 
     public static Mob getEntityFromItemStack(ItemStack itemStack, Level level) {
-        if (!itemStack.has(ENTITIYTYPE)) return null;
-        EntityType<?> type = EntityType.byString(itemStack.get(ENTITIYTYPE)).orElse(null);
+        if (!itemStack.has(ENTITIYTYPE.get())) return null;
+        EntityType<?> type = EntityType.byString(itemStack.get(ENTITIYTYPE.get())).orElse(null);
         if (type == null) return null;
         Entity entity = type.create(level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
         if (!(entity instanceof Mob)) return null;
@@ -228,9 +228,9 @@ public class CreatureCatcherEntity extends ThrowableItemProjectile {
     protected boolean canCapture(Entity entity) {
         if (!entity.isAlive())
             return false;
-        if (entity.isMultipartEntity())
+        if (entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)
             return false;
-        if (entity instanceof PartEntity<?>)
+        if (entity instanceof EnderDragonPart)
             return false;
         if (entity.getType().builtInRegistryHolder().is(Tags.EntityTypes.CAPTURING_NOT_SUPPORTED))
             return false;

@@ -63,7 +63,7 @@ public class FerricoreWrench extends Item {
             if (state.getBlock() instanceof BaseMachineBlock baseMachineBlock)
                 rotatedState = baseMachineBlock.direRotate(state, level, pos, Rotation.CLOCKWISE_90);
             else
-                rotatedState = state.rotate(level, pos, Rotation.CLOCKWISE_90);
+                rotatedState = state.rotate(Rotation.CLOCKWISE_90);
             if (rotatedState.equals(state))
                 return InteractionResult.PASS;
             level.setBlock(pos, rotatedState, 3);
@@ -103,21 +103,21 @@ public class FerricoreWrench extends Item {
     }
 
     public static GlobalPos getBoundTo(ItemStack stack) {
-        return stack.getOrDefault(JustDireDataComponents.BOUND_GLOBAL_POS, null);
+        return stack.getOrDefault(JustDireDataComponents.BOUND_GLOBAL_POS.get(), null);
     }
 
     public static void setBoundTo(ItemStack stack, GlobalPos globalPos) {
-        stack.set(JustDireDataComponents.BOUND_GLOBAL_POS, globalPos);
+        stack.set(JustDireDataComponents.BOUND_GLOBAL_POS.get(), globalPos);
     }
 
     public static void removeBoundTo(ItemStack stack) {
-        stack.remove(JustDireDataComponents.BOUND_GLOBAL_POS);
+        stack.remove(JustDireDataComponents.BOUND_GLOBAL_POS.get());
     }
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
-        Level level = context.level();
+        Level level = com.direwolf20.justdirethings.compat.common.TooltipHelper.level(context);
         if (level == null) {
             return;
         }

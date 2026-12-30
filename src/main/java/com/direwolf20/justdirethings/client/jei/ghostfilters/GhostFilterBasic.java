@@ -8,7 +8,7 @@ import mezz.jei.api.ingredients.ITypedIngredient;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,7 +19,7 @@ public class GhostFilterBasic implements IGhostIngredientHandler<BaseScreen> {
         List<Target<I>> targets = new ArrayList<>();
 
         for (Slot slot : gui.getMenu().slots) {
-            Rect2i bounds = new Rect2i(gui.getGuiLeft() + slot.x, gui.getGuiTop() + slot.y, 16, 16);
+            Rect2i bounds = new Rect2i(gui.getLeftPos() + slot.x, gui.getTopPos() + slot.y, 16, 16);
 
             if (ingredient.getIngredient() instanceof ItemStack && (slot instanceof FilterBasicSlot)) {
                 targets.add(new Target<I>() {

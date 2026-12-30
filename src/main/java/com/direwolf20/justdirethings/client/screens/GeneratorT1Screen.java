@@ -102,7 +102,7 @@ public class GeneratorT1Screen extends BaseMachineScreen<GeneratorT1Container> {
         if (this.menu.getCarried().isEmpty() && this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
             ItemStack fuelStack = this.hoveredSlot.getItem();
             FuelValues fuelValues = minecraft != null && minecraft.level != null ? minecraft.level.fuelValues() : null;
-            int burnTime = fuelValues != null ? fuelStack.getBurnTime(RecipeType.SMELTING, fuelValues) : 0;
+            int burnTime = fuelValues != null ? fuelValues.burnDuration(fuelStack) : 0;
             if (burnTime > 0) {
                 int fuelBurnMultiplier = 1;
                 if (fuelStack.getItem() instanceof Coal_T1 direCoal) {
@@ -114,7 +114,7 @@ public class GeneratorT1Screen extends BaseMachineScreen<GeneratorT1Container> {
                 }
                 List<Component> tooltip = new ArrayList<>(this.getTooltipFromContainerItem(fuelStack));
                 tooltip.add(Component.translatable("justdirethings.screen.burnspeedmultiplier", fuelBurnMultiplier).withStyle(ChatFormatting.RED));
-                graphics.setTooltipForNextFrame(this.font, tooltip, fuelStack.getTooltipImage(), fuelStack, mouseX, mouseY);
+                graphics.setTooltipForNextFrame(this.font, tooltip, fuelStack.getTooltipImage(), mouseX, mouseY);
                 return;
             }
         }

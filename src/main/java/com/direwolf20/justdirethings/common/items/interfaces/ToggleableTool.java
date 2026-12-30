@@ -37,9 +37,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -207,9 +207,10 @@ public interface ToggleableTool extends ToggleableItem {
 
     static int getInstantRFCost(float cumulativeDestroy, Level level, ItemStack stack) {
         int rfCost = Math.max(Ability.INSTABREAK.getFeCost(), Ability.INSTABREAK.getFeCost() * (int) cumulativeDestroy);
-        if (level.holder(Enchantments.EFFICIENCY).isPresent()) {
-            Holder<Enchantment> holder = level.holder(Enchantments.EFFICIENCY).get();
-            int efficiency = stack.getEnchantmentLevel(holder);
+        var optHolder = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).get(Enchantments.EFFICIENCY);
+        if (optHolder.isPresent()) {
+            Holder<Enchantment> holder = optHolder.get();
+            int efficiency = net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(holder, stack);
             if (efficiency > 0) {
                 float discount = 0.1f * efficiency;
                 rfCost = rfCost - (int) (rfCost * discount);
@@ -289,8 +290,8 @@ public interface ToggleableTool extends ToggleableItem {
     }
 
     static int getAnyCooldown(ItemStack itemStack, Ability ability) {
-        if (!itemStack.has(JustDireDataComponents.ABILITY_COOLDOWNS)) return -1;
-        List<ToolRecords.AbilityCooldown> abilityCooldowns = itemStack.get(JustDireDataComponents.ABILITY_COOLDOWNS);
+        if (!itemStack.has(JustDireDataComponents.ABILITY_COOLDOWNS.get())) return -1;
+        List<ToolRecords.AbilityCooldown> abilityCooldowns = itemStack.get(JustDireDataComponents.ABILITY_COOLDOWNS.get());
         for (ToolRecords.AbilityCooldown abilityCooldown : abilityCooldowns) {
             if (abilityCooldown.abilityName().equals(ability.getName()))
                 return abilityCooldown.cooldownTicks();
@@ -299,8 +300,8 @@ public interface ToggleableTool extends ToggleableItem {
     }
 
     static int getCooldown(ItemStack itemStack, Ability ability, boolean active) {
-        if (!itemStack.has(JustDireDataComponents.ABILITY_COOLDOWNS)) return -1;
-        List<ToolRecords.AbilityCooldown> abilityCooldowns = itemStack.get(JustDireDataComponents.ABILITY_COOLDOWNS);
+        if (!itemStack.has(JustDireDataComponents.ABILITY_COOLDOWNS.get())) return -1;
+        List<ToolRecords.AbilityCooldown> abilityCooldowns = itemStack.get(JustDireDataComponents.ABILITY_COOLDOWNS.get());
         for (ToolRecords.AbilityCooldown abilityCooldown : abilityCooldowns) {
             if (abilityCooldown.abilityName().equals(ability.getName()) && abilityCooldown.isactive() == active) {
                 return abilityCooldown.cooldownTicks();
@@ -310,9 +311,9 @@ public interface ToggleableTool extends ToggleableItem {
     }
 
     static void tickCooldowns(Level level, ItemStack itemStack, Player player) {
-        if (level.isClientSide() || !itemStack.has(JustDireDataComponents.ABILITY_COOLDOWNS)) return;
+        if (level.isClientSide() || !itemStack.has(JustDireDataComponents.ABILITY_COOLDOWNS.get())) return;
         Set<ToolRecords.AbilityCooldown> cooldownsToRemove = new HashSet<>();
-        List<ToolRecords.AbilityCooldown> abilityCooldowns = new ArrayList<>(itemStack.getOrDefault(JustDireDataComponents.ABILITY_COOLDOWNS, new ArrayList<>()));
+        List<ToolRecords.AbilityCooldown> abilityCooldowns = new ArrayList<>(itemStack.getOrDefault(JustDireDataComponents.ABILITY_COOLDOWNS.get(), new ArrayList<>()));
         for (int i = 0; i < abilityCooldowns.size(); i++) {
             ToolRecords.AbilityCooldown abilityCooldown = abilityCooldowns.get(i);
             int cooldown = abilityCooldown.cooldownTicks();
@@ -345,9 +346,9 @@ public interface ToggleableTool extends ToggleableItem {
             Helpers.playSoundToAll(player, SoundEvents.ENDER_EYE_DEATH, 1.0F, 1.0F);
         }
         if (abilityCooldowns.isEmpty())
-            itemStack.remove(JustDireDataComponents.ABILITY_COOLDOWNS);
+            itemStack.remove(JustDireDataComponents.ABILITY_COOLDOWNS.get());
         else
-            itemStack.set(JustDireDataComponents.ABILITY_COOLDOWNS, abilityCooldowns);
+            itemStack.set(JustDireDataComponents.ABILITY_COOLDOWNS.get(), abilityCooldowns);
     }
 
     static void cooldownDataClear(ItemStack itemStack, Ability ability) {
@@ -357,15 +358,15 @@ public interface ToggleableTool extends ToggleableItem {
 
     static void addCooldown(ItemStack itemStack, Ability ability, int cooldown, boolean active) {
         List<ToolRecords.AbilityCooldown> abilityCooldowns;
-        if (itemStack.has(JustDireDataComponents.ABILITY_COOLDOWNS))
-            abilityCooldowns = itemStack.get(JustDireDataComponents.ABILITY_COOLDOWNS);
+        if (itemStack.has(JustDireDataComponents.ABILITY_COOLDOWNS.get()))
+            abilityCooldowns = itemStack.get(JustDireDataComponents.ABILITY_COOLDOWNS.get());
         else
             abilityCooldowns = new ArrayList<>();
         ToolRecords.AbilityCooldown cooldownRecord = new ToolRecords.AbilityCooldown(
                 ability.getName(), cooldown, active
         );
         abilityCooldowns.add(cooldownRecord);
-        itemStack.set(JustDireDataComponents.ABILITY_COOLDOWNS, abilityCooldowns);
+        itemStack.set(JustDireDataComponents.ABILITY_COOLDOWNS.get(), abilityCooldowns);
     }
 
     static boolean isItemEquipped(ItemStack itemStack, Player player) {
@@ -496,7 +497,7 @@ public interface ToggleableTool extends ToggleableItem {
         BlockPos pPos = pContext.getClickedPos();
         BlockEntity blockEntity = pLevel.getBlockEntity(pPos);
         if (blockEntity == null) return false;
-        ResourceHandler<ItemResource> handler = pLevel.getCapability(Capabilities.Item.BLOCK, pPos, pContext.getClickedFace());
+        ResourceHandler<ItemResource> handler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getBlockCapability(Capabilities.Item.BLOCK, pLevel, pPos, null, null, pContext.getClickedFace());
         if (handler == null) return false;
         if (pContext.getLevel().isClientSide()) return true;
         NBTHelpers.BoundInventory boundInventory = ToggleableTool.getBoundInventory(pStack);
@@ -562,7 +563,7 @@ public interface ToggleableTool extends ToggleableItem {
 
     static void toggleSetting(ItemStack stack, String setting) {
         Ability toolAbility = Ability.byName(setting);
-        stack.update(JustDireDataComponents.ABILITY_TOGGLES.get(toolAbility), true, val -> !val);
+        stack.update(JustDireDataComponents.ABILITY_TOGGLES.get(toolAbility).get(), true, val -> !val);
     }
 
     /**
@@ -585,16 +586,16 @@ public interface ToggleableTool extends ToggleableItem {
     }
 
     static void setBoundInventory(ItemStack stack, NBTHelpers.BoundInventory boundInventory) {
-        stack.set(JustDireDataComponents.BOUND_INVENTORY, boundInventory);
+        stack.set(JustDireDataComponents.BOUND_INVENTORY.get(), boundInventory);
     }
 
     static void removeBoundInventory(ItemStack stack) {
-        stack.remove(JustDireDataComponents.BOUND_INVENTORY);
+        stack.remove(JustDireDataComponents.BOUND_INVENTORY.get());
     }
 
     @Nullable
     static NBTHelpers.BoundInventory getBoundInventory(ItemStack stack) {
-        return stack.getOrDefault(JustDireDataComponents.BOUND_INVENTORY, null);
+        return stack.getOrDefault(JustDireDataComponents.BOUND_INVENTORY.get(), null);
     }
 
     static ResourceHandler<ItemResource> getBoundHandler(ServerLevel serverLevel, ItemStack stack) {
@@ -606,37 +607,37 @@ public interface ToggleableTool extends ToggleableItem {
 
     static void setSetting(ItemStack stack, String setting, boolean value) {
         Ability toolAbility = Ability.byName(setting);
-        stack.set(JustDireDataComponents.ABILITY_TOGGLES.get(toolAbility), value);
+        stack.set(JustDireDataComponents.ABILITY_TOGGLES.get(toolAbility).get(), value);
     }
 
     static boolean getSetting(ItemStack stack, String setting) {
         Ability toolAbility = Ability.byName(setting);
-        return !stack.has(JustDireDataComponents.ABILITY_TOGGLES.get(toolAbility)) || stack.getOrDefault(JustDireDataComponents.ABILITY_TOGGLES.get(toolAbility), true); //Enabled by default
+        return !stack.has(JustDireDataComponents.ABILITY_TOGGLES.get(toolAbility).get()) || stack.getOrDefault(JustDireDataComponents.ABILITY_TOGGLES.get(toolAbility).get(), true); //Enabled by default
     }
 
     static boolean hasUpgrade(ItemStack stack, Ability ability) {
         if (!ability.requiresUpgrade()) return true;
-        return stack.getOrDefault(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability), false);
+        return stack.getOrDefault(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability).get(), false);
     }
 
     static void setCustomSetting(ItemStack stack, String setting, int value) {
         Ability toolAbility = Ability.byName(setting);
-        stack.set(JustDireDataComponents.ABILITY_CUSTOM_SETTINGS.get(toolAbility), value);
+        stack.set(JustDireDataComponents.ABILITY_CUSTOM_SETTINGS.get(toolAbility).get(), value);
     }
 
     static int getCustomSetting(ItemStack stack, String setting) {
         Ability toolAbility = Ability.byName(setting);
-        return stack.getOrDefault(JustDireDataComponents.ABILITY_CUSTOM_SETTINGS.get(toolAbility), 0);
+        return stack.getOrDefault(JustDireDataComponents.ABILITY_CUSTOM_SETTINGS.get(toolAbility).get(), 0);
     }
 
     static void setCustomSetting2(ItemStack stack, String setting, int value) {
         Ability toolAbility = Ability.byName(setting);
-        stack.set(JustDireDataComponents.ABILITY_CUSTOM_SETTINGS_2.get(toolAbility), value);
+        stack.set(JustDireDataComponents.ABILITY_CUSTOM_SETTINGS_2.get(toolAbility).get(), value);
     }
 
     static int getCustomSetting2(ItemStack stack, String setting) {
         Ability toolAbility = Ability.byName(setting);
-        return stack.getOrDefault(JustDireDataComponents.ABILITY_CUSTOM_SETTINGS_2.get(toolAbility), 0);
+        return stack.getOrDefault(JustDireDataComponents.ABILITY_CUSTOM_SETTINGS_2.get(toolAbility).get(), 0);
     }
 
     static void setToolValue(ItemStack stack, String setting, int value) {
@@ -645,7 +646,7 @@ public interface ToggleableTool extends ToggleableItem {
         int min = abilityParams.minSlider;
         int max = abilityParams.maxSlider;
         int setValue = Math.max(min, Math.min(max, value));
-        stack.set(JustDireDataComponents.ABILITY_VALUES.get(toolAbility), setValue);
+        stack.set(JustDireDataComponents.ABILITY_VALUES.get(toolAbility).get(), setValue);
     }
 
     static int getToolValue(ItemStack stack, String setting) {
@@ -653,8 +654,8 @@ public interface ToggleableTool extends ToggleableItem {
         AbilityParams abilityParams = ((ToggleableTool) stack.getItem()).getAbilityParams(toolAbility);
         int min = abilityParams.minSlider;
         int max = abilityParams.maxSlider;
-        if (stack.has(JustDireDataComponents.ABILITY_VALUES.get(toolAbility)))
-            return Math.max(min, Math.min(max, stack.getOrDefault(JustDireDataComponents.ABILITY_VALUES.get(toolAbility), abilityParams.defaultValue)));
+        if (stack.has(JustDireDataComponents.ABILITY_VALUES.get(toolAbility).get()))
+            return Math.max(min, Math.min(max, stack.getOrDefault(JustDireDataComponents.ABILITY_VALUES.get(toolAbility).get(), abilityParams.defaultValue)));
         return abilityParams.defaultValue;
     }
 }

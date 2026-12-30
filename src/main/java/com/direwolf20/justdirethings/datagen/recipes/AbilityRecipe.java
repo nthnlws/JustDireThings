@@ -42,7 +42,7 @@ public class AbilityRecipe implements SmithingRecipe {
             Ability ability = Ability.getAbilityFromUpgradeItem(upgrade.getItem());
             if (ability != null && toggleableTool.hasAbility(ability) && !ToggleableTool.hasUpgrade(base, ability) && Config.AVAILABLE_ABILITY_MAP.get(ability).get()) {
                 ItemStack itemstack1 = base.copyWithCount(1);
-                itemstack1.set(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability), true);
+                itemstack1.set(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability).get(), true);
                 return itemstack1;
             }
         }
@@ -58,7 +58,7 @@ public class AbilityRecipe implements SmithingRecipe {
         if (Config.SERVER_CONFIG.isLoaded() && !Config.AVAILABLE_ABILITY_MAP.get(ability).get())
             return new ItemStack(Items.AIR);
 
-        baseStack.set(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability), true);
+        baseStack.set(JustDireDataComponents.ABILITY_UPGRADE_INSTALLS.get(ability).get(), true);
         return baseStack;
     }
 

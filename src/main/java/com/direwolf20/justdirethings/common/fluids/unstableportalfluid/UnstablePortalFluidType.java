@@ -11,9 +11,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.common.SoundActions;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
+import com.direwolf20.justdirethings.compat.common.SoundActions;
+import com.direwolf20.justdirethings.compat.fluids.FluidStack;
+import com.direwolf20.justdirethings.compat.fluids.FluidType;
 import org.jetbrains.annotations.Nullable;
 
 public class UnstablePortalFluidType extends FluidType {

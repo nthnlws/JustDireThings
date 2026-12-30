@@ -16,7 +16,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.common.CommonHooks;
+import com.direwolf20.justdirethings.compat.common.CommonHooks;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -375,7 +375,7 @@ public class FakePlayerUtil {
                 double d3 = base.distanceTo(optVec.get());
 
                 if (d3 < d2 || d2 == 0.0D) {
-                    if (entity1.getRootVehicle() == player.getRootVehicle() && !entity1.canRiderInteract()) {
+                    if (entity1.getRootVehicle() == player.getRootVehicle() && true) {
                         if (d2 == 0.0D) {
                             pointedEntity = entity1;
                             vec3d3 = optVec.get();

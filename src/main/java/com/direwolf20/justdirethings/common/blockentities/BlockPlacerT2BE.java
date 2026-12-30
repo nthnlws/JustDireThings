@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 
 import java.util.Comparator;
 import java.util.List;
@@ -88,7 +88,7 @@ public class BlockPlacerT2BE extends BlockPlacerT1BE implements PoweredMachineBE
     public boolean isBlockPosValid(FakePlayer fakePlayer, BlockPos blockPos) {
         if (!super.isBlockPosValid(fakePlayer, blockPos))
             return false; //Do the same checks as normal, then check the filters
-        ItemStack blockItemStack = level.getBlockState(blockPos.relative(getDirectionValue())).getCloneItemStack(blockPos, level, false, fakePlayer);
+        ItemStack blockItemStack = level.getBlockState(blockPos.relative(getDirectionValue())).getCloneItemStack(level, blockPos, false);
         return isStackValidFilter(blockItemStack);
     }
 }

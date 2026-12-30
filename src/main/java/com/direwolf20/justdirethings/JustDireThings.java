@@ -12,101 +12,79 @@ import com.direwolf20.justdirethings.common.items.*;
 import com.direwolf20.justdirethings.common.items.datacomponents.JustDireDataComponents;
 import com.direwolf20.justdirethings.common.items.interfaces.PoweredItem;
 import com.direwolf20.justdirethings.common.network.PacketHandler;
-import com.direwolf20.justdirethings.setup.ClientSetup;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.EmptyResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.energy.ItemAccessEnergyHandler;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidResource;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemAccessItemHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
 import com.direwolf20.justdirethings.setup.Config;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
 import com.direwolf20.justdirethings.setup.ModSetup;
 import com.mojang.logging.LogUtils;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
-import net.neoforged.neoforge.transfer.EmptyResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemAccessItemHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
 import org.slf4j.Logger;
 
-// The value here should match an entry in the META-INF/neoforge.mods.toml file
-@Mod(JustDireThings.MODID)
-public class JustDireThings {
+public class JustDireThings implements ModInitializer {
     public static final String MODID = "justdirethings";
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    public JustDireThings(IEventBus modEventBus, ModContainer container) {
-        JDTRegistration.init(modEventBus);
-        Config.register(container);
-
-        modEventBus.addListener(ModSetup::init);
-        ModSetup.CREATIVE_MODE_TABS.register(modEventBus);
-        modEventBus.addListener(this::registerCapabilities);
-        modEventBus.addListener(PacketHandler::registerNetworking);
-        modEventBus.addListener(this::registerChunkLoaders);
-        modEventBus.addListener(this::registerEntityAttributes);
-        modEventBus.addListener(this::registerCustomAttributes);
-        if (FMLEnvironment.getDist().isClient()) {
-            modEventBus.addListener(ClientSetup::init);
-        }
+    @Override
+    public void onInitialize() {
+        JDTRegistration.init();
+        ModSetup.CREATIVE_MODE_TABS.registerAll();
+        Config.register();
+        registerEntityAttributes();
+        registerCapabilities();
+        PacketHandler.registerNetworking();
+        ModSetup.init();
     }
 
-    private void registerEntityAttributes(EntityAttributeCreationEvent event) {
-        event.put(JDTRegistration.DecoyEntity.get(),
-                DecoyEntity.createAttributes().build());
+    private void registerEntityAttributes() {
+        FabricDefaultAttributeRegistry.register(JDTRegistration.DecoyEntity.get(),
+                DecoyEntity.createAttributes());
+        FabricDefaultAttributeRegistry.MODIFY.register(ctx ->
+                ctx.modify(EntityType.PLAYER, (type, builder) -> builder.add(JDTRegistration.PHASE)));
     }
 
-    private void registerCustomAttributes(EntityAttributeModificationEvent event) {
-        event.add(EntityType.PLAYER,
-                JDTRegistration.PHASE);
-    }
-
-    private void registerChunkLoaders(RegisterTicketControllersEvent event) {
-        event.register(JDTRegistration.TICKET_CONTROLLER);
-    }
-
-    private void registerCapabilities(RegisterCapabilitiesEvent event) {
-        //Items
-        event.registerItem(Capabilities.Item.ITEM, (itemStack, context) -> new ItemAccessItemHandler(
+    private void registerCapabilities() {
+        // Items
+        Capabilities.registerItemItem((itemStack, context) -> new ItemAccessItemHandler(
                         context != null ? context : ItemAccess.forStack(itemStack),
                         JustDireDataComponents.ITEMSTACK_HANDLER.get(), 1),
                 JDTRegistration.Pocket_Generator.get()
         );
-        event.registerItem(Capabilities.Item.ITEM, (itemStack, context) -> new ItemAccessItemHandler(
+        Capabilities.registerItemItem((itemStack, context) -> new ItemAccessItemHandler(
                         context != null ? context : ItemAccess.forStack(itemStack),
                         JustDireDataComponents.TOOL_CONTENTS.get(), 1),
                 JDTRegistration.FerricoreBow.get()
         );
-        event.registerItem(Capabilities.Item.ITEM, (itemStack, context) -> new ItemAccessItemHandler(
+        Capabilities.registerItemItem((itemStack, context) -> new ItemAccessItemHandler(
                         context != null ? context : ItemAccess.forStack(itemStack),
                         JustDireDataComponents.TOOL_CONTENTS.get(), 2),
                 JDTRegistration.BlazegoldBow.get()
         );
-        event.registerItem(Capabilities.Item.ITEM, (itemStack, context) -> new ItemAccessItemHandler(
+        Capabilities.registerItemItem((itemStack, context) -> new ItemAccessItemHandler(
                         context != null ? context : ItemAccess.forStack(itemStack),
                         JustDireDataComponents.TOOL_CONTENTS.get(), 3),
                 JDTRegistration.CelestigemBow.get()
         );
-        event.registerItem(Capabilities.Item.ITEM, (itemStack, context) -> new ItemAccessItemHandler(
+        Capabilities.registerItemItem((itemStack, context) -> new ItemAccessItemHandler(
                         context != null ? context : ItemAccess.forStack(itemStack),
                         JustDireDataComponents.TOOL_CONTENTS.get(), 4),
                 JDTRegistration.EclipseAlloyBow.get()
         );
-        event.registerItem(Capabilities.Item.ITEM, (itemStack, context) -> new PotionCanisterHandler(
+        Capabilities.registerItemItem((itemStack, context) -> new PotionCanisterHandler(
                         context != null ? context : ItemAccess.forStack(itemStack),
                         JustDireDataComponents.TOOL_CONTENTS.get(), 1),
                 JDTRegistration.PotionCanister.get()
         );
-        // Pocket Generator: external insert blocked (maxInsert=0), internal fill handled via its own BE logic (forceReceiveEnergy). See TRANSFER_API §3 "one-way energy".
-        event.registerItem(Capabilities.Energy.ITEM, (itemStack, access) -> {
-                    int capacity = 1000000; //Default
+        Capabilities.registerEnergyItem((itemStack, access) -> {
+                    int capacity = 1000000;
                     if (itemStack.getItem() instanceof PoweredItem poweredItem) {
                         capacity = poweredItem.getMaxEnergy();
                     }
@@ -116,8 +94,8 @@ public class JustDireThings {
                 },
                 JDTRegistration.Pocket_Generator.get()
         );
-        event.registerItem(Capabilities.Energy.ITEM, (itemStack, access) -> {
-                    int capacity = 1000000; //Default
+        Capabilities.registerEnergyItem((itemStack, access) -> {
+                    int capacity = 1000000;
                     if (itemStack.getItem() instanceof PoweredItem poweredItem) {
                         capacity = poweredItem.getMaxEnergy();
                     }
@@ -156,7 +134,7 @@ public class JustDireThings {
                 JDTRegistration.PolymorphicWandV2.get()
         );
 
-        event.registerItem(Capabilities.Fluid.ITEM, (itemStack, access) -> {
+        Capabilities.registerFluidItem((itemStack, access) -> {
                     ItemAccess ia = access != null ? access : ItemAccess.forStack(itemStack);
                     if (itemStack.getItem() instanceof PortalGunV2) {
                         return new FluidHandlerItemStack(ia, JustDireDataComponents.FLUID_CONTAINER.get(), PortalGunV2.maxMB) {
@@ -202,8 +180,8 @@ public class JustDireThings {
                 JDTRegistration.PolymorphicWandV2.get()
         );
 
-        //Blocks
-        event.registerBlock(Capabilities.Item.BLOCK,
+        // Blocks (exposed to both internal lookups and Fabric Transfer API / Team Reborn Energy)
+        Capabilities.registerItemBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof BaseMachineBE)
                         return be.getData(JDTRegistration.MACHINE_HANDLER);
@@ -223,7 +201,7 @@ public class JustDireThings {
                 JDTRegistration.FluidCollectorT1.get(),
                 JDTRegistration.FluidCollectorT2.get()
         );
-        event.registerBlock(Capabilities.Item.BLOCK,
+        Capabilities.registerItemBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof InventoryHolderBE inventoryHolderBE)
                         return inventoryHolderBE.getInventoryHolderHandler();
@@ -231,7 +209,7 @@ public class JustDireThings {
                 },
                 JDTRegistration.InventoryHolder.get()
         );
-        event.registerBlock(Capabilities.Item.BLOCK,
+        Capabilities.registerItemBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof BaseMachineBE)
                         return be.getData(JDTRegistration.GENERATOR_ITEM_HANDLER);
@@ -239,7 +217,7 @@ public class JustDireThings {
                 },
                 JDTRegistration.GeneratorT1.get()
         );
-        event.registerBlock(Capabilities.Item.BLOCK,
+        Capabilities.registerItemBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof BaseMachineBE)
                         return be.getData(JDTRegistration.GENERATOR_FLUID_ITEM_HANDLER);
@@ -247,7 +225,7 @@ public class JustDireThings {
                 },
                 JDTRegistration.GeneratorFluidT1.get()
         );
-        event.registerBlock(Capabilities.Item.BLOCK,
+        Capabilities.registerItemBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof PlayerAccessorBE playerAccessorBE) {
                         if (be.getLevel().isClientSide()) {
@@ -260,7 +238,7 @@ public class JustDireThings {
                 },
                 JDTRegistration.PlayerAccessor.get()
         );
-        event.registerBlock(Capabilities.Energy.BLOCK,
+        Capabilities.registerEnergyBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof PoweredMachineBE)
                         return be.getData(JDTRegistration.ENERGYSTORAGE_MACHINES);
@@ -276,7 +254,7 @@ public class JustDireThings {
                 JDTRegistration.FluidCollectorT2.get(),
                 JDTRegistration.ParadoxMachine.get()
         );
-        event.registerBlock(Capabilities.Energy.BLOCK,
+        Capabilities.registerEnergyBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof PoweredMachineBE)
                         return be.getData(JDTRegistration.ENERGYSTORAGE_GENERATORS);
@@ -285,7 +263,7 @@ public class JustDireThings {
                 JDTRegistration.GeneratorT1.get(),
                 JDTRegistration.GeneratorFluidT1.get()
         );
-        event.registerBlock(Capabilities.Energy.BLOCK,
+        Capabilities.registerEnergyBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof EnergyTransmitterBE && side != null && side.equals(state.getValue(BlockStateProperties.FACING))) {
                         return be.getData(JDTRegistration.ENERGYSTORAGE_TRANSMITTERS);
@@ -294,7 +272,7 @@ public class JustDireThings {
                 },
                 JDTRegistration.EnergyTransmitter.get()
         );
-        event.registerBlock(Capabilities.Fluid.BLOCK,
+        Capabilities.registerFluidBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof FluidMachineBE) {
                         return be.getData(JDTRegistration.MACHINE_FLUID_HANDLER);
@@ -306,7 +284,7 @@ public class JustDireThings {
                 JDTRegistration.FluidCollectorT1.get(),
                 JDTRegistration.FluidCollectorT2.get()
         );
-        event.registerBlock(Capabilities.Fluid.BLOCK,
+        Capabilities.registerFluidBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof FluidMachineBE) {
                         return be.getData(JDTRegistration.GENERATOR_FLUID_HANDLER);
@@ -315,7 +293,7 @@ public class JustDireThings {
                 },
                 JDTRegistration.GeneratorFluidT1.get()
         );
-        event.registerBlock(Capabilities.Fluid.BLOCK,
+        Capabilities.registerFluidBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof ParadoxMachineBE) {
                         return be.getData(JDTRegistration.PARADOX_FLUID_HANDLER);
@@ -324,7 +302,7 @@ public class JustDireThings {
                 },
                 JDTRegistration.ParadoxMachine.get()
         );
-        event.registerBlock(Capabilities.Fluid.BLOCK,
+        Capabilities.registerFluidBlock(
                 (level, pos, state, be, side) -> {
                     if (be instanceof ExperienceHolderBE experienceHolderBE) {
                         return experienceHolderBE.getFluidTank();

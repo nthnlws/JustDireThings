@@ -16,9 +16,9 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.direwolf20.justdirethings.compat.fluids.SimpleFluidContent;
+import com.direwolf20.justdirethings.compat.registries.DeferredHolder;
+import com.direwolf20.justdirethings.compat.registries.DeferredRegister;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

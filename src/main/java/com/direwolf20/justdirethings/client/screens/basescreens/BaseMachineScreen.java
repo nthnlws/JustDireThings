@@ -27,8 +27,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.fluids.FluidStack;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.fluids.FluidStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -232,7 +232,7 @@ public abstract class BaseMachineScreen<T extends BaseMachineContainer> extends 
     protected void drawSlot(GuiGraphicsExtractor graphics, Slot slot) {
         if (slot instanceof FilterBasicSlot) {
             drawFilterSlot(graphics, slot);
-        } else if (slot instanceof net.neoforged.neoforge.transfer.item.ResourceHandlerSlot) {
+        } else if (slot instanceof com.direwolf20.justdirethings.compat.transfer.item.ResourceHandlerSlot) {
             drawMachineSlot(graphics, slot);
         } else {
             drawInventorySlot(graphics, slot);
@@ -343,8 +343,8 @@ public abstract class BaseMachineScreen<T extends BaseMachineContainer> extends 
                 Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluidState);
         net.minecraft.client.renderer.texture.TextureAtlasSprite sprite = fluidModel.stillMaterial().sprite();
 
-        net.neoforged.neoforge.client.fluid.FluidTintSource tintSource = fluidModel.fluidTintSource();
-        int tint = tintSource != null ? tintSource.colorAsStack(fluidStack) : -1;
+        int tint = com.direwolf20.justdirethings.compat.client.FluidModelHelper.getFluidColor(fluidStack);
+        
         int colorARGB = tint | 0xFF000000;
 
         // Tile the fluid sprite vertically. The sprite's native size is 16 texels; scale to our box.

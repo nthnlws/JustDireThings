@@ -15,7 +15,7 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 public class MachineSettingsCopierScreen extends Screen {
     private static final int TITLE_TEXT_ARGB = 0xFF404040;
@@ -113,7 +113,7 @@ public class MachineSettingsCopierScreen extends Screen {
         InputConstants.Key mouseKey = InputConstants.getKey(event);
         if (super.keyPressed(event)) {
             return true;
-        } else if (this.minecraft.options.keyInventory.isActiveAndMatches(mouseKey)) {
+        } else if (net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(this.minecraft.options.keyInventory).equals(mouseKey)) {
             this.onClose();
             return true;
         }

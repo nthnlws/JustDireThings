@@ -15,7 +15,7 @@ import com.direwolf20.justdirethings.common.network.data.DropperSettingPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 public class DropperT2Screen extends BaseMachineScreen<DropperT2Container> {
     private static final int LABEL_TEXT_ARGB = 0xFF404040;

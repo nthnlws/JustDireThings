@@ -8,7 +8,7 @@ import com.direwolf20.justdirethings.common.network.data.DirectionSettingPayload
 import com.direwolf20.justdirethings.util.MiscHelpers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 public class BlockPlacerT1Screen extends BaseMachineScreen<BlockPlacerT1Container> {
     public BlockPlacerT1Screen(BlockPlacerT1Container container, Inventory inv, Component name) {

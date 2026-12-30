@@ -25,8 +25,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.entity.PartEntity;
+import com.direwolf20.justdirethings.compat.common.Tags;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -226,9 +226,7 @@ public class PortalEntity extends Entity {
         output.storeNullable("Owner", UUIDUtil.CODEC, this.ownerUUID);
     }
 
-    @Override
     public void onAddedToLevel() {
-        super.onAddedToLevel();
         if (!level().isClientSide()) {
             ServerLevel serverLevel = (ServerLevel) this.level();
             if (isAdvanced) {
@@ -512,9 +510,9 @@ public class PortalEntity extends Entity {
             return false;
         if (entityCooldowns.containsKey(entity.getUUID()))
             return false; // Skip entities with active cooldown
-        if (entity.isMultipartEntity())
+        if (entity instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)
             return false;
-        if (entity instanceof PartEntity<?>)
+        if (entity instanceof EnderDragonPart)
             return false;
         if (!entity.canUsePortal(false) && !isSameLevel())
             return false;

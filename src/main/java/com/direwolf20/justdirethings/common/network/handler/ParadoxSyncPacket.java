@@ -4,7 +4,7 @@ import com.direwolf20.justdirethings.common.blockentities.ParadoxMachineBE;
 import com.direwolf20.justdirethings.common.network.data.ParadoxSyncPayload;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.direwolf20.justdirethings.compat.network.IPayloadContext;
 
 public class ParadoxSyncPacket {
     public static final ParadoxSyncPacket INSTANCE = new ParadoxSyncPacket();

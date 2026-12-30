@@ -5,7 +5,7 @@ import com.direwolf20.justdirethings.common.containers.ItemCollectorContainer;
 import com.direwolf20.justdirethings.common.network.data.ItemCollectorSettingsPayload;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import com.direwolf20.justdirethings.compat.network.IPayloadContext;
 
 public class ItemCollectorSettingsPacket {
     public static final ItemCollectorSettingsPacket INSTANCE = new ItemCollectorSettingsPacket();

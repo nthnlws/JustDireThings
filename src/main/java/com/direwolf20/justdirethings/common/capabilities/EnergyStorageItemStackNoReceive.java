@@ -1,9 +1,9 @@
 package com.direwolf20.justdirethings.common.capabilities;
 
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.transfer.transaction.TransactionContext;
 
 public class EnergyStorageItemStackNoReceive extends EnergyStorageItemstack {
 

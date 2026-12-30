@@ -25,8 +25,7 @@ public class BlazegoldPickaxe extends BasePickaxe implements GooTieredItem {
         return GooTier.BLAZEGOLD;
     }
 
-    @Override
-    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
+        public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
         if (canUseAbility(stack, Ability.LAVAREPAIR))
             return Helpers.doLavaRepair(stack, entity);
         return false;

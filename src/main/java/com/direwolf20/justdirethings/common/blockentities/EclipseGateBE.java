@@ -93,8 +93,7 @@ public class EclipseGateBE extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public void handleUpdateTag(ValueInput input) {
+        public void handleUpdateTag(ValueInput input) {
         this.loadWithComponents(input);
     }
 
@@ -103,8 +102,7 @@ public class EclipseGateBE extends BlockEntity {
         return saveCustomOnly(provider);
     }
 
-    @Override
-    public void onDataPacket(Connection net, ValueInput input) {
+        public void onDataPacket(Connection net, ValueInput input) {
         this.loadWithComponents(input);
     }
 

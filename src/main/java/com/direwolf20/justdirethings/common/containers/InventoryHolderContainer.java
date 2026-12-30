@@ -18,9 +18,9 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.neoforged.neoforge.transfer.IndexModifier;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.IndexModifier;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
 
 public class InventoryHolderContainer extends BaseMachineContainer {
     static final Identifier[] TEXTURE_EMPTY_SLOTS = new Identifier[]{
@@ -230,15 +230,13 @@ public class InventoryHolderContainer extends BaseMachineContainer {
 
                     @Override
                     public boolean mayPlace(ItemStack p_39746_) {
-                        return p_39746_.canEquip(equipmentslot, playerEntity);
+                        return playerEntity.getEquipmentSlotForItem(p_39746_) == equipmentslot;
                     }
                 };
-                armorSlot.setBackground(TEXTURE_EMPTY_SLOTS[equipmentslot.getIndex()]);
                 this.addSlot(armorSlot);
             }
 
             InventoryHolderSlot shieldSlot = new InventoryHolderSlot(itemHandler, slotModifier, index + 4, x + 4 * 18, y, inventoryHolderBE);
-            shieldSlot.setBackground(InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD);
             this.addSlot(shieldSlot);
         }
     }
@@ -260,7 +258,7 @@ public class InventoryHolderContainer extends BaseMachineContainer {
 
                 @Override
                 public boolean mayPlace(ItemStack p_39746_) {
-                    return p_39746_.canEquip(equipmentslot, playerEntity);
+                    return playerEntity.getEquipmentSlotForItem(p_39746_) == equipmentslot;
                 }
 
                 @Override
@@ -269,7 +267,6 @@ public class InventoryHolderContainer extends BaseMachineContainer {
                     return !itemstack.isEmpty() && !p_39744_.isCreative() && EnchantmentHelper.has(itemstack, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) ? false : super.mayPickup(p_39744_);
                 }
             };
-            armorSlot.setBackground(TEXTURE_EMPTY_SLOTS[equipmentslot.getIndex()]);
             this.addSlot(armorSlot);
         }
 
@@ -280,7 +277,6 @@ public class InventoryHolderContainer extends BaseMachineContainer {
                 super.setByPlayer(p_270479_, p_299920_);
             }
         };
-        shieldSlot.setBackground(InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD);
         this.addSlot(shieldSlot);
     }
 

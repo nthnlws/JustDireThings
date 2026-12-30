@@ -13,11 +13,11 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.item.ResourceHandlerSlot;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,7 +58,7 @@ public class ToolSettingContainer extends BaseContainer {
 
                 @Override
                 public boolean mayPlace(ItemStack p_39746_) {
-                    return p_39746_.canEquip(equipmentslot, playerEntity);
+                    return playerEntity.getEquipmentSlotForItem(p_39746_) == equipmentslot;
                 }
 
                 @Override
@@ -67,7 +67,6 @@ public class ToolSettingContainer extends BaseContainer {
                     return !itemstack.isEmpty() && !p_39744_.isCreative() && EnchantmentHelper.has(itemstack, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) ? false : super.mayPickup(p_39744_);
                 }
             };
-            armorSlot.setBackground(TEXTURE_EMPTY_SLOTS[equipmentslot.getIndex()]);
             this.addSlot(armorSlot);
         }
 
@@ -78,7 +77,6 @@ public class ToolSettingContainer extends BaseContainer {
                 super.setByPlayer(p_270479_, p_299920_);
             }
         };
-        shieldSlot.setBackground(InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD);
         this.addSlot(shieldSlot);
 
         refreshSlots(player.getMainHandItem());

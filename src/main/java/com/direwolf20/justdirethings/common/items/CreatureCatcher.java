@@ -54,13 +54,13 @@ public class CreatureCatcher extends Item {
     }
 
     public static boolean hasEntity(ItemStack itemStack) {
-        return itemStack.has(ENTITIYTYPE);
+        return itemStack.has(ENTITIYTYPE.get());
     }
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flagIn) {
         super.appendHoverText(stack, context, display, tooltip, flagIn);
-        Level level = context.level();
+        Level level = com.direwolf20.justdirethings.compat.common.TooltipHelper.level(context);
         if (level == null) {
             return;
         }

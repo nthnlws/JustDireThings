@@ -11,11 +11,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidResource;
+import com.direwolf20.justdirethings.compat.transfer.transaction.Transaction;
 
 public interface FluidContainingItem {
     default int getMaxMB() {
@@ -23,7 +23,7 @@ public interface FluidContainingItem {
     }
 
     static int getAvailableFluid(ItemStack stack) {
-        ResourceHandler<FluidResource> fluidHandler = stack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(stack));
+        ResourceHandler<FluidResource> fluidHandler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Fluid.ITEM, stack, ItemAccess.forStack(stack));
         if (fluidHandler == null) {
             return -1;
         }
@@ -31,7 +31,7 @@ public interface FluidContainingItem {
     }
 
     default boolean isFluidBarVisible(ItemStack stack) {
-        ResourceHandler<FluidResource> fluidHandler = stack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(stack));
+        ResourceHandler<FluidResource> fluidHandler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Fluid.ITEM, stack, ItemAccess.forStack(stack));
         if (fluidHandler == null) {
             return false;
         }
@@ -39,7 +39,7 @@ public interface FluidContainingItem {
     }
 
     default int getFluidBarWidth(ItemStack stack) {
-        ResourceHandler<FluidResource> fluidHandler = stack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(stack));
+        ResourceHandler<FluidResource> fluidHandler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Fluid.ITEM, stack, ItemAccess.forStack(stack));
         if (fluidHandler == null) {
             return 13;
         }
@@ -49,7 +49,7 @@ public interface FluidContainingItem {
     }
 
     default int getFluidBarColor(ItemStack stack) {
-        ResourceHandler<FluidResource> fluidHandler = stack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(stack));
+        ResourceHandler<FluidResource> fluidHandler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Fluid.ITEM, stack, ItemAccess.forStack(stack));
         if (fluidHandler == null) {
             return -1; //Tell caller to call super
         }
@@ -60,7 +60,7 @@ public interface FluidContainingItem {
     }
 
     static boolean hasEnoughFluid(ItemStack itemStack, int amt) {
-        ResourceHandler<FluidResource> fluidHandler = itemStack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(itemStack));
+        ResourceHandler<FluidResource> fluidHandler = com.direwolf20.justdirethings.compat.capabilities.Capabilities.getItemCapability(Capabilities.Fluid.ITEM, itemStack, ItemAccess.forStack(itemStack));
         if (fluidHandler == null) {
             return false;
         }
@@ -113,7 +113,7 @@ public interface FluidContainingItem {
                 fluidHandler.insert(fluidResource, 1000, tx);
                 tx.commit();
             }
-            liquidBlock.getPickupSound(blockstate1).ifPresent(p_150709_ -> Helpers.playSoundToAll(player, p_150709_, 1.0F, 1.0F));
+            liquidBlock.getPickupSound().ifPresent(p_150709_ -> Helpers.playSoundToAll(player, p_150709_, 1.0F, 1.0F));
             if (!level.isClientSide()) {
                 CriteriaTriggers.FILLED_BUCKET.trigger((ServerPlayer) player, itemstack2);
             }

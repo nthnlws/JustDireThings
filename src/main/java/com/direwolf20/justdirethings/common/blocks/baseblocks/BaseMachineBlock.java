@@ -56,8 +56,8 @@ public abstract class BaseMachineBlock extends Block implements EntityBlock {
         if (!world.isClientSide() && entity instanceof Player player) {
             BlockEntity blockEntity = world.getBlockEntity(pos);
             if (blockEntity instanceof BaseMachineBE baseMachineBE) {
-                if (stack.has(JustDireDataComponents.CUSTOM_DATA_1)) {
-                    CompoundTag compound = stack.get(JustDireDataComponents.CUSTOM_DATA_1).copyTag();
+                if (stack.has(JustDireDataComponents.CUSTOM_DATA_1.get())) {
+                    CompoundTag compound = stack.get(JustDireDataComponents.CUSTOM_DATA_1.get()).copyTag();
                     if (!compound.isEmpty())
                         blockEntity.loadCustomOnly(TagValueInput.create(ProblemReporter.DISCARDING, world.registryAccess(), compound));
                 }
@@ -114,13 +114,12 @@ public abstract class BaseMachineBlock extends Block implements EntityBlock {
         }
     }
 
-    @Override
-    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, @javax.annotation.Nullable Direction direction) {
+        public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, @javax.annotation.Nullable Direction direction) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof RedstoneControlledBE) {
             return true;
         }
-        return super.canConnectRedstone(state, level, pos, direction);
+        return false;
     }
 
     @Override
@@ -137,7 +136,7 @@ public abstract class BaseMachineBlock extends Block implements EntityBlock {
             ItemStack itemStack = new ItemStack(Item.byBlock(this));
             CompoundTag compoundTag = blockEntity.saveCustomOnly(builder.getLevel().registryAccess());
             if (!compoundTag.isEmpty()) {
-                itemStack.set(JustDireDataComponents.CUSTOM_DATA_1, CustomData.of(compoundTag));
+                itemStack.set(JustDireDataComponents.CUSTOM_DATA_1.get(), CustomData.of(compoundTag));
             }
             drops.clear(); // Clear any default drops
             drops.add(itemStack); // Add your custom item stack with NBT data

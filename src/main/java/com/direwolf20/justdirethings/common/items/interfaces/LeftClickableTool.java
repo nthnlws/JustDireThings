@@ -11,11 +11,11 @@ import java.util.Set;
 
 public interface LeftClickableTool {
     static void setBindingMode(ItemStack stack, Ability ability, int mode) {
-        stack.set(JustDireDataComponents.ABILITY_BINDING_MODES.get(ability), mode);
+        stack.set(JustDireDataComponents.ABILITY_BINDING_MODES.get(ability).get(), mode);
     }
 
     static int getBindingMode(ItemStack stack, Ability ability) {
-        return stack.getOrDefault(JustDireDataComponents.ABILITY_BINDING_MODES.get(ability), 0);
+        return stack.getOrDefault(JustDireDataComponents.ABILITY_BINDING_MODES.get(ability).get(), 0);
     }
 
     static void removeFromLeftClickList(ItemStack stack, Ability ability) {
@@ -35,12 +35,12 @@ public interface LeftClickableTool {
         for (Ability ability : abilityList) {
             abilitiesNamesList.add(ability.getName());
         }
-        stack.set(JustDireDataComponents.LEFT_CLICK_ABILITIES, abilitiesNamesList);
+        stack.set(JustDireDataComponents.LEFT_CLICK_ABILITIES.get(), abilitiesNamesList);
     }
 
     static Set<Ability> getLeftClickList(ItemStack stack) {
         Set<Ability> abilities = new HashSet<>();
-        List<String> abilitiesList = stack.getOrDefault(JustDireDataComponents.LEFT_CLICK_ABILITIES, new ArrayList<>());
+        List<String> abilitiesList = stack.getOrDefault(JustDireDataComponents.LEFT_CLICK_ABILITIES.get(), new ArrayList<>());
         for (String abilityName : abilitiesList) {
             if (getBindingMode(stack, Ability.byName(abilityName)) == 1)
                 abilities.add(Ability.byName(abilityName));
@@ -70,11 +70,11 @@ public interface LeftClickableTool {
     }
 
     static void setCustomBindingList(ItemStack stack, List<ToolRecords.AbilityBinding> abilityList) {
-        stack.set(JustDireDataComponents.ABILITY_BINDINGS, abilityList);
+        stack.set(JustDireDataComponents.ABILITY_BINDINGS.get(), abilityList);
     }
 
     static List<ToolRecords.AbilityBinding> getCustomBindingList(ItemStack stack) {
-        return stack.getOrDefault(JustDireDataComponents.ABILITY_BINDINGS, new ArrayList<>());
+        return stack.getOrDefault(JustDireDataComponents.ABILITY_BINDINGS.get(), new ArrayList<>());
     }
 
     static List<Ability> getCustomBindingListFor(ItemStack stack, int key, boolean isMouse, Player player) {
@@ -84,7 +84,7 @@ public interface LeftClickableTool {
         returnSet.addAll(
                 abilityBindings.stream().filter(k -> k.isMouse() == isMouse &&
                                 k.key() == key &&
-                                stack.get(JustDireDataComponents.ABILITY_BINDING_MODES.get(Ability.byName(k.abilityName()))) == 2 &&
+                                stack.get(JustDireDataComponents.ABILITY_BINDING_MODES.get(Ability.byName(k.abilityName())).get()) == 2 &&
                                 (!k.requireEquipped() || isEquipped))
                         .map(ToolRecords.AbilityBinding::abilityName)
                         .map(Ability::byName)

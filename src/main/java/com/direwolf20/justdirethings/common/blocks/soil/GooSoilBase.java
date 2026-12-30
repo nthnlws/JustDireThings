@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.piston.MovingPistonBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import com.direwolf20.justdirethings.compat.transfer.ResourceHandler;
+import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,8 +40,7 @@ public class GooSoilBase extends FarmlandBlock {
         return !blockstate.isSolid() || blockstate.getBlock() instanceof FenceGateBlock || blockstate.getBlock() instanceof MovingPistonBlock;
     }
 
-    @Override
-    public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing, BlockState plant) {
+        public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing, BlockState plant) {
         if (facing != Direction.UP) return TriState.FALSE;
         if (plant.getBlock() instanceof CactusBlock)
             return TriState.TRUE;
@@ -238,7 +237,7 @@ public class GooSoilBase extends FarmlandBlock {
     public static void dropDrops(ServerLevel pLevel, List<ItemStack> drops, BlockPos cropPos) {
         for (ItemStack drop : drops) {
             ItemEntity itemEntity = new ItemEntity(pLevel, cropPos.getX(), cropPos.getY(), cropPos.getZ(), drop);
-            itemEntity.lifespan = 40;
+            // itemEntity lifespan handled by vanilla defaults on Fabric
             pLevel.addFreshEntity(itemEntity);
         }
     }

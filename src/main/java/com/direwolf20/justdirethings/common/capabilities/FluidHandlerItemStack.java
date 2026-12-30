@@ -1,10 +1,10 @@
 package com.direwolf20.justdirethings.common.capabilities;
 
 import net.minecraft.core.component.DataComponentType;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler;
+import com.direwolf20.justdirethings.compat.fluids.SimpleFluidContent;
+import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
+import com.direwolf20.justdirethings.compat.transfer.fluid.FluidResource;
+import com.direwolf20.justdirethings.compat.transfer.fluid.ItemAccessFluidHandler;
 
 /**
  * 26.1 replacement for the deprecated NeoForge {@code FluidHandlerItemStack} template.

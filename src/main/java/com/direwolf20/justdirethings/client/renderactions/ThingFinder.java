@@ -22,8 +22,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
-import net.neoforged.neoforge.common.Tags;
+import com.direwolf20.justdirethings.compat.client.RenderLevelStageEvent;
+import com.direwolf20.justdirethings.compat.common.Tags;
 
 import java.util.ArrayList;
 import java.util.List;
