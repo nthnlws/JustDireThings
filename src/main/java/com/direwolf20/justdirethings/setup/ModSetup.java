@@ -25,6 +25,8 @@ public class ModSetup {
         BlockEvents.register();
         RecipeSynchronization.synchronizeRecipeSerializer(JDTRegistration.GOO_SPREAD_RECIPE_SERIALIZER.get());
         RecipeSynchronization.synchronizeRecipeSerializer(JDTRegistration.FLUID_DROP_RECIPE_SERIALIZER.get());
+        RecipeSynchronization.synchronizeRecipeSerializer(JDTRegistration.ABILITY_RECIPE_SERIALIZER.get());
+        RecipeSynchronization.synchronizeRecipeSerializer(JDTRegistration.PAXEL_RECIPE_SERIALIZER.get());
         FuelSync.register();
         AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
             ItemStack stack = player.getItemInHand(hand);

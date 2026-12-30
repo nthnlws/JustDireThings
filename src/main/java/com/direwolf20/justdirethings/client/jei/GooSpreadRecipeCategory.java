@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.jei;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import com.direwolf20.justdirethings.datagen.recipes.BlockOrTagInput;
 import com.direwolf20.justdirethings.datagen.recipes.GooSpreadRecipe;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
@@ -89,7 +90,7 @@ public class GooSpreadRecipeCategory implements IRecipeCategory<RecipeHolder<Goo
             if (state.getBlock().asItem() != Items.AIR) {
                 inputSlotBuilder.add(new ItemStack(state.getBlock()));
             } else if (state.getBlock() instanceof LiquidBlock liquidBlock) {
-                inputSlotBuilder.add(liquidBlock.fluid, 1000);
+                inputSlotBuilder.add(liquidBlock.fluid, FluidConstants.BUCKET);
             }
         } else if (input instanceof BlockOrTagInput.OfTag(TagKey<Block> tag)) {
             List<ItemStack> stacks = new ArrayList<>();
@@ -113,7 +114,7 @@ public class GooSpreadRecipeCategory implements IRecipeCategory<RecipeHolder<Goo
                     .add(new ItemStack(output.getBlock()));
         } else if (output.getBlock() instanceof LiquidBlock liquidBlock) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 88, 12)
-                    .add(liquidBlock.fluid, 1000);
+                    .add(liquidBlock.fluid, FluidConstants.BUCKET);
         }
     }
 }

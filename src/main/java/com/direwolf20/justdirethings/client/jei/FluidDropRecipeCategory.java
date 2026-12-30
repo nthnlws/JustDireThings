@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.jei;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import com.direwolf20.justdirethings.datagen.recipes.FluidDropRecipe;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -72,7 +73,7 @@ public class FluidDropRecipeCategory implements IRecipeCategory<RecipeHolder<Flu
         BlockState input = recipe.value().getInput();
         IRecipeSlotBuilder inputSlotBuilder = builder.addSlot(RecipeIngredientRole.INPUT, 9, 20);
         if (input.getBlock() instanceof LiquidBlock liquidBlock) {
-            inputSlotBuilder.add(liquidBlock.fluid, 1000);
+            inputSlotBuilder.add(liquidBlock.fluid, FluidConstants.BUCKET);
         }
         builder.addSlot(RecipeIngredientRole.CRAFTING_STATION, 9, 0)
                 .add(new ItemStack(recipe.value().getCatalyst()));
@@ -80,7 +81,7 @@ public class FluidDropRecipeCategory implements IRecipeCategory<RecipeHolder<Flu
         BlockState output = recipe.value().getOutput();
         if (output.getBlock() instanceof LiquidBlock liquidBlock) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 68, 20)
-                    .add(liquidBlock.fluid, 1000);
+                    .add(liquidBlock.fluid, FluidConstants.BUCKET);
         } else {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 68, 20)
                     .add(new ItemStack(output.getBlock()));

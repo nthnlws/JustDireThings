@@ -3,7 +3,6 @@ package com.direwolf20.justdirethings.client.jei;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.client.jei.ghostfilters.GhostFilterBasic;
 import com.direwolf20.justdirethings.client.screens.basescreens.BaseScreen;
-import com.direwolf20.justdirethings.common.blocks.baseblocks.BaseMachineBlock;
 import com.direwolf20.justdirethings.datagen.recipes.AbilityRecipe;
 import com.direwolf20.justdirethings.datagen.recipes.FluidDropRecipe;
 import com.direwolf20.justdirethings.datagen.recipes.GooSpreadRecipe;
@@ -18,16 +17,12 @@ import mezz.jei.api.recipe.IRecipeManager;
 import mezz.jei.api.recipe.category.extensions.vanilla.smithing.IExtendableSmithingRecipeCategory;
 import mezz.jei.api.registration.*;
 import mezz.jei.api.runtime.IJeiRuntime;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingRecipe;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import javax.annotation.Nonnull;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -43,29 +38,11 @@ public class JEIIntegration implements IModPlugin {
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
         IRecipeManager recipeRegistry = jeiRuntime.getRecipeManager();
-        List<RecipeHolder<CraftingRecipe>> hiddenRecipes = new ArrayList<>();
-        for (var sidedBlock : JDTRegistration.SIDEDBLOCKS.getEntries()) {
-            if (sidedBlock.get() instanceof BaseMachineBlock) {
-                addHiddenNbtClear(hiddenRecipes, sidedBlock.getId());
-            }
-        }
-        for (var sidedBlock : JDTRegistration.BLOCKS.getEntries()) {
-            if (sidedBlock.get() instanceof BaseMachineBlock) {
-                addHiddenNbtClear(hiddenRecipes, sidedBlock.getId());
-            }
-        }
-
+        List<RecipeHolder<CraftingRecipe>> hiddenRecipes = recipeRegistry.createRecipeLookup(RecipeTypes.CRAFTING).get()
+                .filter(holder -> holder.id().identifier().getNamespace().equals(JustDireThings.MODID)
+                        && holder.id().identifier().getPath().endsWith("_nbtclear"))
+                .toList();
         recipeRegistry.hideRecipes(RecipeTypes.CRAFTING, hiddenRecipes);
-    }
-
-    @SuppressWarnings("unchecked")
-    private static void addHiddenNbtClear(List<RecipeHolder<CraftingRecipe>> out, Identifier blockId) {
-        Identifier recipeId = Identifier.fromNamespaceAndPath(blockId.getNamespace(), blockId.getPath() + "_nbtclear");
-        ResourceKey<Recipe<?>> recipeKey = ResourceKey.create(Registries.RECIPE, recipeId);
-        RecipeHolder<?> holder = JEIRecipeSync.byKey(recipeKey);
-        if (holder != null && holder.value() instanceof CraftingRecipe) {
-            out.add((RecipeHolder<CraftingRecipe>) holder);
-        }
     }
 
     @Override

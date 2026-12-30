@@ -102,7 +102,7 @@ Checked with temporary client gametests and a temporary dedicated-server test (a
 ### Behaviour differences and limits
 - Config type `SERVER` became `SYNCED`, so that config file has a new name.
 - Curios slot charging in `PocketGenerator` is omitted (no Curios on Fabric; Trinkets/Accessories support would be a new feature).
-- JEI itself was not run: the recipes reach the client, but the JEI screens are unchecked.
+- JEI 32.5.0.18 was run in a client joined to a dedicated server: all mod categories, ability/paxel smithing recipes and hidden `_nbtclear` recipes work. That run also checked config and recipe sync, a generator, an ability key binding and the portal gun. Two simultaneous players have not been tested.
 - A test client running a dedicated server inside its own process crashes that server with "Cannot get config value before config is loaded" when it disconnects, because both share one config tracker. A separate dedicated server did not show this.
 - Not exercised in game: x-ray and void-shift visuals, teleport marker, armor trims, attack/enchanting-table interaction by hand, saving and reloading, two or more players.
 - Upstream block models `experienceholder`, `energytransmitter` and `itemcollector` have untextured (`#missing`) faces, which log warnings.
