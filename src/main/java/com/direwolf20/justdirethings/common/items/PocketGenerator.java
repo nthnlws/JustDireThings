@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.items;
 
+import com.direwolf20.justdirethings.compat.common.ItemHooks;
 import com.direwolf20.justdirethings.compat.common.FuelHelper;
 import com.direwolf20.justdirethings.common.blocks.resources.CoalBlock_T1;
 import com.direwolf20.justdirethings.common.capabilities.EnergyStorageItemStackNoReceive;
@@ -38,9 +39,9 @@ import java.util.function.Consumer;
 
 import static com.direwolf20.justdirethings.util.TooltipHelpers.*;
 
-public class PocketGenerator extends Item implements PoweredItem, ToggleableItem {
+public class PocketGenerator extends Item implements PoweredItem, ToggleableItem, ItemHooks {
 
-    public PocketGenerator(Properties pProperties) {
+    public PocketGenerator(Item.Properties pProperties) {
         super(pProperties);
     }
 

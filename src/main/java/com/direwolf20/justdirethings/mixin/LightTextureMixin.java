@@ -35,7 +35,7 @@ public abstract class LightTextureMixin {
 
     @WrapOperation(
             method = "extract",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;getNightVisionScale(Lnet/minecraft/world/entity/LivingEntity;F)F")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;nightVisionScale(Lnet/minecraft/world/entity/LivingEntity;F)F")
     )
     private float wrapNightVisionScale(LivingEntity livingEntity, float nanoTime, Operation<Float> original) {
         ItemStack helmet = livingEntity.getItemBySlot(EquipmentSlot.HEAD);

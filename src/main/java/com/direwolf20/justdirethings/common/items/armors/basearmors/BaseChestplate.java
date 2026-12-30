@@ -36,7 +36,7 @@ public class BaseChestplate extends Item implements ToggleableTool, LeftClickabl
     protected final EnumSet<Ability> abilities = EnumSet.noneOf(Ability.class);
     protected final Map<Ability, AbilityParams> abilityParams = new EnumMap<>(Ability.class);
 
-    public BaseChestplate(Properties pProperties) {
+    public BaseChestplate(Item.Properties pProperties) {
         super(pProperties);
     }
 

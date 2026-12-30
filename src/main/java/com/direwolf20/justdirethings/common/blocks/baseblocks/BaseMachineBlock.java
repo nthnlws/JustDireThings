@@ -114,6 +114,11 @@ public abstract class BaseMachineBlock extends Block implements EntityBlock {
         }
     }
 
+    @Override
+    protected boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter level, BlockPos pos, @Nullable Direction direction) {
+        return canConnectRedstone(state, level, pos, direction);
+    }
+
         public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, @javax.annotation.Nullable Direction direction) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof RedstoneControlledBE) {

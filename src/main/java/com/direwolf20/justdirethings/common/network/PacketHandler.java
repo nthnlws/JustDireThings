@@ -1,5 +1,7 @@
 package com.direwolf20.justdirethings.common.network;
 
+import java.util.Map;
+import com.direwolf20.justdirethings.compat.common.FuelHelper;
 import com.direwolf20.justdirethings.common.network.data.*;
 import com.direwolf20.justdirethings.common.network.handler.*;
 import com.direwolf20.justdirethings.compat.network.IPayloadContext;
@@ -36,6 +38,7 @@ public class PacketHandler {
     }
 
     public static void registerNetworking() {
+        registerClientboundType(FuelSyncPayload.TYPE, FuelSyncPayload.STREAM_CODEC);
         // Going to Server
         registerServerbound(AreaAffectingPayload.TYPE, AreaAffectingPayload.STREAM_CODEC, AreaAffectingPacket.get()::handle);
         registerServerbound(BlockStateFilterPayload.TYPE, BlockStateFilterPayload.STREAM_CODEC, BlockStateFilterPacket.get()::handle);
@@ -76,6 +79,7 @@ public class PacketHandler {
     }
 
     public static void registerClientNetworking() {
+        registerClientboundHandler(FuelSyncPayload.TYPE, (payload, context) -> FuelHelper.syncedBurnTimes = Map.copyOf(payload.burnTimes()));
         registerClientboundHandler(ClientSoundPayload.TYPE, ClientSoundPacket.get()::handle);
         registerClientboundHandler(ParadoxSyncPayload.TYPE, ParadoxSyncPacket.get()::handle);
     }

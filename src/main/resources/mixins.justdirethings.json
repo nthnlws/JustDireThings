@@ -8,10 +8,19 @@
     "CollisionMixin",
     "EntityMixin",
     "FurnaceFuelDurationMixin",
-    "FurnaceFuelRemainderMixin"
+    "FurnaceFuelRemainderMixin",
+    "ItemEntityMixin",
+    "ItemStackDamageMixin"
   ],
   "client": [
-    "LightTextureMixin"
+    "LightTextureMixin",
+    "GuiGraphicsExtractorMixin",
+    "KeyboardHandlerMixin",
+    "LevelExtractorMixin",
+    "MouseHandlerMixin"
   ],
+  "injectors": {
+    "defaultRequire": 1
+  },
   "minVersion": "0.8"
 }

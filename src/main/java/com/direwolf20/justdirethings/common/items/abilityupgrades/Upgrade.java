@@ -16,7 +16,7 @@ import static com.direwolf20.justdirethings.util.TooltipHelpers.appendShiftForIn
 import static com.direwolf20.justdirethings.util.TooltipHelpers.appendUpgradeDetails;
 
 public class Upgrade extends Item {
-    public Upgrade(Properties pProperties) {
+    public Upgrade(Item.Properties pProperties) {
         super(pProperties);
     }
 

@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class TotemOfDeathRecall extends Item {
-    public TotemOfDeathRecall(Properties pProperties) {
+    public TotemOfDeathRecall(Item.Properties pProperties) {
         super(pProperties);
     }
 

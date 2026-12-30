@@ -1,5 +1,13 @@
 package com.direwolf20.justdirethings.client.fluid;
 
+import java.util.List;
+import java.io.InputStream;
+import java.io.IOException;
+import net.minecraft.server.packs.resources.ResourceMetadata;
+import net.minecraft.client.resources.metadata.texture.TextureMetadataSection;
+import net.minecraft.client.resources.metadata.animation.FrameSize;
+import net.minecraft.client.resources.metadata.animation.AnimationMetadataSection;
+import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -55,7 +63,18 @@ public final class RainbowFluidSpriteSource implements SpriteSource {
     private static @Nullable SpriteContents loadTinted(SpriteResourceLoader loader,
                                                        Identifier id,
                                                        Resource res) {
-        return loader.loadSprite(id, res);
+        try (InputStream stream = res.open()) {
+            ResourceMetadata metadata = res.metadata();
+            Optional<AnimationMetadataSection> animation = metadata.getSection(AnimationMetadataSection.TYPE);
+            Optional<TextureMetadataSection> textureInfo = metadata.getSection(TextureMetadataSection.TYPE);
+            NativeImage image = NativeImage.read(stream);
+            FrameSize frameSize = animation.map(a -> a.calculateFrameSize(image.getWidth(), image.getHeight()))
+                    .orElseGet(() -> new FrameSize(image.getWidth(), image.getHeight()));
+            return new RainbowFluidSpriteContents(id, frameSize, image, animation, List.of(), textureInfo);
+        } catch (IOException e) {
+            LOGGER.error("Unable to load rainbow fluid sprite {}", id, e);
+            return null;
+        }
     }
 
     @Override

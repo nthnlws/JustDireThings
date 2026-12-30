@@ -36,7 +36,7 @@ public class BaseLeggings extends Item implements ToggleableTool, LeftClickableT
     protected final EnumSet<Ability> abilities = EnumSet.noneOf(Ability.class);
     protected final Map<Ability, AbilityParams> abilityParams = new EnumMap<>(Ability.class);
 
-    public BaseLeggings(Properties pProperties) {
+    public BaseLeggings(Item.Properties pProperties) {
         super(pProperties);
     }
 

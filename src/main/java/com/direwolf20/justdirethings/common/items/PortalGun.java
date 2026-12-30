@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.items;
 
+import net.minecraft.world.item.Item;
 import com.direwolf20.justdirethings.common.entities.PortalEntity;
 import com.direwolf20.justdirethings.common.entities.PortalProjectile;
 import com.direwolf20.justdirethings.common.items.datacomponents.JustDireDataComponents;
@@ -21,7 +22,7 @@ import net.minecraft.world.level.Level;
 import java.util.UUID;
 
 public class PortalGun extends BasePoweredItem implements PoweredItem {
-    public PortalGun(Properties pProperties) {
+    public PortalGun(Item.Properties pProperties) {
         super(pProperties);
     }
 

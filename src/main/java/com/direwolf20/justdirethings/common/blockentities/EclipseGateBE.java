@@ -94,17 +94,9 @@ public class EclipseGateBE extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-        public void handleUpdateTag(ValueInput input) {
-        this.loadWithComponents(input);
-    }
-
     @Override
     public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return saveCustomOnly(provider);
-    }
-
-        public void onDataPacket(Connection net, ValueInput input) {
-        this.loadWithComponents(input);
     }
 
     public void markDirtyClient() {

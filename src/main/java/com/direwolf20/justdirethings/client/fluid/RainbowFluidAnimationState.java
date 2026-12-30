@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.fluid;
 
+import com.mojang.renderpearl.api.GpuFormat;
 import com.direwolf20.justdirethings.client.FluidModels;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -16,7 +17,7 @@ import net.minecraft.util.ARGB;
  * uploads the tinted pixels to a private GpuTexture, and blits that texture into the block atlas
  * during the animation draw pass (mirroring vanilla's ANIMATE_SPRITE_BLIT path).
  * <p>
- * We subclass vanilla's AnimationState (exposed via accesstransformer.cfg) but override every
+ * We subclass vanilla's AnimationState (exposed via the access widener) but override every
  * method so none of the parent's fields (frame/subFrame/animationInfo) get read. The
  * animationInfo passed to super is used by vanilla only as a reference passed back to us via
  * {@link #getDrawUbo}, which we also override.
@@ -90,7 +91,7 @@ final class RainbowFluidAnimationState extends SpriteContents.AnimationState {
         this.tintedTexture = RenderSystem.getDevice().createTexture(
                 () -> contents.name() + " rainbow-tinted",
                 GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_TEXTURE_BINDING,
-                TextureFormat.RGBA8,
+                GpuFormat.RGBA8_UNORM,
                 width,
                 height,
                 1,
@@ -146,9 +147,7 @@ final class RainbowFluidAnimationState extends SpriteContents.AnimationState {
                     scratch.setPixel(x, y, ARGB.color(sa, tr, tg, tb));
                 }
             }
-            RenderSystem.getDevice()
-                    .createCommandEncoder()
-                    .writeToTexture(tintedTexture, scratch, m, 0, 0, 0, fw, fh, 0, 0);
+            scratch.writeToGpuTexture(RenderSystem.getDevice().createCommandEncoder(), tintedTexture, m, 0, 0, 0);
         }
     }
 
@@ -172,10 +171,10 @@ final class RainbowFluidAnimationState extends SpriteContents.AnimationState {
     @Override
     public void drawToAtlas(RenderPass renderPass, GpuBufferSlice ubo) {
         GpuSampler sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST, true);
-        renderPass.setPipeline(RenderPipelines.ANIMATE_SPRITE_BLIT);
-        renderPass.bindTexture("Sprite", tintedView, sampler);
+        renderPass.setPipeline(RenderSystem.getCompiledPipeline(RenderPipelines.ANIMATE_SPRITE_BLIT, renderPass.activeSubpass()));
+        renderPass.setUniform("Sprite", tintedView, sampler);
         renderPass.setUniform("SpriteAnimationInfo", ubo);
-        renderPass.draw(0, 6);
+        renderPass.draw(6, 1, 0, 0);
     }
 
     @Override

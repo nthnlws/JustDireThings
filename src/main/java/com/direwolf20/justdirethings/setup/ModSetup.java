@@ -1,5 +1,10 @@
 package com.direwolf20.justdirethings.setup;
 
+import com.direwolf20.justdirethings.common.events.FuelSync;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
+import com.direwolf20.justdirethings.compat.common.ItemHooks;
+import net.minecraft.world.InteractionResult;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import com.direwolf20.justdirethings.common.events.BlockEvents;
 import com.direwolf20.justdirethings.common.events.EntityEvents;
 import com.direwolf20.justdirethings.common.events.LivingEntityEvents;
@@ -18,6 +23,14 @@ import static com.direwolf20.justdirethings.JustDireThings.MODID;
 public class ModSetup {
     public static void init() {
         BlockEvents.register();
+        RecipeSynchronization.synchronizeRecipeSerializer(JDTRegistration.GOO_SPREAD_RECIPE_SERIALIZER.get());
+        RecipeSynchronization.synchronizeRecipeSerializer(JDTRegistration.FLUID_DROP_RECIPE_SERIALIZER.get());
+        FuelSync.register();
+        AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
+            ItemStack stack = player.getItemInHand(hand);
+            return stack.getItem() instanceof ItemHooks hooks && hooks.onLeftClickEntity(stack, player, entity)
+                    ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        });
         EntityEvents.register();
         LivingEntityEvents.register();
         PlayerEvents.register();

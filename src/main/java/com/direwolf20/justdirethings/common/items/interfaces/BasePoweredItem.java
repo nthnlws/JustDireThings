@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.items.interfaces;
 
+import com.direwolf20.justdirethings.compat.common.ItemHooks;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -13,8 +14,8 @@ import java.util.function.Consumer;
 
 import static com.direwolf20.justdirethings.util.TooltipHelpers.appendFEText;
 
-public abstract class BasePoweredItem extends Item {
-    public BasePoweredItem(Properties pProperties) {
+public abstract class BasePoweredItem extends Item implements ItemHooks {
+    public BasePoweredItem(Item.Properties pProperties) {
         super(pProperties);
     }
 

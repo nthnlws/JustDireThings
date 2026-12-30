@@ -62,7 +62,7 @@ public class JEIIntegration implements IModPlugin {
     private static void addHiddenNbtClear(List<RecipeHolder<CraftingRecipe>> out, Identifier blockId) {
         Identifier recipeId = Identifier.fromNamespaceAndPath(blockId.getNamespace(), blockId.getPath() + "_nbtclear");
         ResourceKey<Recipe<?>> recipeKey = ResourceKey.create(Registries.RECIPE, recipeId);
-        RecipeHolder<?> holder = JEIRecipeSync.CLIENT_RECIPES.byKey(recipeKey);
+        RecipeHolder<?> holder = JEIRecipeSync.byKey(recipeKey);
         if (holder != null && holder.value() instanceof CraftingRecipe) {
             out.add((RecipeHolder<CraftingRecipe>) holder);
         }

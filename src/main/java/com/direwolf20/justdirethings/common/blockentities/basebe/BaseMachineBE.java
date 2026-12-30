@@ -183,19 +183,9 @@ public class BaseMachineBE extends BlockEntity implements Clearable {
         }
     }
     
-    public void handleUpdateTag(ValueInput input) {
-        this.loadWithComponents(input);
-    }
-
     @Override
     public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return saveCustomOnly(provider);
-    }
-
-    public void onDataPacket(Connection net, ValueInput input) {
-        this.loadWithComponents(input);
-        if (this instanceof AreaAffectingBE areaAffectingBE)
-            areaAffectingBE.getAreaAffectingData().area = null; //Clear this cache when a packet comes in, so it can redraw properly if the area was changed
     }
 
     public void markDirtyClient() {
@@ -288,5 +278,8 @@ public class BaseMachineBE extends BlockEntity implements Clearable {
         if (this instanceof RedstoneControlledBE redstoneControlledBE)
             redstoneControlledBE.loadRedstoneSettings(input);
         super.loadAdditional(input);
+        //Clear the area cache when the client gets new data, so it redraws properly if the area was changed
+        if (level != null && level.isClientSide() && this instanceof AreaAffectingBE areaAffectingBE)
+            areaAffectingBE.getAreaAffectingData().area = null;
     }
 }

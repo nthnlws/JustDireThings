@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.items.interfaces;
 
+import com.direwolf20.justdirethings.compat.common.ItemHooks;
 import com.direwolf20.justdirethings.common.blockentities.GooSoilBE;
 import com.direwolf20.justdirethings.common.blocks.soil.GooSoilBase;
 import com.direwolf20.justdirethings.common.containers.ToolSettingContainer;
@@ -47,7 +48,7 @@ import java.util.*;
 
 import static com.direwolf20.justdirethings.common.items.interfaces.Helpers.*;
 
-public interface ToggleableTool extends ToggleableItem {
+public interface ToggleableTool extends ToggleableItem, ItemHooks {
     EnumSet<Ability> getAllAbilities();
     EnumSet<Ability> getAbilities();
 

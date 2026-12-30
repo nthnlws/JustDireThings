@@ -15,12 +15,10 @@ import com.direwolf20.justdirethings.util.NBTHelpers;
 import com.direwolf20.justdirethings.util.UsefulFakePlayer;
 import com.direwolf20.justdirethings.util.interfacehelpers.AreaAffectingData;
 import com.direwolf20.justdirethings.util.interfacehelpers.RedstoneControlData;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
-import net.minecraft.network.Connection;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -684,17 +682,6 @@ public class ParadoxMachineBE extends BaseMachineBE implements PoweredMachineBE,
         return listTag;
     }
 
-        public void onDataPacket(Connection net, ValueInput input) {
-        boolean incomingRunning = input.getBooleanOr("isRunning", false);
-        if (level.isClientSide() && isRunning && !incomingRunning) {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc.level != null) {
-                mc.getSoundManager().stop(SoundEvents.PORTAL_AMBIENT.location(), SoundSource.BLOCKS);
-            }
-        }
-        super.onDataPacket(net, input);
-    }
-
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
@@ -731,7 +718,10 @@ public class ParadoxMachineBE extends BaseMachineBE implements PoweredMachineBE,
         snapshotData = input.read("snapshotData", CompoundTag.CODEC).orElse(snapshotData);
         renderParadox = input.getBooleanOr("renderParadox", renderParadox);
         targetType = input.getIntOr("targetType", targetType);
-        isRunning = input.getBooleanOr("isRunning", isRunning);
+        boolean incomingRunning = input.getBooleanOr("isRunning", isRunning);
+        if (level != null && level.isClientSide() && isRunning && !incomingRunning)
+            com.direwolf20.justdirethings.client.ParadoxSounds.stopAmbient();
+        isRunning = incomingRunning;
         timeRunning = input.getIntOr("timeRunning", timeRunning);
         paradoxEnergy = input.getFloatOr("paradoxEnergy", paradoxEnergy);
 

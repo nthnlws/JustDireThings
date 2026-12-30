@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class FerricoreWrench extends Item {
-    public FerricoreWrench(Properties pProperties) {
+    public FerricoreWrench(Item.Properties pProperties) {
         super(pProperties);
     }
 

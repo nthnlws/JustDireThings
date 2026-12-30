@@ -53,9 +53,6 @@ sourceSets {
             // NeoForge datagen providers are not needed at runtime; keep datagen/recipes for runtime recipe types
             exclude 'com/direwolf20/justdirethings/datagen/*.java'
             exclude 'com/direwolf20/justdirethings/datagen/recipes/*Builder.java'
-            // Animated rainbow sprite: not wired on Fabric and not yet ported to the 26.4 GPU API
-            exclude 'com/direwolf20/justdirethings/client/fluid/RainbowFluidAnimationState.java'
-            exclude 'com/direwolf20/justdirethings/client/fluid/RainbowFluidSpriteContents.java'
         }
         resources {
             srcDir 'src/generated/resources'

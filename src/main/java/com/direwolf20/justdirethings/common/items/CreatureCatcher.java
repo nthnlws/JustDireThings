@@ -22,7 +22,7 @@ import java.util.function.Consumer;
 import static com.direwolf20.justdirethings.common.items.datacomponents.JustDireDataComponents.ENTITIYTYPE;
 
 public class CreatureCatcher extends Item {
-    public CreatureCatcher(Properties pProperties) {
+    public CreatureCatcher(Item.Properties pProperties) {
         super(pProperties);
     }
 

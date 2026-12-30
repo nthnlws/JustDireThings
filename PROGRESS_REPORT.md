@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | `main` | Upstream (`26.1.2` / NeoForge `26.1.2.21-beta`) | Unmodified upstream snapshot (`--depth=1`) |
 | `fabric-26.1.2` | `bbb3b6f` (`Port JustDireThings 1.6.11 to Fabric 26.1.2`) | **Complete build + server smoke test passed.** Produces `justdirethings-1.6.11+26.1.2-fabric.jar` (3.6 MB) and sources JAR (2.0 MB). |
-| `fabric-26.4.1` | Port complete | Builds, and passed an automated in-game client run plus `runServer` up to the EULA. |
+| `fabric-26.4.1` | Port complete | Builds, and passed automated in-game client runs and a dedicated-server run. |
 
 > **Version note:** Minecraft **`26.4.2` does not exist yet** as of `2026-12-29` on Mojang (`piston-meta.mojang.com`) or Fabric (`meta.fabricmc.net`). The latest released 26.4.x version is **`26.4.1`** (`2026-12-17`).
 
@@ -84,26 +84,36 @@
 - World highlights are now wired through Fabric's `LevelRenderEvents.COLLECT_SUBMITS`.
 - Fuel values use the `COOKING_FUEL` component; the 12 separate flowing-fluid registrations are gone (26.4 merges source and flowing).
 
+### Fixed after the port (2026-12-29)
+Checked with temporary client gametests and a temporary dedicated-server test (all removed afterwards).
+
+- Powered tools and armor pay durability damage with energy; Mending is no longer offered to them as a primary enchantment.
+- Custom key and mouse ability bindings fire and spend energy on the server.
+- Blazegold lava repair works on dropped items.
+- Redstone wire connects to machines and sensors.
+- Fluid bars show on fluid-holding items.
+- The animated rainbow sprite is ported; the mod's fluids have the underwater overlay again.
+- Phasing hides the in-block screen overlay.
+- **Crash fixed:** the night-vision lightmap mixin targeted a method that no longer exists, so turning on phase (and likely the night-vision helmet) crashed the game. Mixins now use `defaultRequire: 1`, so a missing target fails at launch instead of silently.
+- Goo Spread and Fluid Drop recipes and fuel burn times are sent to clients of a dedicated server.
+- Block entity updates: the machine area cache is cleared and the paradox ambient sound stops on new data.
+- Left-click with a polymorphic wand, re-equip animation and block-break reset hooks are mapped to Fabric.
+
 ### Behaviour differences and limits
-- On a dedicated server, the client cannot resolve vanilla fuel times, so the fuel tooltip shows nothing there.
 - Config type `SERVER` became `SYNCED`, so that config file has a new name.
-- The animated rainbow sprite classes are excluded from compilation; polymorphic fluid uses a static sprite with a tint.
-- `BaseMachineBE`'s old `onDataPacket` area-cache clear is not wired on Fabric.
-- Not exercised in game: in-world ability highlights (x-ray, teleport marker, void shift), armor trims, machines actually running, saving and reloading, multiplayer.
+- Curios slot charging in `PocketGenerator` is omitted (no Curios on Fabric; Trinkets/Accessories support would be a new feature).
+- JEI itself was not run: the recipes reach the client, but the JEI screens are unchecked.
+- A test client running a dedicated server inside its own process crashes that server with "Cannot get config value before config is loaded" when it disconnects, because both share one config tracker. A separate dedicated server did not show this.
+- Not exercised in game: x-ray and void-shift visuals, teleport marker, armor trims, attack/enchanting-table interaction by hand, saving and reloading, two or more players.
+- Upstream block models `experienceholder`, `energytransmitter` and `itemcollector` have untextured (`#missing`) faces, which log warnings.
 
-## 5. Known Runtime / Feature Gaps to Revisit (Both Branches)
+---
 
-These were intentionally stubbed or deferred during the initial port and should be wired/tested in a real client:
-1. **Curios slot charging** in `PocketGenerator.java` (no Curios on Fabric; optional Trinkets/Accessories compat can be added later).
-2. **Screen-effect hook:** `RenderEvents.shouldSuppressBlockOverlay` still needs wiring. (World-render hooks are wired on 26.4.1, not on 26.1.2.)
-3. **Custom key/mouse ability triggers:** `EventKeyInput.onKeyPress(int)` and `EventKeyInput.onMousePress(int)` need client keyboard/mouse input mixin hooks wired in.
-4. **Polymorphic fluid rainbow sprite cycling:** `FluidModels` sets live tint color via `FluidModelHelper`; `RainbowFluidSpriteSource.loadTinted` currently calls the standard `loader.loadSprite(id, res)` instead of `RainbowFluidSpriteContents`.
-5. **JEI client recipe sync:** `JEIRecipeSync.CLIENT_RECIPES` is declared cleanly, but needs Fabric recipe-sync wiring so custom Goo Spread / Fluid Drop recipes appear in JEI on a client connected to a server.
-6. **Client fluid overlay (`IClientFluidTypeExtensions`)** and **custom `ItemDecorator` (`FluidbarDecorator`)** registration hooks need wiring if desired in-game.
-7. **NeoForge-only item hooks** whose `@Override`s were dropped (`damageItem`, `shouldCauseReequipAnimation`, `shouldCauseBlockBreakReset`, `onEntityItemUpdate`, `isPrimaryItemFor`, `getBurnTime`, `onLeftClickEntity`, `canConnectRedstone`, `handleUpdateTag`/`onDataPacket`) should be hooked via Fabric APIs or small targeted mixins where behavior matters (e.g., powered tool energy-instead-of-durability, lava repair on dropped items, fuel canister burn time via `CookingFuel` / `FuelRegistryEvents`).
-8. **Upstream `META-INF/neoforge.mods.toml` and `META-INF/accesstransformer.cfg`** can be deleted once everything is verified on Fabric (harmless at runtime).
-9. **In-game client testing** has not been run on `fabric-26.1.2`. It likely has the same unregistered item-model types and NeoForge-only item models that were fixed on 26.4.1 (not checked).
-10. **Manual play-testing** on 26.4.1 (abilities, machines running, keybinds).
+## 5. Remaining Work
+
+1. **Manual play-testing** on 26.4.1.
+2. **Upstream `META-INF/neoforge.mods.toml` and `META-INF/accesstransformer.cfg`** can be deleted once everything is verified (harmless at runtime).
+3. **`fabric-26.1.2`** has none of the fixes above and was not tested in a client.
 
 ---
 

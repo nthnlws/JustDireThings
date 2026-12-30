@@ -49,7 +49,7 @@ public class BaseBow extends BowItem implements ToggleableTool, LeftClickableToo
     protected final EnumSet<Ability> abilities = EnumSet.noneOf(Ability.class);
     protected final Map<Ability, AbilityParams> abilityParams = new EnumMap<>(Ability.class);
 
-    public BaseBow(Properties properties) {
+    public BaseBow(Item.Properties properties) {
         super(properties);
     }
 

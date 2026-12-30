@@ -78,7 +78,7 @@ public class FluidCanister extends Item implements FluidContainingItem {
         }
     }
 
-    public FluidCanister(Properties pProperties) {
+    public FluidCanister(Item.Properties pProperties) {
         super(pProperties);
     }
 

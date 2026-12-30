@@ -1,12 +1,13 @@
 package com.direwolf20.justdirethings.common.items.tools;
 
+import net.minecraft.world.item.Item;
 import com.direwolf20.justdirethings.common.items.interfaces.Ability;
 import com.direwolf20.justdirethings.common.items.interfaces.PoweredTool;
 import com.direwolf20.justdirethings.common.items.tools.basetools.BaseBow;
 import net.minecraft.world.item.ItemStack;
 
 public class CelestigemBow extends BaseBow implements PoweredTool {
-    public CelestigemBow(Properties pProperties) {
+    public CelestigemBow(Item.Properties pProperties) {
         super(pProperties);
         registerAbility(Ability.POTIONARROW);
         registerAbility(Ability.SPLASH);

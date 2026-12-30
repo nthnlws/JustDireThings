@@ -36,7 +36,7 @@ public class BaseAxe extends Item implements ToggleableTool, LeftClickableTool {
     protected final EnumSet<Ability> abilities = EnumSet.noneOf(Ability.class);
     protected final Map<Ability, AbilityParams> abilityParams = new EnumMap<>(Ability.class);
 
-    public BaseAxe(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Properties pProperties) {
+    public BaseAxe(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Item.Properties pProperties) {
         super(pProperties.axe(material, attackDamageBaseline, attackSpeedBaseline));
     }
 

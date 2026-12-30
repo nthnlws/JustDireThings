@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 import static com.direwolf20.justdirethings.util.TooltipHelpers.appendShiftForInfo;
 
 public class PolymorphicCatalyst extends Item {
-    public PolymorphicCatalyst(Properties pProperties) {
+    public PolymorphicCatalyst(Item.Properties pProperties) {
         super(pProperties);
     }
 

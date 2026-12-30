@@ -24,7 +24,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class FuelCanister extends Item {
-    public FuelCanister(Properties pProperties) {
+    public FuelCanister(Item.Properties pProperties) {
         super(pProperties);
     }
 

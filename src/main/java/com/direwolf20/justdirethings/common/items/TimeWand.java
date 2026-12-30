@@ -45,7 +45,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 public class TimeWand extends BasePoweredItem implements PoweredItem, FluidContainingItem {
-    public TimeWand(Properties pProperties) {
+    public TimeWand(Item.Properties pProperties) {
         super(pProperties);
     }
 

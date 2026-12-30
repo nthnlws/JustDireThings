@@ -1,5 +1,9 @@
 package com.direwolf20.justdirethings.setup;
 
+import com.direwolf20.justdirethings.common.events.EntityEvents;
+import com.direwolf20.justdirethings.client.jei.JEIRecipeSync;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import com.direwolf20.justdirethings.compat.common.FuelHelper;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.client.FluidModels;
@@ -65,6 +69,15 @@ public class ClientSetup implements ClientModInitializer {
         );
 
         ModelLayerRegistry.registerModelLayer(PortalProjectileModel.Portal_Projectile_Layer, PortalProjectileModel::createBodyLayer);
+
+        ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) -> {
+            JEIRecipeSync.CLIENT_RECIPES = recipes;
+            EntityEvents.clearCache();
+        });
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            JEIRecipeSync.CLIENT_RECIPES = null;
+            FuelHelper.syncedBurnTimes = java.util.Map.of();
+        });
 
         registerWorldRendering();
         registerItemModelTypes();

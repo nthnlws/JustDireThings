@@ -3,7 +3,7 @@ package com.direwolf20.justdirethings.common.items.resources;
 import net.minecraft.world.item.Item;
 
 public class Coal_T1 extends Item {
-    public Coal_T1(Properties pProperties) {
+    public Coal_T1(Item.Properties pProperties) {
         super(pProperties);
     }
 

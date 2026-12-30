@@ -39,7 +39,7 @@ public class BaseHoe extends Item implements ToggleableTool, LeftClickableTool {
     protected final EnumSet<Ability> abilities = EnumSet.noneOf(Ability.class);
     protected final Map<Ability, AbilityParams> abilityParams = new EnumMap<>(Ability.class);
 
-    public BaseHoe(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Properties pProperties) {
+    public BaseHoe(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Item.Properties pProperties) {
         super(pProperties.hoe(material, attackDamageBaseline, attackSpeedBaseline));
     }
 

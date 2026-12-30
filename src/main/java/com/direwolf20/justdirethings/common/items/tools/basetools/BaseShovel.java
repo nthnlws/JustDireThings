@@ -36,7 +36,7 @@ public class BaseShovel extends Item implements ToggleableTool, LeftClickableToo
     protected final EnumSet<Ability> abilities = EnumSet.noneOf(Ability.class);
     protected final Map<Ability, AbilityParams> abilityParams = new EnumMap<>(Ability.class);
 
-    public BaseShovel(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Properties pProperties) {
+    public BaseShovel(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Item.Properties pProperties) {
         super(pProperties.shovel(material, attackDamageBaseline, attackSpeedBaseline));
     }
 

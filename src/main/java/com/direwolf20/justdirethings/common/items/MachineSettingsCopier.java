@@ -26,7 +26,7 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 
 public class MachineSettingsCopier extends Item {
-    public MachineSettingsCopier(Properties pProperties) {
+    public MachineSettingsCopier(Item.Properties pProperties) {
         super(pProperties);
     }
 

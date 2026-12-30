@@ -37,7 +37,7 @@ public abstract class BaseToggleableTool extends BasePoweredItem implements Togg
     protected final EnumSet<Ability> abilities = EnumSet.noneOf(Ability.class);
     protected final Map<Ability, AbilityParams> abilityParams = new EnumMap<>(Ability.class);
 
-    public BaseToggleableTool(Properties pProperties) {
+    public BaseToggleableTool(Item.Properties pProperties) {
         super(pProperties);
     }
 

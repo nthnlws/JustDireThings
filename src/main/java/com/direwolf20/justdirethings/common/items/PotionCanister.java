@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 import java.util.function.Consumer;
 
 public class PotionCanister extends Item {
-    public PotionCanister(Properties pProperties) {
+    public PotionCanister(Item.Properties pProperties) {
         super(pProperties);
     }
 

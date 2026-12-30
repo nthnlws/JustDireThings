@@ -1,9 +1,10 @@
 package com.direwolf20.justdirethings.common.items;
 
+import net.minecraft.world.item.Item;
 import com.direwolf20.justdirethings.common.items.interfaces.*;
 
 public class EclipsegateWand extends BaseToggleableTool implements PoweredItem, LeftClickableTool {
-    public EclipsegateWand(Properties pProperties) {
+    public EclipsegateWand(Item.Properties pProperties) {
         super(pProperties);
         registerAbility(Ability.AIRBURST, new AbilityParams(1, 8, 1, 8));
         registerAbility(Ability.VOIDSHIFT, new AbilityParams(1, 60, 1, 60));

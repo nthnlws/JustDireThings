@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.items;
 
+import net.minecraft.world.item.Item;
 import com.direwolf20.justdirethings.compat.common.EntityLookup;
 import com.direwolf20.justdirethings.common.items.interfaces.*;
 import com.direwolf20.justdirethings.setup.Config;
@@ -43,7 +44,7 @@ import java.util.function.Consumer;
 import static com.direwolf20.justdirethings.common.items.datacomponents.JustDireDataComponents.ENTITIYTYPE;
 
 public class PolymorphicWandV2 extends BaseToggleableTool implements LeftClickableTool, FluidContainingItem, PoweredItem {
-    public PolymorphicWandV2(Properties pProperties) {
+    public PolymorphicWandV2(Item.Properties pProperties) {
         super(pProperties);
         registerAbility(Ability.POLYMORPH_RANDOM);
         registerAbility(Ability.POLYMORPH_TARGET);
