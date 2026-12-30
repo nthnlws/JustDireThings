@@ -20,7 +20,7 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -29,7 +29,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import com.direwolf20.justdirethings.compat.client.ExtendedSlider;
 import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.*;
 
@@ -344,7 +344,7 @@ public class ToolSettingScreen extends AbstractContainerScreen<ToolSettingContai
     public boolean keyPressed(KeyEvent event) {
         int keyCode = event.key();
         if (shownAbilityButton != null && leftRightClickButtons.get(shownAbilityButton) != null && bindingButtons.get(shownAbilityButton) != null && this.bindingEnabled) {
-            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            if (keyCode == InputConstants.KEY_ESCAPE) {
                 bindingMap.put(leftRightClickButtons.get(shownAbilityButton), null);
                 leftRightClickButtons.get(shownAbilityButton).onPress(event);
                 bindingButtons.get(shownAbilityButton).toggleActive();

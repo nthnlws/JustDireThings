@@ -89,7 +89,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Fluid;
@@ -213,13 +213,13 @@ public class JDTRegistration {
 
     //Gooblocks
     private static Supplier<BlockBehaviour.Properties> gooBlockProps() {
-        return () -> BlockBehaviour.Properties.of().sound(SoundType.FUNGUS).strength(2.0f).noOcclusion();
+        return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.FUNGUS).strength(2.0f).noOcclusion();
     }
     private static Supplier<BlockBehaviour.Properties> gooSoilProps() {
-        return () -> BlockBehaviour.Properties.of().sound(SoundType.GRAVEL).strength(2.0f).randomTicks();
+        return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.GRAVEL).strength(2.0f).randomTicks();
     }
     private static Supplier<BlockBehaviour.Properties> machineProps() {
-        return () -> BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(2.0f).isRedstoneConductor(BaseMachineBlock::never);
+        return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(2.0f).isRedstoneConductor(BaseMachineBlock::never);
     }
 
     public static final DeferredHolder<Block, GooBlock_Tier1> GooBlock_Tier1 = BLOCKS.registerBlock("gooblock_tier1", GooBlock_Tier1::new, gooBlockProps());
@@ -261,7 +261,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> POLYMORPHIC_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("polymorphic_fluid_block",
             PolymorphicFluidBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> POLYMORPHIC_FLUID_BUCKET = BUCKET_ITEMS.registerItem("polymorphic_fluid_bucket",
             props -> new BucketItem(JDTRegistration.POLYMORPHIC_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -276,7 +276,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> PORTAL_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("portal_fluid_block",
             PortalFluidBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> PORTAL_FLUID_BUCKET = BUCKET_ITEMS.registerItem("portal_fluid_bucket",
             props -> new BucketItem(JDTRegistration.PORTAL_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -291,7 +291,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> TIME_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("time_fluid_block",
             TimeFluidBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> TIME_FLUID_BUCKET = BUCKET_ITEMS.registerItem("time_fluid_bucket",
             props -> new BucketItem(JDTRegistration.TIME_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -306,7 +306,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> UNSTABLE_PORTAL_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("unstable_portal_fluid_block",
             UnstablePortalFluidBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> UNSTABLE_PORTAL_FLUID_BUCKET = BUCKET_ITEMS.registerItem("unstable_portal_fluid_bucket",
             props -> new BucketItem(JDTRegistration.UNSTABLE_PORTAL_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -321,7 +321,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> UNREFINED_T2_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("unrefined_t2_fluid_block",
             UnrefinedT2FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> UNREFINED_T2_FLUID_BUCKET = BUCKET_ITEMS.registerItem("unrefined_t2_fluid_bucket",
             props -> new BucketItem(JDTRegistration.UNREFINED_T2_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -336,7 +336,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> REFINED_T2_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("refined_t2_fluid_block",
             RefinedT2FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> REFINED_T2_FLUID_BUCKET = BUCKET_ITEMS.registerItem("refined_t2_fluid_bucket",
             props -> new BucketItem(JDTRegistration.REFINED_T2_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -351,7 +351,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> UNREFINED_T3_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("unrefined_t3_fluid_block",
             UnrefinedT3FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> UNREFINED_T3_FLUID_BUCKET = BUCKET_ITEMS.registerItem("unrefined_t3_fluid_bucket",
             props -> new BucketItem(JDTRegistration.UNREFINED_T3_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -366,7 +366,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> REFINED_T3_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("refined_t3_fluid_block",
             RefinedT3FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> REFINED_T3_FLUID_BUCKET = BUCKET_ITEMS.registerItem("refined_t3_fluid_bucket",
             props -> new BucketItem(JDTRegistration.REFINED_T3_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -381,7 +381,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> UNREFINED_T4_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("unrefined_t4_fluid_block",
             UnrefinedT4FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> UNREFINED_T4_FLUID_BUCKET = BUCKET_ITEMS.registerItem("unrefined_t4_fluid_bucket",
             props -> new BucketItem(JDTRegistration.UNREFINED_T4_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -396,7 +396,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> REFINED_T4_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("refined_t4_fluid_block",
             RefinedT4FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> REFINED_T4_FLUID_BUCKET = BUCKET_ITEMS.registerItem("refined_t4_fluid_bucket",
             props -> new BucketItem(JDTRegistration.REFINED_T4_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -411,7 +411,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, LiquidBlock> XP_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("xp_fluid_block",
             XPFluidBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
     public static final DeferredHolder<Item, BucketItem> XP_FLUID_BUCKET = BUCKET_ITEMS.registerItem("xp_fluid_bucket",
             props -> new BucketItem(JDTRegistration.XP_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -419,7 +419,7 @@ public class JDTRegistration {
 
     //Machines
     public static final DeferredHolder<Block, ItemCollector> ItemCollector = BLOCKS.registerBlock("itemcollector", ItemCollector::new,
-            () -> BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(2.0f).noOcclusion().isRedstoneConductor(BaseMachineBlock::never));
+            () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(2.0f).noOcclusion().isRedstoneConductor(BaseMachineBlock::never));
     public static final DeferredHolder<Item, BlockItem> ItemCollector_ITEM = ITEMS.registerSimpleBlockItem("itemcollector", ItemCollector);
     public static final DeferredHolder<Block, BlockBreakerT1> BlockBreakerT1 = SIDEDBLOCKS.registerBlock("blockbreakert1", BlockBreakerT1::new, machineProps());
     public static final DeferredHolder<Item, BlockItem> BlockBreakerT1_ITEM = ITEMS.registerSimpleBlockItem("blockbreakert1", BlockBreakerT1);
@@ -460,7 +460,7 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, InventoryHolder> InventoryHolder = BLOCKS.registerBlock("inventory_holder", InventoryHolder::new, machineProps());
     public static final DeferredHolder<Item, BlockItem> InventoryHolder_ITEM = ITEMS.registerSimpleBlockItem("inventory_holder", InventoryHolder);
     public static final DeferredHolder<Block, ExperienceHolder> ExperienceHolder = BLOCKS.registerBlock("experienceholder", ExperienceHolder::new,
-            () -> BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(2.0f).noOcclusion().forceSolidOn().isRedstoneConductor(BaseMachineBlock::never));
+            () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(2.0f).noOcclusion().forceSolidOn().isRedstoneConductor(BaseMachineBlock::never));
     public static final DeferredHolder<Item, BlockItem> ExperienceHolder_ITEM = ITEMS.registerSimpleBlockItem("experienceholder", ExperienceHolder);
 
 
@@ -470,12 +470,12 @@ public class JDTRegistration {
     public static final DeferredHolder<Item, BlockItem> GeneratorT1_ITEM = ITEMS.registerSimpleBlockItem("generatort1", GeneratorT1);
     public static final DeferredHolder<Item, BlockItem> GeneratorFluidT1_ITEM = ITEMS.registerSimpleBlockItem("generatorfluidt1", GeneratorFluidT1);
     public static final DeferredHolder<Block, EnergyTransmitter> EnergyTransmitter = BLOCKS.registerBlock("energytransmitter", EnergyTransmitter::new,
-            () -> BlockBehaviour.Properties.of().sound(SoundType.METAL).strength(2.0f).noOcclusion().forceSolidOn().isRedstoneConductor(BaseMachineBlock::never));
+            () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).strength(2.0f).noOcclusion().forceSolidOn().isRedstoneConductor(BaseMachineBlock::never));
     public static final DeferredHolder<Item, BlockItem> EnergyTransmitter_ITEM = ITEMS.registerSimpleBlockItem("energytransmitter", EnergyTransmitter);
 
     //Blocks - Raw Resources
     private static Supplier<BlockBehaviour.Properties> rawOreAmethystProps() {
-        return () -> BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).requiresCorrectToolForDrops().noOcclusion().strength(5.0F, 6.0F);
+        return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST).requiresCorrectToolForDrops().noOcclusion().strength(5.0F, 6.0F);
     }
     private static Supplier<BlockBehaviour.Properties> rawOreCoalProps() {
         return () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().strength(5.0F, 6.0F);
@@ -498,42 +498,42 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, RawCoal_T4> RawCoal_T4 = BLOCKS.registerBlock("raw_coal_t4_ore", RawCoal_T4::new, rawOreCoalProps());
     public static final DeferredHolder<Item, BlockItem> RawCoal_T4_ITEM = ITEMS.registerSimpleBlockItem("raw_coal_t4_ore", RawCoal_T4);
     public static final DeferredHolder<Block, TimeCrystalBlock> TimeCrystalBlock = BLOCKS.registerBlock("time_crystal_block", TimeCrystalBlock::new,
-            () -> BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).requiresCorrectToolForDrops().strength(1.5F));
+            () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST).requiresCorrectToolForDrops().strength(1.5F));
     public static final DeferredHolder<Item, BlockItem> TimeCrystalBlock_ITEM = ITEMS.registerSimpleBlockItem("time_crystal_block", TimeCrystalBlock);
     public static final DeferredHolder<Block, TimeCrystalBuddingBlock> TimeCrystalBuddingBlock = BLOCKS.registerBlock("time_crystal_budding_block", TimeCrystalBuddingBlock::new,
-            () -> BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).randomTicks().strength(1.5F));
+            () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST).randomTicks().strength(1.5F));
     public static final DeferredHolder<Item, BlockItem> TimeCrystalBuddingBlock_ITEM = ITEMS.registerSimpleBlockItem("time_crystal_budding_block", TimeCrystalBuddingBlock);
     public static final DeferredHolder<Block, TimeCrystalCluster> TimeCrystalCluster = BLOCKS.registerBlock("time_crystal_cluster",
             props -> new TimeCrystalCluster(7.0F, 3.0F, props),
             () -> BlockBehaviour.Properties.of()
                     .forceSolidOn()
                     .noOcclusion()
-                    .sound(SoundType.AMETHYST_CLUSTER)
+                    .sound(BlockSoundSets.AMETHYST_CLUSTER)
                     .strength(1.5F)
                     .lightLevel(p_152632_ -> 5)
                     .pushReaction(PushReaction.DESTROY));
     public static final DeferredHolder<Item, BlockItem> TimeCrystalCluster_ITEM = ITEMS.registerSimpleBlockItem("time_crystal_cluster", TimeCrystalCluster);
     public static final DeferredHolder<Block, TimeCrystalCluster> TimeCrystalCluster_Small = BLOCKS.registerBlock("time_crystal_cluster_small",
             props -> new TimeCrystalCluster(3.0F, 4.0F, props),
-            () -> BlockBehaviour.Properties.ofLegacyCopy(TimeCrystalCluster.get()).sound(SoundType.SMALL_AMETHYST_BUD).lightLevel(p_187409_ -> 1));
+            () -> BlockBehaviour.Properties.ofLegacyCopy(TimeCrystalCluster.get()).sound(BlockSoundSets.SMALL_AMETHYST_BUD).lightLevel(p_187409_ -> 1));
     public static final DeferredHolder<Item, BlockItem> TimeCrystalCluster_Small_ITEM = ITEMS.registerSimpleBlockItem("time_crystal_cluster_small", TimeCrystalCluster_Small);
     public static final DeferredHolder<Block, TimeCrystalCluster> TimeCrystalCluster_Medium = BLOCKS.registerBlock("time_crystal_cluster_medium",
             props -> new TimeCrystalCluster(4.0F, 3.0F, props),
-            () -> BlockBehaviour.Properties.ofLegacyCopy(TimeCrystalCluster.get()).sound(SoundType.MEDIUM_AMETHYST_BUD).lightLevel(p_152617_ -> 2));
+            () -> BlockBehaviour.Properties.ofLegacyCopy(TimeCrystalCluster.get()).sound(BlockSoundSets.MEDIUM_AMETHYST_BUD).lightLevel(p_152617_ -> 2));
     public static final DeferredHolder<Item, BlockItem> TimeCrystalCluster_Medium_ITEM = ITEMS.registerSimpleBlockItem("time_crystal_cluster_medium", TimeCrystalCluster_Medium);
     public static final DeferredHolder<Block, TimeCrystalCluster> TimeCrystalCluster_Large = BLOCKS.registerBlock("time_crystal_cluster_large",
             props -> new TimeCrystalCluster(5.0F, 3.0F, props),
-            () -> BlockBehaviour.Properties.ofLegacyCopy(TimeCrystalCluster.get()).sound(SoundType.LARGE_AMETHYST_BUD).lightLevel(p_152629_ -> 4));
+            () -> BlockBehaviour.Properties.ofLegacyCopy(TimeCrystalCluster.get()).sound(BlockSoundSets.LARGE_AMETHYST_BUD).lightLevel(p_152629_ -> 4));
     public static final DeferredHolder<Item, BlockItem> TimeCrystalCluster_Large_ITEM = ITEMS.registerSimpleBlockItem("time_crystal_cluster_large", TimeCrystalCluster_Large);
 
 
 
     //Blocks Consolidated Resources
     private static Supplier<BlockBehaviour.Properties> metalResourceProps() {
-        return () -> BlockBehaviour.Properties.of().sound(SoundType.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F);
+        return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F);
     }
     private static Supplier<BlockBehaviour.Properties> amethystResourceProps() {
-        return () -> BlockBehaviour.Properties.of().sound(SoundType.AMETHYST).requiresCorrectToolForDrops().strength(5.0F, 6.0F);
+        return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST).requiresCorrectToolForDrops().strength(5.0F, 6.0F);
     }
     private static Supplier<BlockBehaviour.Properties> coalResourceProps() {
         return () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F);

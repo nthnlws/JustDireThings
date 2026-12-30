@@ -52,6 +52,7 @@ sourceSets {
         java {
             // NeoForge datagen providers are not needed at runtime; keep datagen/recipes for runtime recipe types
             exclude 'com/direwolf20/justdirethings/datagen/*.java'
+            exclude 'com/direwolf20/justdirethings/datagen/recipes/*Builder.java'
         }
         resources {
             srcDir 'src/generated/resources'
