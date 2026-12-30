@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_helmet-stupefy"
+        "recipes": "justdirethings:eclipsealloy_helmet-stupefy"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

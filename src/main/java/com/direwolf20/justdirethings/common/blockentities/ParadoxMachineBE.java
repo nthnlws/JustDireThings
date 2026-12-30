@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.blockentities;
 
+import com.direwolf20.justdirethings.compat.common.EntityLookup;
 import com.direwolf20.justdirethings.client.particles.glitterparticle.GlitterParticleData;
 import com.direwolf20.justdirethings.common.blockentities.basebe.*;
 import com.direwolf20.justdirethings.common.capabilities.JustDireFluidTank;
@@ -77,7 +78,7 @@ public class ParadoxMachineBE extends BaseMachineBE implements PoweredMachineBE,
             if (level == null) return;
             timeRunning++;
             for (Map.Entry<BlockPos, BlockState> entry : restoringBlocks.entrySet()) {
-                drawRestoringParticles(entry.getKey().getCenter());
+                drawRestoringParticles(Vec3.atCenterOf(entry.getKey()));
             }
             for (Vec3 vec3 : restoringEntites) {
                 drawRestoringParticles(vec3);
@@ -509,7 +510,7 @@ public class ParadoxMachineBE extends BaseMachineBE implements PoweredMachineBE,
             return null;
         }
 
-        EntityType<?> entityType = EntityType.byString(entityData.getString("id").orElse("")).orElse(null);
+        EntityType<?> entityType = EntityLookup.byString(entityData.getString("id").orElse("")).orElse(null);
         if (entityType == null) {
             return null;
         }

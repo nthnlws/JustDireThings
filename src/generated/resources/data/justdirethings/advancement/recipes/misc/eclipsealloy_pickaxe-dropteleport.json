@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_pickaxe-dropteleport"
+        "recipes": "justdirethings:eclipsealloy_pickaxe-dropteleport"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

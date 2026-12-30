@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_paxel"
+        "recipes": "justdirethings:eclipsealloy_paxel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

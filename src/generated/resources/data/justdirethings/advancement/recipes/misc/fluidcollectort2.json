@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:fluidcollectort2"
+        "recipes": "justdirethings:fluidcollectort2"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

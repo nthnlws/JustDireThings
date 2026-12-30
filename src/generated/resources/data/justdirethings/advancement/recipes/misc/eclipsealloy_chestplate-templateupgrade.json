@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_chestplate-templateupgrade"
+        "recipes": "justdirethings:eclipsealloy_chestplate-templateupgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

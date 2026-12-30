@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_groundstomp"
+        "recipes": "justdirethings:upgrade_groundstomp"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

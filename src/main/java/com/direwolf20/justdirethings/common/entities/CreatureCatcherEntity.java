@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.entities;
 
+import com.direwolf20.justdirethings.compat.common.EntityLookup;
 import com.direwolf20.justdirethings.common.items.CreatureCatcher;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
 import com.direwolf20.justdirethings.util.ModTags;
@@ -213,7 +214,7 @@ public class CreatureCatcherEntity extends ThrowableItemProjectile {
 
     public static Mob getEntityFromItemStack(ItemStack itemStack, Level level) {
         if (!itemStack.has(ENTITIYTYPE.get())) return null;
-        EntityType<?> type = EntityType.byString(itemStack.get(ENTITIYTYPE.get())).orElse(null);
+        EntityType<?> type = EntityLookup.byString(itemStack.get(ENTITIYTYPE.get())).orElse(null);
         if (type == null) return null;
         Entity entity = type.create(level, net.minecraft.world.entity.EntitySpawnReason.LOAD);
         if (!(entity instanceof Mob)) return null;

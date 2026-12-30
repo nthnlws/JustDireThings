@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_cauterizewounds"
+        "recipes": "justdirethings:upgrade_cauterizewounds"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_helmet-stupefy"
+        "recipes": "justdirethings:celestigem_helmet-stupefy"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

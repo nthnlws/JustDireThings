@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_axe-smelter"
+        "recipes": "justdirethings:eclipsealloy_axe-smelter"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_dropteleport"
+        "recipes": "justdirethings:upgrade_dropteleport"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

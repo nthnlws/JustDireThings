@@ -7,6 +7,7 @@
     "AttachmentEntityMixin",
     "CollisionMixin",
     "EntityMixin",
+    "FurnaceFuelDurationMixin",
     "FurnaceFuelRemainderMixin"
   ],
   "client": [

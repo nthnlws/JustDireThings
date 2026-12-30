@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.items;
 
+import com.direwolf20.justdirethings.compat.common.FuelHelper;
 import com.direwolf20.justdirethings.common.blocks.resources.CoalBlock_T1;
 import com.direwolf20.justdirethings.common.capabilities.EnergyStorageItemStackNoReceive;
 import com.direwolf20.justdirethings.common.containers.PocketGeneratorContainer;
@@ -126,7 +127,7 @@ public class PocketGenerator extends Item implements PoweredItem, ToggleableItem
         if (fuelResource.isEmpty() || fuelCount <= 0) return false;
         ItemStack fuelStack = fuelResource.toStack(fuelCount);
 
-        int burnTime = world != null ? world.fuelValues().burnDuration(fuelStack) : 0;
+        int burnTime = FuelHelper.burnTime(world, fuelStack);
         if (burnTime > 0) {
             if (fuelStack.getItem() instanceof Coal_T1 direCoal) {
                 setFuelMultiplier(itemStack, direCoal.getBurnSpeedMultiplier());

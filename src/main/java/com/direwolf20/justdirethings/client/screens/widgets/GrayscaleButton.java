@@ -1,12 +1,12 @@
 package com.direwolf20.justdirethings.client.screens.widgets;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.direwolf20.justdirethings.common.items.interfaces.Ability;
 import com.direwolf20.justdirethings.common.items.interfaces.AbilityParams;
 import com.direwolf20.justdirethings.common.items.interfaces.ToggleableTool;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
@@ -63,9 +63,9 @@ public class GrayscaleButton extends BaseButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         int color = buttonActive ? ARGB.white(this.alpha) : INACTIVE_TINT_ARGB;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, this.getX(), this.getY(), 0.0F, 0.0F,
+        graphics.blit(GuiPipeline.TEXTURED, texture, this.getX(), this.getY(), 0.0F, 0.0F,
                 width, height, width, height, color);
     }
 

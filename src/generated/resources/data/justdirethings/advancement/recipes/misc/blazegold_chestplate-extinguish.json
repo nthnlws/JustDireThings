@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_chestplate-extinguish"
+        "recipes": "justdirethings:blazegold_chestplate-extinguish"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

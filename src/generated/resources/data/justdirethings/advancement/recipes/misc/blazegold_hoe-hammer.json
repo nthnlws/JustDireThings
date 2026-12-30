@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_hoe-hammer"
+        "recipes": "justdirethings:blazegold_hoe-hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

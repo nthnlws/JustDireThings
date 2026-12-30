@@ -188,7 +188,7 @@ public class GooBlockRender_Base<T extends GooBlockBE_Base> implements BlockEnti
         poseStack.scale(scaleF, scaleF, scaleF);
         // Rotate so pattern + real block align.
         poseStack.translate(0.5, 0.5, 0.5);
-        poseStack.mulPose(direction.getRotation());
+        poseStack.rotate(direction.getRotation());
         poseStack.translate(-0.5, -0.5, -0.5);
         int alphaByte = Math.max(0, Math.min(255, Math.round(alpha * 255F)));
         int packedColor = (alphaByte << 24) | 0x00FFFFFF;
@@ -223,7 +223,7 @@ public class GooBlockRender_Base<T extends GooBlockBE_Base> implements BlockEnti
         ItemDisplayContext displayContext = itemState.displayContext;
         for (int i = 0; i < itemState.activeLayerCount; i++) {
             ItemStackRenderState.LayerRenderState layer = itemState.layers[i];
-            List<BakedQuad> quads = layer.prepareQuadList();
+            List<BakedQuad> quads = layer.quads.all();
             if (quads.isEmpty()) continue;
 
             poseStack.pushPose();
@@ -333,12 +333,12 @@ public class GooBlockRender_Base<T extends GooBlockBE_Base> implements BlockEnti
 
     private static void applyRotationForSide(PoseStack matrixStackIn, Direction direction) {
         switch (direction) {
-            case UP -> matrixStackIn.mulPose(Axis.XP.rotationDegrees(90));
-            case DOWN -> matrixStackIn.mulPose(Axis.XN.rotationDegrees(90));
-            case NORTH -> matrixStackIn.mulPose(Axis.YP.rotationDegrees(180));
-            case SOUTH -> matrixStackIn.mulPose(Axis.YN.rotationDegrees(0));
-            case WEST -> matrixStackIn.mulPose(Axis.YP.rotationDegrees(90));
-            case EAST -> matrixStackIn.mulPose(Axis.YP.rotationDegrees(-90));
+            case UP -> matrixStackIn.rotate(Axis.XP.rotationDegrees(90));
+            case DOWN -> matrixStackIn.rotate(Axis.XN.rotationDegrees(90));
+            case NORTH -> matrixStackIn.rotate(Axis.YP.rotationDegrees(180));
+            case SOUTH -> matrixStackIn.rotate(Axis.YN.rotationDegrees(0));
+            case WEST -> matrixStackIn.rotate(Axis.YP.rotationDegrees(90));
+            case EAST -> matrixStackIn.rotate(Axis.YP.rotationDegrees(-90));
         }
     }
 

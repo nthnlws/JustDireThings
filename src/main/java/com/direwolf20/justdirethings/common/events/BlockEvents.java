@@ -38,7 +38,7 @@ public class BlockEvents {
         if (alreadyBreaking && tool.getItem() instanceof ToggleableTool) {
             BlockPos spawnAt = spawnDropsAtPos == null || spawnDropsAtPos.equals(BlockPos.ZERO) ? player.blockPosition() : spawnDropsAtPos;
             AbilityMethods.handleDrops(tool, serverLevel, spawnAt, player, breakPos, drops, state, xp);
-            state.spawnAfterBreak(serverLevel, breakPos, tool, false);
+            state.spawnAfterBreak(serverLevel, breakPos, tool, false, player);
             return true;
         }
         return false;

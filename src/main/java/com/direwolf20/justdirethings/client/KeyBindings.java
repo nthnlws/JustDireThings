@@ -24,7 +24,7 @@ public class KeyBindings {
     public static KeyMapping toolUI = createBinding("toolUI", InputConstants.UNKNOWN.getValue());
 
     private static KeyMapping createBinding(String name, int key) {
-        KeyMapping keyBinding = new KeyMapping(getKey(name), InputConstants.Type.KEYSYM, key, CATEGORY);
+        KeyMapping keyBinding = new KeyMapping(getKey(name), InputConstants.Type.KEYBOARD, key, CATEGORY);
         keyMappings.add(keyBinding);
         return keyBinding;
     }

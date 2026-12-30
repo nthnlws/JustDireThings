@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:ferricore_boots"
+        "recipes": "justdirethings:ferricore_boots"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

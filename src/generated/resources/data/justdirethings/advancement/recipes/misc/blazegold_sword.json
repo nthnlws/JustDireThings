@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_sword"
+        "recipes": "justdirethings:blazegold_sword"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

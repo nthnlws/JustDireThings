@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:budding_time_timeblock"
+        "recipes": "minecraft:budding_time_timeblock"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

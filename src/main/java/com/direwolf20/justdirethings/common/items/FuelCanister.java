@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.items;
 
+import com.direwolf20.justdirethings.compat.common.FuelHelper;
 import com.direwolf20.justdirethings.common.blocks.resources.CoalBlock_T1;
 import com.direwolf20.justdirethings.common.containers.FuelCanisterContainer;
 import com.direwolf20.justdirethings.common.items.datacomponents.JustDireDataComponents;
@@ -15,9 +16,7 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.FuelValues;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -57,10 +56,6 @@ public class FuelCanister extends Item {
         }));
 
         return InteractionResult.PASS;
-    }
-
-        public int getBurnTime(ItemStack stack, @Nullable RecipeType<?> recipeType, FuelValues fuelValues) {
-        return getFuelLevel(stack) >= Config.FUEL_CANISTER_MINIMUM_TICKS_CONSUMED.get() ? Config.FUEL_CANISTER_MINIMUM_TICKS_CONSUMED.get() : 0;
     }
 
         public @Nullable ItemStackTemplate getCraftingRemainder(net.minecraft.world.item.ItemInstance instance) {
@@ -106,9 +101,9 @@ public class FuelCanister extends Item {
         return newBurnSpeedMultiplier;
     }
 
-    public static int incrementFuel(ItemStack stack, ItemStack fuelStack, FuelValues fuelValues) {
+    public static int incrementFuel(ItemStack stack, ItemStack fuelStack, Level level) {
         int currentFuel = getFuelLevel(stack);
-        int fuelPerPiece = fuelValues.burnDuration(fuelStack);
+        int fuelPerPiece = FuelHelper.burnTime(level, fuelStack);
         if (fuelPerPiece == 0) return 0;
         double currentBurnSpeedMultiplier = getBurnSpeed(stack);
         int fuelMultiplier = 1;

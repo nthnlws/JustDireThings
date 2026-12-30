@@ -21,14 +21,14 @@ public abstract class BaseContainer extends AbstractContainerMenu {
         // Player inventory (rows 1..3 = slots 9..35)
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(playerInventory, 9 + col + row * 9, inX + col * 18, inY + row * 18));
+                addSlot(new Slot(playerInventory, 9 + col + row * 9, inX + col * 18, inY + row * 18, Slot.Section.INVENTORY));
             }
         }
 
         // Hotbar (slots 0..8)
         int hotbarY = inY + 58;
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(playerInventory, col, inX + col * 18, hotbarY));
+            addSlot(new Slot(playerInventory, col, inX + col * 18, hotbarY, Slot.Section.HOTBAR));
         }
     }
 

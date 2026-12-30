@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.blockentities;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.direwolf20.justdirethings.common.blockentities.basebe.BaseMachineBE;
 import com.direwolf20.justdirethings.common.blockentities.basebe.FilterableBE;
 import com.direwolf20.justdirethings.common.containers.handlers.FilterBasicHandler;
@@ -300,7 +301,7 @@ public class SensorT1BE extends BaseMachineBE implements FilterableBE {
     }
 
     public boolean handleBlockStates(BlockPos blockPos, BlockState blockState, LiquidBlock liquidBlock) {
-        ItemStack blockItemStack = new ItemStack(liquidBlock.fluid.getBucket());
+        ItemStack blockItemStack = new ItemStack(BuiltInRegistries.ITEM.getValueOrThrow(liquidBlock.fluid.getBucket()));
         boolean allowList = filterData.allowlist;
         if (blockStateFilterCache.containsKey(blockState))
             return blockStateFilterCache.get(blockState);

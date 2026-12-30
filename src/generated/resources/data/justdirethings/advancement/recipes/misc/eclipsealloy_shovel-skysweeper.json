@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_shovel-skysweeper"
+        "recipes": "justdirethings:eclipsealloy_shovel-skysweeper"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

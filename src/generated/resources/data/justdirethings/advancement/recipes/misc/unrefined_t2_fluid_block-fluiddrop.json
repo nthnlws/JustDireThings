@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:unrefined_t2_fluid_block-fluiddrop"
+        "recipes": "justdirethings:unrefined_t2_fluid_block-fluiddrop"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

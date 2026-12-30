@@ -1,5 +1,7 @@
 package com.direwolf20.justdirethings.mixin;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.BlockPos;
 import com.direwolf20.justdirethings.common.items.FuelCanister;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class FurnaceFuelRemainderMixin {
 
     @Inject(method = "consumeFuel", at = @At("HEAD"), cancellable = true)
-    private static void justdirethings$fuelCanisterRemainder(NonNullList<ItemStack> items, ItemStack fuel, CallbackInfo ci) {
+    private static void justdirethings$fuelCanisterRemainder(ServerLevel level, BlockPos pos, NonNullList<ItemStack> items, ItemStack fuel, CallbackInfo ci) {
         if (!(fuel.getItem() instanceof FuelCanister)) return;
         ItemStack remainder = fuel.copy();
         remainder.setCount(1);

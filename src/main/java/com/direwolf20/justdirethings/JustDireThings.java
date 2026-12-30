@@ -48,7 +48,7 @@ public class JustDireThings implements ModInitializer {
         FabricDefaultAttributeRegistry.register(JDTRegistration.DecoyEntity.get(),
                 DecoyEntity.createAttributes());
         FabricDefaultAttributeRegistry.MODIFY.register(ctx ->
-                ctx.modify(EntityType.PLAYER, (type, builder) -> builder.add(JDTRegistration.PHASE)));
+                ctx.modify(net.minecraft.world.entity.EntityTypes.PLAYER, (type, builder) -> builder.add(JDTRegistration.PHASE.getDelegate())));
     }
 
     private void registerCapabilities() {

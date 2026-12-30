@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_pickaxe"
+        "recipes": "justdirethings:celestigem_pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -109,12 +109,12 @@ public class CreatureCatcherSpecialRenderer implements SpecialModelRenderer<Crea
         poseStack.scale(scale, scale, scale);
 
         // Slight forward/upward rotation to show the mob's front and a bit of its top — matches the 1.21.1 look.
-        poseStack.mulPose(Axis.YP.rotationDegrees(-30.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(-30.0F));
 
         float modelScale = mob.state.scale;
         poseStack.scale(modelScale, modelScale, modelScale);
         if (!mob.state.hasPose(Pose.SLEEPING)) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - mob.state.bodyRot));
+            poseStack.rotate(Axis.YP.rotationDegrees(180.0F - mob.state.bodyRot));
         }
         // Entity models are built y-down; flip into item space.
         poseStack.scale(-1.0F, -1.0F, 1.0F);
@@ -123,7 +123,7 @@ public class CreatureCatcherSpecialRenderer implements SpecialModelRenderer<Crea
         RenderType renderType = RenderTypes.entityCutout(mob.texture);
         int overlay = LivingEntityRenderer.getOverlayCoords(mob.state, 0.0F);
         submitNodeCollector.submitModel(mob.model, mob.state, poseStack, renderType,
-                lightCoords, overlay, -1, null, 0, null);
+                lightCoords, overlay, -1, null, 0);
 
         if (!mob.renderer.layers.isEmpty()) {
             mob.model.setupAnim(mob.state);

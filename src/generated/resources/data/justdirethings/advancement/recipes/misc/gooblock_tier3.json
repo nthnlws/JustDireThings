@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:gooblock_tier3"
+        "recipes": "justdirethings:gooblock_tier3"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

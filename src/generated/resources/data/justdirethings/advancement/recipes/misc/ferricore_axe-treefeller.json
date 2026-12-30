@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:ferricore_axe-treefeller"
+        "recipes": "justdirethings:ferricore_axe-treefeller"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

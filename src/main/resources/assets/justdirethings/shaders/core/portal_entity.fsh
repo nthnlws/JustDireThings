@@ -1,16 +1,17 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
 #define PI 3.1415926538
 #define Layers 15
 
-#moj_import <minecraft:matrix.glsl>
+#include <minecraft:matrix.glsl>
 
 uniform sampler2D Sampler0;
 
-in vec2 texCoord0;
-in float wallTime;
+layout(location = 0) in vec2 texCoord0;
+layout(location = 1) in float wallTime;
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 vec2 random2(vec2 p) {
     return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))))*43758.5453);

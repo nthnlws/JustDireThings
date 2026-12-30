@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_sword-cauterizewounds"
+        "recipes": "justdirethings:blazegold_sword-cauterizewounds"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

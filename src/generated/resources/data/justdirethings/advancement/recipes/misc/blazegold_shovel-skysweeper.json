@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_shovel-skysweeper"
+        "recipes": "justdirethings:blazegold_shovel-skysweeper"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

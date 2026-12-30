@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import com.direwolf20.justdirethings.compat.client.LegacyScreen;
 import com.direwolf20.justdirethings.client.KeyBindings;
 import com.direwolf20.justdirethings.common.items.PortalGunV2;
 import com.direwolf20.justdirethings.common.network.data.PortalGunFavoriteChangePayload;
@@ -21,7 +22,7 @@ import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
 import java.util.function.Predicate;
 
-public class AdvPortalEditMenu extends Screen {
+public class AdvPortalEditMenu extends LegacyScreen {
     private int slotSelected = 0;
     private int ticksOpened = 0;
     private ItemStack portalGun;

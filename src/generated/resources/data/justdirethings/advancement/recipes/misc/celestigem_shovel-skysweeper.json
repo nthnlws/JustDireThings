@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_shovel-skysweeper"
+        "recipes": "justdirethings:celestigem_shovel-skysweeper"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

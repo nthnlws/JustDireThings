@@ -5,6 +5,7 @@
  */
 package com.direwolf20.justdirethings.client.screens;
 
+import com.direwolf20.justdirethings.compat.client.LegacyScreen;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.client.KeyBindings;
 import com.direwolf20.justdirethings.client.OurSounds;
@@ -17,7 +18,7 @@ import com.direwolf20.justdirethings.common.network.data.PortalGunFavoriteChange
 import com.direwolf20.justdirethings.common.network.data.PortalGunFavoritePayload;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
 import com.direwolf20.justdirethings.util.NBTHelpers;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.client.gui.GuiPipeline;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -39,7 +40,7 @@ import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
 
 
-public class AdvPortalRadialMenu extends Screen {
+public class AdvPortalRadialMenu extends LegacyScreen {
     private static final int WHITE_ARGB = 0xFFFFFFFF;
     private static final int LIGHT_GRAY_ARGB = 0xFFC0C0C0;
 
@@ -147,7 +148,7 @@ public class AdvPortalRadialMenu extends Screen {
             }
             int color = (a << 24) | (r << 16) | (g << 8) | b;
             graphics.guiRenderState.addGuiElement(new PieSliceRenderState(
-                    OurRenderTypes.TRIANGLE_STRIP_PIPELINE, capturedPose, x, y, totalDeg, degPer, radius, color, scissor));
+                    OurRenderTypes.TRIANGLE_STRIP_GUI, capturedPose, x, y, totalDeg, degPer, radius, color, scissor));
             totalDeg += degPer;
         }
 
@@ -228,7 +229,7 @@ public class AdvPortalRadialMenu extends Screen {
 
     @Override
     public void tick() {
-        if (!staysOpen && !InputConstants.isKeyDown(Minecraft.getInstance().getWindow(), net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(KeyBindings.toggleTool).getValue())) {
+        if (!staysOpen && !InputConstants.isKeyDown(net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.getBoundKeyOf(KeyBindings.toggleTool).getValue())) {
             onClose();
         }
         this.timeIn++;
@@ -254,7 +255,7 @@ public class AdvPortalRadialMenu extends Screen {
     }
 
     public void editFavorite() {
-        Minecraft.getInstance().setScreen(new AdvPortalEditMenu(portalGun, slotSelected));
+        Minecraft.getInstance().gui.setScreen(new AdvPortalEditMenu(portalGun, slotSelected));
     }
 
     public NBTHelpers.PortalDestination getFavorite(int slot) {
@@ -262,7 +263,7 @@ public class AdvPortalRadialMenu extends Screen {
     }
 
     private record PieSliceRenderState(
-            RenderPipeline pipeline,
+            GuiPipeline pipeline,
             Matrix3x2f pose,
             int cx,
             int cy,
@@ -288,7 +289,7 @@ public class AdvPortalRadialMenu extends Screen {
         }
 
         @Override
-        public RenderPipeline pipeline() {
+        public GuiPipeline pipeline() {
             return pipeline;
         }
 

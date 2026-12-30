@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.client.screens.basescreens.BaseMachineScreen;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ToggleButtonFactory;
@@ -10,7 +11,6 @@ import com.direwolf20.justdirethings.common.network.data.SwapperPayload;
 import com.direwolf20.justdirethings.util.MiscTools;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -59,7 +59,7 @@ public class BlockSwapperT2Screen extends BaseMachineScreen<BlockSwapperT2Contai
         super.extractContents(graphics, mouseX, mouseY, partialTicks);
         boundTo = be.boundTo;
         Identifier icon = (boundTo != null && container.getPartnerExists() == 1) ? ACTIVE : INACTIVE;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, icon, activeX, activeY, 0.0F, 0.0F, 16, 16, 16, 16);
+        graphics.blit(GuiPipeline.TEXTURED, icon, activeX, activeY, 0.0F, 0.0F, 16, 16, 16, 16);
     }
 
     @Override

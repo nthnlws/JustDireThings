@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_boots-stepheight"
+        "recipes": "justdirethings:celestigem_boots-stepheight"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazejet_wand"
+        "recipes": "justdirethings:blazejet_wand"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

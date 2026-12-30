@@ -126,8 +126,8 @@ public class FluidType {
     public static final FluidType EMPTY = new FluidType(Properties.create());
 
     public static FluidType forFluid(Fluid fluid) {
-        if (fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER) return WATER;
-        if (fluid == Fluids.LAVA || fluid == Fluids.FLOWING_LAVA) return LAVA;
+        if (fluid == Fluids.WATER) return WATER;
+        if (fluid == Fluids.LAVA) return LAVA;
         return EMPTY;
     }
 }

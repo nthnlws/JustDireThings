@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_time_protection"
+        "recipes": "justdirethings:upgrade_time_protection"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

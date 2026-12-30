@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:raw_celestigem_ore-goospread"
+        "recipes": "justdirethings:raw_celestigem_ore-goospread"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

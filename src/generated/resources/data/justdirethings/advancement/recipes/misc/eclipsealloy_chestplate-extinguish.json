@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_chestplate-extinguish"
+        "recipes": "justdirethings:eclipsealloy_chestplate-extinguish"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

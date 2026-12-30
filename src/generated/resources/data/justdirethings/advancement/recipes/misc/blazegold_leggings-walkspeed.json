@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_leggings-walkspeed"
+        "recipes": "justdirethings:blazegold_leggings-walkspeed"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

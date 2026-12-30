@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_swimspeed"
+        "recipes": "justdirethings:upgrade_swimspeed"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

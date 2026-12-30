@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_chestplate-deathprotection"
+        "recipes": "justdirethings:eclipsealloy_chestplate-deathprotection"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

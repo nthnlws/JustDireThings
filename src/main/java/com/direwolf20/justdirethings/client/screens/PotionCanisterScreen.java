@@ -1,5 +1,7 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import net.minecraft.client.gui.GuiPipeline;
+import com.direwolf20.justdirethings.compat.client.LegacyContainerScreen;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.common.containers.PotionCanisterContainer;
 import com.direwolf20.justdirethings.common.items.PotionCanister;
@@ -9,7 +11,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -20,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class PotionCanisterScreen extends AbstractContainerScreen<PotionCanisterContainer> {
+public class PotionCanisterScreen extends LegacyContainerScreen<PotionCanisterContainer> {
     private final Identifier GUI = Identifier.fromNamespaceAndPath(JustDireThings.MODID, "textures/gui/fuelcanister.png");
     protected final Identifier FLUIDBAR = Identifier.fromNamespaceAndPath(JustDireThings.MODID, "textures/gui/fluidbar.png");
 
@@ -54,17 +55,17 @@ public class PotionCanisterScreen extends AbstractContainerScreen<PotionCanister
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         int relX = (this.width - this.imageWidth) / 2;
         int relY = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, relX, relY, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, GUI, relX, relY, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 
         this.potionCanister = container.playerEntity.getMainHandItem();
         int offset = 5;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, FLUIDBAR, leftPos + offset, topPos + 5, 0.0F, 0.0F, 18, 72, 36, 72);
+        graphics.blit(GuiPipeline.TEXTURED, FLUIDBAR, leftPos + offset, topPos + 5, 0.0F, 0.0F, 18, 72, 36, 72);
         int maxMB = PotionCanister.getMaxMB(), height = 70;
         if (maxMB > 0) {
             int remaining = (PotionCanister.getPotionAmount(potionCanister) * height) / maxMB;
             renderFluid(graphics, leftPos + offset + 1, topPos + 5 + 72 - 1, 16, remaining, potionCanister);
         }
-        graphics.blit(RenderPipelines.GUI_TEXTURED, FLUIDBAR, leftPos + offset, topPos + 5, 18.0F, 0.0F, 18, 72, 36, 72);
+        graphics.blit(GuiPipeline.TEXTURED, FLUIDBAR, leftPos + offset, topPos + 5, 18.0F, 0.0F, 18, 72, 36, 72);
     }
 
     public void renderFluid(GuiGraphicsExtractor graphics, int startX, int startY, int width, int height, ItemStack potionCanister) {
@@ -85,7 +86,7 @@ public class PotionCanisterScreen extends AbstractContainerScreen<PotionCanister
         while (remaining > 0) {
             int drawHeight = Math.min(tileSize, remaining);
             int drawY = y - drawHeight;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, startX, drawY, width, drawHeight, tint);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, startX, drawY, width, drawHeight, tint);
             remaining -= drawHeight;
             y -= drawHeight;
         }

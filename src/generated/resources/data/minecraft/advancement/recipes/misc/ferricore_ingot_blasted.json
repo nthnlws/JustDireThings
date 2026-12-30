@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:ferricore_ingot_blasted"
+        "recipes": "minecraft:ferricore_ingot_blasted"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

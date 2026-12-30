@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_stepheight"
+        "recipes": "justdirethings:upgrade_stepheight"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

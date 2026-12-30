@@ -127,7 +127,7 @@ public class ParadoxEntity extends Entity {
             float rand = random.nextFloat();
             if (isBlockValid(pos) && rand < 0.0125f) {
                 // Add block with a countdown between 40 and 80 ticks
-                blocksToAbsorb.put(new BlockPos(pos), 40 + random.nextInt(41));
+                blocksToAbsorb.put(pos.immutable(), 40 + random.nextInt(41));
             }
         }
 
@@ -149,7 +149,7 @@ public class ParadoxEntity extends Entity {
                 blockStack = new ItemStack(Items.STONE);
             ParadoxParticleData data = new ParadoxParticleData(blockStack, targetVec.x, targetVec.y, targetVec.z, 1, this.getUUID());
 
-            Vec3 sourcePos = pos.getCenter();
+            Vec3 sourcePos = Vec3.atCenterOf(pos);
             double x = sourcePos.x + (random.nextDouble() - 0.5);
             double y = sourcePos.y + (random.nextDouble() - 0.5);
             double z = sourcePos.z + (random.nextDouble() - 0.5);

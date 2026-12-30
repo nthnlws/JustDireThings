@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_boots-templateupgrade"
+        "recipes": "justdirethings:celestigem_boots-templateupgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

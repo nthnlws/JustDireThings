@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:portalgun_v2"
+        "recipes": "justdirethings:portalgun_v2"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

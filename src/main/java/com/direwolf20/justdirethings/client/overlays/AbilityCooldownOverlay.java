@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.overlays;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.direwolf20.justdirethings.common.items.datacomponents.JustDireDataComponents;
 import com.direwolf20.justdirethings.common.items.interfaces.Ability;
 import com.direwolf20.justdirethings.common.items.interfaces.AbilityParams;
@@ -7,10 +8,8 @@ import com.direwolf20.justdirethings.common.items.interfaces.ToggleableTool;
 import com.direwolf20.justdirethings.common.items.interfaces.ToolRecords;
 import com.direwolf20.justdirethings.setup.Config;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -29,9 +28,9 @@ public class AbilityCooldownOverlay implements HudElement {
     private static final int COLOR_RED_TINT_QUARTER = 0x40FF8080;
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui) return;
+        if (mc.gui.hud.isHidden()) return;
         Player player = mc.player;
         if (player == null) return;
         int screenWidth = guiGraphics.guiWidth();
@@ -58,9 +57,9 @@ public class AbilityCooldownOverlay implements HudElement {
                     int iconHeight = ((cooldown * 8) / activeMax) + 1;
                     int blitYPosition = yPosition + (18 - iconHeight);
                     int textureYOffset = 9 - iconHeight;
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, icon, xPosition, blitYPosition,
+                    guiGraphics.blit(GuiPipeline.TEXTURED, icon, xPosition, blitYPosition,
                             0, textureYOffset, 9, iconHeight, 9, iconHeight, 9, 9, COLOR_WHITE);
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, icon, xPosition, yPosition + 9,
+                    guiGraphics.blit(GuiPipeline.TEXTURED, icon, xPosition, yPosition + 9,
                             0, 0, 9, 9, 9, 9, 9, 9, COLOR_WHITE_QUARTER);
                 } else {
                     AbilityParams abilityParams = toggleableTool.getAbilityParams(ability);
@@ -68,9 +67,9 @@ public class AbilityCooldownOverlay implements HudElement {
                     int iconHeight = 9 - ((cooldown * 9) / cooldownMax);
                     int blitYPosition = yPosition + (18 - iconHeight);
                     int textureYOffset = 9 - iconHeight;
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, icon, xPosition, blitYPosition,
+                    guiGraphics.blit(GuiPipeline.TEXTURED, icon, xPosition, blitYPosition,
                             0, textureYOffset, 9, iconHeight, 9, iconHeight, 9, 9, COLOR_RED_TINT);
-                    guiGraphics.blit(RenderPipelines.GUI_TEXTURED, icon, xPosition, yPosition + 9,
+                    guiGraphics.blit(GuiPipeline.TEXTURED, icon, xPosition, yPosition + 9,
                             0, 0, 9, 9, 9, 9, 9, 9, COLOR_RED_TINT_QUARTER);
                 }
                 renderedIcons++;

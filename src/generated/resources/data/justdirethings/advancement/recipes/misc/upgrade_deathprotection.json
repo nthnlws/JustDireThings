@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_deathprotection"
+        "recipes": "justdirethings:upgrade_deathprotection"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

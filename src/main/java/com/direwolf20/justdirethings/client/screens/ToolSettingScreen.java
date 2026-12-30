@@ -1,5 +1,7 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import net.minecraft.client.gui.GuiPipeline;
+import com.direwolf20.justdirethings.compat.client.LegacyContainerScreen;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ToggleButtonFactory;
 import com.direwolf20.justdirethings.client.screens.widgets.BaseButton;
@@ -20,7 +22,6 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -33,7 +34,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import java.util.*;
 
-public class ToolSettingScreen extends AbstractContainerScreen<ToolSettingContainer> {
+public class ToolSettingScreen extends LegacyContainerScreen<ToolSettingContainer> {
     private final Identifier GUI = Identifier.fromNamespaceAndPath(JustDireThings.MODID, "textures/gui/settings.png");
     protected final Identifier JUSTSLOT = Identifier.fromNamespaceAndPath(JustDireThings.MODID, "textures/gui/justslot.png");
 
@@ -289,7 +290,7 @@ public class ToolSettingScreen extends AbstractContainerScreen<ToolSettingContai
                     if (binding.isMouse()) {
                         lines.add(Component.translatable("justdirethings.bound-mouse", binding.key()));
                     } else {
-                        String bindingName = InputConstants.Type.KEYSYM.getOrCreate(binding.key()).getDisplayName().getString();
+                        String bindingName = InputConstants.Type.KEYBOARD.getOrCreate(binding.key()).getDisplayName().getString();
                         lines.add(Component.translatable("justdirethings.bound-key", bindingName));
                     }
                 }
@@ -327,11 +328,11 @@ public class ToolSettingScreen extends AbstractContainerScreen<ToolSettingContai
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         int relX = (this.width - this.imageWidth) / 2;
         int relY = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, relX, relY, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, GUI, relX, relY, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
         if (renderablesChanged)
             updateRenderables();
         for (Slot slot : container.dynamicSlots) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 256, 256);
         }
     }
 

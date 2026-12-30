@@ -6,7 +6,6 @@ import com.direwolf20.justdirethings.common.items.interfaces.Ability;
 import com.direwolf20.justdirethings.util.MiscHelpers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -143,10 +142,9 @@ public class ThingFinder {
 
         Minecraft mc = Minecraft.getInstance();
         Level level = player.level();
-        MultiBufferSource.BufferSource bufferSource = mc.renderBuffers().bufferSource();
         RandomSource random = RandomSource.create();
 
-        Vec3 projectedView = mc.gameRenderer.getMainCamera().position();
+        Vec3 projectedView = mc.gameRenderer.mainCamera().position();
         PoseStack matrix = evt.getPoseStack();
         matrix.pushPose();
         matrix.translate(-projectedView.x(), -projectedView.y(), -projectedView.z());
@@ -166,28 +164,23 @@ public class ThingFinder {
             float scaleF = 1f / 1000f;
             matrix.scale(1 - scaleF, 1 - scaleF, 1 - scaleF);
 
-            try {
-                com.mojang.blaze3d.vertex.VertexConsumer buffer = bufferSource.getBuffer(OurRenderTypes.OreXRAY);
+            evt.getSubmitNodeCollector().submitCustomGeometry(matrix, OurRenderTypes.OreXRAY, (pose, buffer) -> {
                 for (BlockStateModelPart part : parts) {
-                    renderPart(part, matrix, buffer);
+                    renderPart(part, pose, buffer);
                 }
-            } catch (Exception e) {
-                // Swallow broken models rather than crash the render pipeline
-            }
+            });
             matrix.popPose();
         }
 
         matrix.popPose();
-        bufferSource.endBatch(OurRenderTypes.OreXRAY);
     }
 
     private static void renderPart(BlockStateModelPart part,
-                                   PoseStack matrix, com.mojang.blaze3d.vertex.VertexConsumer buffer) {
+                                   com.mojang.blaze3d.vertex.PoseStack.Pose pose, com.mojang.blaze3d.vertex.VertexConsumer buffer) {
         com.mojang.blaze3d.vertex.QuadInstance instance = new com.mojang.blaze3d.vertex.QuadInstance();
         instance.setColor(-1);
         instance.setLightCoords(net.minecraft.util.LightCoordsUtil.FULL_BRIGHT);
         instance.setOverlayCoords(OverlayTexture.NO_OVERLAY);
-        com.mojang.blaze3d.vertex.PoseStack.Pose pose = matrix.last();
 
         for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.values()) {
             for (net.minecraft.client.resources.model.geometry.BakedQuad quad : part.getQuads(direction)) {

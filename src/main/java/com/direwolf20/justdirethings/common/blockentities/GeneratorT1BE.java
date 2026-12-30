@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.blockentities;
 
+import com.direwolf20.justdirethings.compat.common.FuelHelper;
 import com.direwolf20.justdirethings.common.blockentities.basebe.BaseMachineBE;
 import com.direwolf20.justdirethings.common.blockentities.basebe.PoweredMachineBE;
 import com.direwolf20.justdirethings.common.blockentities.basebe.RedstoneControlledBE;
@@ -175,7 +176,7 @@ public class GeneratorT1BE extends BaseMachineBE implements RedstoneControlledBE
         if (fuelStack.isEmpty())
             return; //Stop if we have no fuel! The slot only accepts burnables, so this should be a good enough check
         int oldMultiplier = this.fuelBurnMultiplier;
-        int burnTime = level.fuelValues().burnDuration(fuelStack);
+        int burnTime = FuelHelper.burnTime(level, fuelStack);
         if (burnTime <= 0) return; //Should be impossible, but lets be sure!
         if (fuelStack.getItem() instanceof Coal_T1 direCoal) {
             this.fuelBurnMultiplier = direCoal.getBurnSpeedMultiplier();

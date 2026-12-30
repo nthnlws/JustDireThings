@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.blockentities.basebe;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.direwolf20.justdirethings.common.containers.handlers.FilterBasicHandler;
 import com.direwolf20.justdirethings.common.entities.CreatureCatcherEntity;
 import com.direwolf20.justdirethings.common.items.CreatureCatcher;
@@ -196,7 +197,7 @@ public interface FilterableBE {
     }
 
     default boolean isStackValidFilter(LiquidBlock liquidBlock) {
-        ItemStack testStack = new ItemStack(liquidBlock.fluid.getBucket());
+        ItemStack testStack = new ItemStack(BuiltInRegistries.ITEM.getValueOrThrow(liquidBlock.fluid.getBucket()));
         ItemStackKey key = new ItemStackKey(testStack, getFilterData().compareNBT);
         if (getFilterData().filterCache.containsKey(key)) return getFilterData().filterCache.get(key);
 

@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.screens.basescreens;
 
+import com.direwolf20.justdirethings.compat.client.LegacyContainerScreen;
 import com.direwolf20.justdirethings.client.screens.widgets.BaseButton;
 import com.direwolf20.justdirethings.common.containers.basecontainers.BaseContainer;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -12,7 +13,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-public abstract class BaseScreen<T extends BaseContainer> extends AbstractContainerScreen<T> {
+public abstract class BaseScreen<T extends BaseContainer> extends LegacyContainerScreen<T> {
     public BaseScreen(T pMenu, Inventory pPlayerInventory, Component pTitle) {
         super(pMenu, pPlayerInventory, pTitle);
     }

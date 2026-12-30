@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:totem_of_death_recall"
+        "recipes": "justdirethings:totem_of_death_recall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blockswappert2"
+        "recipes": "justdirethings:blockswappert2"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

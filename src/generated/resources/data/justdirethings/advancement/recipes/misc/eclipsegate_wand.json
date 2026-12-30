@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsegate_wand"
+        "recipes": "justdirethings:eclipsegate_wand"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

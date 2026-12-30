@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_helmet-noai"
+        "recipes": "justdirethings:eclipsealloy_helmet-noai"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

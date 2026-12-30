@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:portal_fluid_block-goospread"
+        "recipes": "justdirethings:portal_fluid_block-goospread"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

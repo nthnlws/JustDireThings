@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_extinguish"
+        "recipes": "justdirethings:upgrade_extinguish"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

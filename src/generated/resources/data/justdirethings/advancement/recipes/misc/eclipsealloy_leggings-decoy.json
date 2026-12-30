@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_leggings-decoy"
+        "recipes": "justdirethings:eclipsealloy_leggings-decoy"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

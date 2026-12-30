@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_helmet"
+        "recipes": "justdirethings:celestigem_helmet"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

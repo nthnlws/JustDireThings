@@ -1,5 +1,8 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import com.direwolf20.justdirethings.compat.common.FuelHelper;
+import net.minecraft.client.gui.GuiPipeline;
+import com.direwolf20.justdirethings.compat.client.LegacyContainerScreen;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.common.containers.FuelCanisterContainer;
 import com.direwolf20.justdirethings.common.items.FuelCanister;
@@ -11,7 +14,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -19,13 +21,12 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.entity.FuelValues;
 import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class FuelCanisterScreen extends AbstractContainerScreen<FuelCanisterContainer> {
+public class FuelCanisterScreen extends LegacyContainerScreen<FuelCanisterContainer> {
     private static final int DARK_GRAY_ARGB = 0xFF404040;
     private static final int INVALID_SLOT_TINT_ARGB = 0x7FFF0000;
 
@@ -47,7 +48,7 @@ public class FuelCanisterScreen extends AbstractContainerScreen<FuelCanisterCont
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         int relX = (this.width - this.imageWidth) / 2;
         int relY = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, relX, relY, 0.0F, 0.0F,
+        graphics.blit(GuiPipeline.TEXTURED, GUI, relX, relY, 0.0F, 0.0F,
                 this.imageWidth, this.imageHeight, 256, 256);
     }
 
@@ -68,8 +69,7 @@ public class FuelCanisterScreen extends AbstractContainerScreen<FuelCanisterCont
     protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (this.menu.getCarried().isEmpty() && this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
             ItemStack itemstack = this.hoveredSlot.getItem();
-            FuelValues fuelValues = minecraft != null && minecraft.level != null ? minecraft.level.fuelValues() : null;
-            int fuelPerPiece = fuelValues != null ? fuelValues.burnDuration(itemstack) : 0;
+            int fuelPerPiece = FuelHelper.burnTime(minecraft.level, itemstack);
             List<Component> tooltip = new ArrayList<>(this.getTooltipFromContainerItem(itemstack));
             if (container.handler.isValid(0, ItemResource.of(itemstack))) {
                 if (Minecraft.getInstance().hasShiftDown()) {
@@ -89,8 +89,7 @@ public class FuelCanisterScreen extends AbstractContainerScreen<FuelCanisterCont
     }
 
     @Override
-    protected void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
-        super.extractSlot(graphics, slot, mouseX, mouseY);
+    protected void decorateSlot(GuiGraphicsExtractor graphics, Slot slot) {
         if (!slot.getItem().isEmpty()
                 && !container.handler.isValid(slot.getContainerSlot(), ItemResource.of(slot.getItem()))) {
             graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, INVALID_SLOT_TINT_ARGB);

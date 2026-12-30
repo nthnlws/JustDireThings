@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:polymorphic_wand_v2"
+        "recipes": "justdirethings:polymorphic_wand_v2"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:creaturecatcher"
+        "recipes": "justdirethings:creaturecatcher"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

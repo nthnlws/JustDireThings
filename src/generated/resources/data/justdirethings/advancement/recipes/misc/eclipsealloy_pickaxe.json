@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_pickaxe"
+        "recipes": "justdirethings:eclipsealloy_pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

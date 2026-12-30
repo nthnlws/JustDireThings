@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_chestplate-elytra"
+        "recipes": "justdirethings:eclipsealloy_chestplate-elytra"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

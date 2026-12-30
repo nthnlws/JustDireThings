@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.screens.basescreens;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ToggleButtonFactory;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ValueButtons;
@@ -21,7 +22,6 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -205,10 +205,10 @@ public abstract class BaseMachineScreen<T extends BaseMachineContainer> extends 
     }
 
     @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeftIn, int guiTopIn) {
+    protected boolean hasClickedOutside(double mouseX, double mouseY) {
         if (MiscTools.inBounds(topSectionLeft, topSectionTop, topSectionWidth, topSectionHeight, mouseX, mouseY))
             return false;
-        return super.hasClickedOutside(mouseX, mouseY, guiLeftIn, guiTopIn);
+        return super.hasClickedOutside(mouseX, mouseY);
     }
 
     @Override
@@ -240,32 +240,32 @@ public abstract class BaseMachineScreen<T extends BaseMachineContainer> extends 
     }
 
     protected void drawFilterSlot(GuiGraphicsExtractor graphics, Slot slot) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 256, 256);
     }
 
     protected void drawMachineSlot(GuiGraphicsExtractor graphics, Slot slot) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 256, 256);
     }
 
     protected void drawInventorySlot(GuiGraphicsExtractor graphics, Slot slot) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 256, 256);
     }
 
     protected void drawBasicSlot(GuiGraphicsExtractor graphics, Slot slot) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 0.0F, 0.0F, 18, 18, 256, 256);
     }
 
     public void renderInventorySection(GuiGraphicsExtractor graphics, int relX, int relY) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SOCIALBACKGROUND, relX, relY + 83 - 8, this.imageWidth, this.imageHeight - 73); //Inventory Section
+        graphics.blitSprite(GuiPipeline.TEXTURED, SOCIALBACKGROUND, relX, relY + 83 - 8, this.imageWidth, this.imageHeight - 73); //Inventory Section
     }
 
     public void extractTitleSprite(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SOCIALBACKGROUND, topSectionLeft + 20, topSectionTop - 20,
+        graphics.blitSprite(GuiPipeline.TEXTURED, SOCIALBACKGROUND, topSectionLeft + 20, topSectionTop - 20,
                 topSectionWidth - 40, 20);
     }
 
     public void extractMachineSprite(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SOCIALBACKGROUND, topSectionLeft, topSectionTop,
+        graphics.blitSprite(GuiPipeline.TEXTURED, SOCIALBACKGROUND, topSectionLeft, topSectionTop,
                 topSectionWidth, topSectionHeight);
     }
 
@@ -282,12 +282,12 @@ public abstract class BaseMachineScreen<T extends BaseMachineContainer> extends 
 
     public void extractPowerBarSprite(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (baseMachineBE instanceof PoweredMachineBE poweredMachineBE) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, POWERBAR, topSectionLeft + getEnergyBarOffset(),
+            graphics.blit(GuiPipeline.TEXTURED, POWERBAR, topSectionLeft + getEnergyBarOffset(),
                     topSectionTop + 5, 0.0F, 0.0F, 18, 72, 36, 72);
             int maxEnergy = poweredMachineBE.getMaxEnergy(), height = 70;
             if (maxEnergy > 0) {
                 int remaining = (this.container.getEnergy() * height) / maxEnergy;
-                graphics.blit(RenderPipelines.GUI_TEXTURED, POWERBAR, topSectionLeft + getEnergyBarOffset() + 1,
+                graphics.blit(GuiPipeline.TEXTURED, POWERBAR, topSectionLeft + getEnergyBarOffset() + 1,
                         topSectionTop + getEnergyBarOffset() + 72 - 2 - remaining, 19.0F, 69.0F - remaining, 17,
                         remaining + 1, 36, 72);
             }
@@ -297,14 +297,14 @@ public abstract class BaseMachineScreen<T extends BaseMachineContainer> extends 
     public void extractFluidTankSprite(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         if (baseMachineBE instanceof FluidMachineBE fluidMachineBE) {
             int offset = getFluidBarOffset();
-            graphics.blit(RenderPipelines.GUI_TEXTURED, FLUIDBAR, topSectionLeft + offset, topSectionTop + 5, 0.0F,
+            graphics.blit(GuiPipeline.TEXTURED, FLUIDBAR, topSectionLeft + offset, topSectionTop + 5, 0.0F,
                     0.0F, 18, 72, 36, 72);
             int maxMB = fluidMachineBE.getMaxMB(), height = 70;
             if (maxMB > 0) {
                 int remaining = (this.container.getFluidAmount() * height) / maxMB;
                 renderFluid(graphics, topSectionLeft + offset + 1, topSectionTop + 5 + 72 - 1, 16, remaining);
             }
-            graphics.blit(RenderPipelines.GUI_TEXTURED, FLUIDBAR, topSectionLeft + offset, topSectionTop + 5, 18.0F,
+            graphics.blit(GuiPipeline.TEXTURED, FLUIDBAR, topSectionLeft + offset, topSectionTop + 5, 18.0F,
                     0.0F, 18, 72, 36, 72);
         }
     }
@@ -354,7 +354,7 @@ public abstract class BaseMachineScreen<T extends BaseMachineContainer> extends 
         while (remaining > 0) {
             int drawHeight = Math.min(tileSize, remaining);
             int drawY = y - drawHeight;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, startX, drawY, width, drawHeight, colorARGB);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, startX, drawY, width, drawHeight, colorARGB);
             remaining -= drawHeight;
             y -= drawHeight;
         }

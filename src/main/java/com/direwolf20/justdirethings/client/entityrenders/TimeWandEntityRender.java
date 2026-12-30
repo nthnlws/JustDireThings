@@ -86,7 +86,7 @@ public class TimeWandEntityRender extends EntityRenderer<TimeWandEntity, TimeWan
         final float barHeight = 0.1F;
         if (barWidth <= 0F) return;
         poseStack.pushPose();
-        poseStack.mulPose(rotation);
+        poseStack.rotate(rotation);
         final AABB aabb = new AABB(xStart, yStart, zStart, xStart + barWidth, yStart + barHeight, zStart);
         collector.submitCustomGeometry(poseStack, OurRenderTypes.TRANSPARENT_BOX,
                 (pose, buffer) -> AreaAffectingBER.drawAABBSolid(pose, buffer, aabb, r, g, b, a));
@@ -110,7 +110,7 @@ public class TimeWandEntityRender extends EntityRenderer<TimeWandEntity, TimeWan
         poseStack.pushPose();
         poseStack.translate(offset.x(), offset.y(), offset.z());
         poseStack.scale(0.01F, -0.01F, 0.01F);
-        poseStack.mulPose(rotation);
+        poseStack.rotate(rotation);
         collector.submitText(poseStack, 0F, 0F, text, false, Font.DisplayMode.NORMAL, lightCoords, color, 0, 0);
         poseStack.popPose();
     }

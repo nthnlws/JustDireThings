@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_earthquake"
+        "recipes": "justdirethings:upgrade_earthquake"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

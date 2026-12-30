@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_pickaxe-orexray"
+        "recipes": "justdirethings:eclipsealloy_pickaxe-orexray"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

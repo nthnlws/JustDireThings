@@ -1,5 +1,7 @@
 package com.direwolf20.justdirethings.setup;
 
+import com.direwolf20.justdirethings.compat.common.FuelHelper;
+import net.minecraft.core.component.DataComponents;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.common.blockentities.*;
 import com.direwolf20.justdirethings.common.blockentities.basebe.BaseMachineBE;
@@ -188,27 +190,16 @@ public class JDTRegistration {
         ATTACHMENT_TYPES.getEntries().forEach(e -> AttachmentStore.register(e.getId().toString(), e.get()));
 
         FluidTypes.register(POLYMORPHIC_FLUID_SOURCE.get(), POLYMORPHIC_FLUID_TYPE.get());
-        FluidTypes.register(POLYMORPHIC_FLUID_FLOWING.get(), POLYMORPHIC_FLUID_TYPE.get());
         FluidTypes.register(PORTAL_FLUID_SOURCE.get(), PORTAL_FLUID_TYPE.get());
-        FluidTypes.register(PORTAL_FLUID_FLOWING.get(), PORTAL_FLUID_TYPE.get());
         FluidTypes.register(UNSTABLE_PORTAL_FLUID_SOURCE.get(), UNSTABLE_PORTAL_FLUID_TYPE.get());
-        FluidTypes.register(UNSTABLE_PORTAL_FLUID_FLOWING.get(), UNSTABLE_PORTAL_FLUID_TYPE.get());
         FluidTypes.register(TIME_FLUID_SOURCE.get(), TIME_FLUID_TYPE.get());
-        FluidTypes.register(TIME_FLUID_FLOWING.get(), TIME_FLUID_TYPE.get());
         FluidTypes.register(XP_FLUID_SOURCE.get(), XP_FLUID_TYPE.get());
-        FluidTypes.register(XP_FLUID_FLOWING.get(), XP_FLUID_TYPE.get());
         FluidTypes.register(UNREFINED_T2_FLUID_SOURCE.get(), UNREFINED_T2_FLUID_TYPE.get());
-        FluidTypes.register(UNREFINED_T2_FLUID_FLOWING.get(), UNREFINED_T2_FLUID_TYPE.get());
         FluidTypes.register(REFINED_T2_FLUID_SOURCE.get(), REFINED_T2_FLUID_TYPE.get());
-        FluidTypes.register(REFINED_T2_FLUID_FLOWING.get(), REFINED_T2_FLUID_TYPE.get());
         FluidTypes.register(UNREFINED_T3_FLUID_SOURCE.get(), UNREFINED_T3_FLUID_TYPE.get());
-        FluidTypes.register(UNREFINED_T3_FLUID_FLOWING.get(), UNREFINED_T3_FLUID_TYPE.get());
         FluidTypes.register(REFINED_T3_FLUID_SOURCE.get(), REFINED_T3_FLUID_TYPE.get());
-        FluidTypes.register(REFINED_T3_FLUID_FLOWING.get(), REFINED_T3_FLUID_TYPE.get());
         FluidTypes.register(UNREFINED_T4_FLUID_SOURCE.get(), UNREFINED_T4_FLUID_TYPE.get());
-        FluidTypes.register(UNREFINED_T4_FLUID_FLOWING.get(), UNREFINED_T4_FLUID_TYPE.get());
         FluidTypes.register(REFINED_T4_FLUID_SOURCE.get(), REFINED_T4_FLUID_TYPE.get());
-        FluidTypes.register(REFINED_T4_FLUID_FLOWING.get(), REFINED_T4_FLUID_TYPE.get());
     }
 
     //Gooblocks
@@ -248,20 +239,18 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, GooSoilTier4> GooSoil_Tier4 = BLOCKS.registerBlock("goosoil_tier4", GooSoilTier4::new, gooSoilProps());
     public static final DeferredHolder<Item, BlockItem> GooSoil_ITEM_Tier4 = ITEMS.registerSimpleBlockItem("goosoil_tier4", GooSoil_Tier4);
     public static final DeferredHolder<Block, EclipseGateBlock> EclipseGateBlock = BLOCKS.registerBlock("eclipsegateblock", EclipseGateBlock::new,
-            () -> BlockBehaviour.Properties.of().strength(20f, 3600000.0F).noOcclusion().noCollision().forceSolidOn().pushReaction(PushReaction.BLOCK));
+            () -> BlockBehaviour.Properties.of().strength(20f, 3600000.0F).noOcclusion().noCollision().forceSolidOn().pushReaction(PushReaction.IMMOVEABLE));
 
     //Fluids
     //Polymorphic Fluid
     public static final DeferredHolder<FluidType, FluidType> POLYMORPHIC_FLUID_TYPE = FLUID_TYPES.register("polymorphic_fluid_type",
             PolymorphicFluidType::new);
-    public static final DeferredHolder<Fluid, PolymorphicFluid> POLYMORPHIC_FLUID_FLOWING = FLUIDS.register("polymorphic_fluid_flowing",
-            PolymorphicFluid.Flowing::new);
     public static final DeferredHolder<Fluid, PolymorphicFluid> POLYMORPHIC_FLUID_SOURCE = FLUIDS.register("polymorphic_fluid_source",
-            PolymorphicFluid.Source::new);
+            PolymorphicFluid::new);
     public static final DeferredHolder<Block, LiquidBlock> POLYMORPHIC_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("polymorphic_fluid_block",
             PolymorphicFluidBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> POLYMORPHIC_FLUID_BUCKET = BUCKET_ITEMS.registerItem("polymorphic_fluid_bucket",
             props -> new BucketItem(JDTRegistration.POLYMORPHIC_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -269,14 +258,12 @@ public class JDTRegistration {
     //Portal Fluid
     public static final DeferredHolder<FluidType, FluidType> PORTAL_FLUID_TYPE = FLUID_TYPES.register("portal_fluid_type",
             PortalFluidType::new);
-    public static final DeferredHolder<Fluid, PortalFluid> PORTAL_FLUID_FLOWING = FLUIDS.register("portal_fluid_flowing",
-            PortalFluid.Flowing::new);
     public static final DeferredHolder<Fluid, PortalFluid> PORTAL_FLUID_SOURCE = FLUIDS.register("portal_fluid_source",
-            PortalFluid.Source::new);
+            PortalFluid::new);
     public static final DeferredHolder<Block, LiquidBlock> PORTAL_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("portal_fluid_block",
             PortalFluidBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> PORTAL_FLUID_BUCKET = BUCKET_ITEMS.registerItem("portal_fluid_bucket",
             props -> new BucketItem(JDTRegistration.PORTAL_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -284,14 +271,12 @@ public class JDTRegistration {
     //Time Fluid
     public static final DeferredHolder<FluidType, FluidType> TIME_FLUID_TYPE = FLUID_TYPES.register("time_fluid_type",
             TimeFluidType::new);
-    public static final DeferredHolder<Fluid, TimeFluid> TIME_FLUID_FLOWING = FLUIDS.register("time_fluid_flowing",
-            TimeFluid.Flowing::new);
     public static final DeferredHolder<Fluid, TimeFluid> TIME_FLUID_SOURCE = FLUIDS.register("time_fluid_source",
-            TimeFluid.Source::new);
+            TimeFluid::new);
     public static final DeferredHolder<Block, LiquidBlock> TIME_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("time_fluid_block",
             TimeFluidBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> TIME_FLUID_BUCKET = BUCKET_ITEMS.registerItem("time_fluid_bucket",
             props -> new BucketItem(JDTRegistration.TIME_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -299,14 +284,12 @@ public class JDTRegistration {
     //Unstable Portal Fluid
     public static final DeferredHolder<FluidType, FluidType> UNSTABLE_PORTAL_FLUID_TYPE = FLUID_TYPES.register("unstable_portal_fluid_type",
             UnstablePortalFluidType::new);
-    public static final DeferredHolder<Fluid, UnstablePortalFluid> UNSTABLE_PORTAL_FLUID_FLOWING = FLUIDS.register("unstable_portal_fluid_flowing",
-            UnstablePortalFluid.Flowing::new);
     public static final DeferredHolder<Fluid, UnstablePortalFluid> UNSTABLE_PORTAL_FLUID_SOURCE = FLUIDS.register("unstable_portal_fluid_source",
-            UnstablePortalFluid.Source::new);
+            UnstablePortalFluid::new);
     public static final DeferredHolder<Block, LiquidBlock> UNSTABLE_PORTAL_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("unstable_portal_fluid_block",
             UnstablePortalFluidBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> UNSTABLE_PORTAL_FLUID_BUCKET = BUCKET_ITEMS.registerItem("unstable_portal_fluid_bucket",
             props -> new BucketItem(JDTRegistration.UNSTABLE_PORTAL_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -314,14 +297,12 @@ public class JDTRegistration {
     //Unrefined T2 Fuel
     public static final DeferredHolder<FluidType, FluidType> UNREFINED_T2_FLUID_TYPE = FLUID_TYPES.register("unrefined_t2_fluid_type",
             UnrefinedT2FuelType::new);
-    public static final DeferredHolder<Fluid, UnrefinedT2Fuel> UNREFINED_T2_FLUID_FLOWING = FLUIDS.register("unrefined_t2_fluid_flowing",
-            UnrefinedT2Fuel.Flowing::new);
     public static final DeferredHolder<Fluid, UnrefinedT2Fuel> UNREFINED_T2_FLUID_SOURCE = FLUIDS.register("unrefined_t2_fluid_source",
-            UnrefinedT2Fuel.Source::new);
+            UnrefinedT2Fuel::new);
     public static final DeferredHolder<Block, LiquidBlock> UNREFINED_T2_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("unrefined_t2_fluid_block",
             UnrefinedT2FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> UNREFINED_T2_FLUID_BUCKET = BUCKET_ITEMS.registerItem("unrefined_t2_fluid_bucket",
             props -> new BucketItem(JDTRegistration.UNREFINED_T2_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -329,14 +310,12 @@ public class JDTRegistration {
     //Refined T2 Fuel
     public static final DeferredHolder<FluidType, FluidType> REFINED_T2_FLUID_TYPE = FLUID_TYPES.register("refined_t2_fluid_type",
             RefinedT2FuelType::new);
-    public static final DeferredHolder<Fluid, RefinedT2Fuel> REFINED_T2_FLUID_FLOWING = FLUIDS.register("refined_t2_fluid_flowing",
-            RefinedT2Fuel.Flowing::new);
     public static final DeferredHolder<Fluid, RefinedT2Fuel> REFINED_T2_FLUID_SOURCE = FLUIDS.register("refined_t2_fluid_source",
-            RefinedT2Fuel.Source::new);
+            RefinedT2Fuel::new);
     public static final DeferredHolder<Block, LiquidBlock> REFINED_T2_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("refined_t2_fluid_block",
             RefinedT2FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> REFINED_T2_FLUID_BUCKET = BUCKET_ITEMS.registerItem("refined_t2_fluid_bucket",
             props -> new BucketItem(JDTRegistration.REFINED_T2_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -344,14 +323,12 @@ public class JDTRegistration {
     //Unrefined T3 Fuel
     public static final DeferredHolder<FluidType, FluidType> UNREFINED_T3_FLUID_TYPE = FLUID_TYPES.register("unrefined_t3_fluid_type",
             UnrefinedT3FuelType::new);
-    public static final DeferredHolder<Fluid, UnrefinedT3Fuel> UNREFINED_T3_FLUID_FLOWING = FLUIDS.register("unrefined_t3_fluid_flowing",
-            UnrefinedT3Fuel.Flowing::new);
     public static final DeferredHolder<Fluid, UnrefinedT3Fuel> UNREFINED_T3_FLUID_SOURCE = FLUIDS.register("unrefined_t3_fluid_source",
-            UnrefinedT3Fuel.Source::new);
+            UnrefinedT3Fuel::new);
     public static final DeferredHolder<Block, LiquidBlock> UNREFINED_T3_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("unrefined_t3_fluid_block",
             UnrefinedT3FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> UNREFINED_T3_FLUID_BUCKET = BUCKET_ITEMS.registerItem("unrefined_t3_fluid_bucket",
             props -> new BucketItem(JDTRegistration.UNREFINED_T3_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -359,14 +336,12 @@ public class JDTRegistration {
     //Refined T3 Fuel
     public static final DeferredHolder<FluidType, FluidType> REFINED_T3_FLUID_TYPE = FLUID_TYPES.register("refined_t3_fluid_type",
             RefinedT3FuelType::new);
-    public static final DeferredHolder<Fluid, RefinedT3Fuel> REFINED_T3_FLUID_FLOWING = FLUIDS.register("refined_t3_fluid_flowing",
-            RefinedT3Fuel.Flowing::new);
     public static final DeferredHolder<Fluid, RefinedT3Fuel> REFINED_T3_FLUID_SOURCE = FLUIDS.register("refined_t3_fluid_source",
-            RefinedT3Fuel.Source::new);
+            RefinedT3Fuel::new);
     public static final DeferredHolder<Block, LiquidBlock> REFINED_T3_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("refined_t3_fluid_block",
             RefinedT3FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> REFINED_T3_FLUID_BUCKET = BUCKET_ITEMS.registerItem("refined_t3_fluid_bucket",
             props -> new BucketItem(JDTRegistration.REFINED_T3_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -374,14 +349,12 @@ public class JDTRegistration {
     //Unrefined T4 Fuel
     public static final DeferredHolder<FluidType, FluidType> UNREFINED_T4_FLUID_TYPE = FLUID_TYPES.register("unrefined_t4_fluid_type",
             UnrefinedT4FuelType::new);
-    public static final DeferredHolder<Fluid, UnrefinedT4Fuel> UNREFINED_T4_FLUID_FLOWING = FLUIDS.register("unrefined_t4_fluid_flowing",
-            UnrefinedT4Fuel.Flowing::new);
     public static final DeferredHolder<Fluid, UnrefinedT4Fuel> UNREFINED_T4_FLUID_SOURCE = FLUIDS.register("unrefined_t4_fluid_source",
-            UnrefinedT4Fuel.Source::new);
+            UnrefinedT4Fuel::new);
     public static final DeferredHolder<Block, LiquidBlock> UNREFINED_T4_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("unrefined_t4_fluid_block",
             UnrefinedT4FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> UNREFINED_T4_FLUID_BUCKET = BUCKET_ITEMS.registerItem("unrefined_t4_fluid_bucket",
             props -> new BucketItem(JDTRegistration.UNREFINED_T4_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -389,14 +362,12 @@ public class JDTRegistration {
     //Refined T4 Fuel
     public static final DeferredHolder<FluidType, FluidType> REFINED_T4_FLUID_TYPE = FLUID_TYPES.register("refined_t4_fluid_type",
             RefinedT4FuelType::new);
-    public static final DeferredHolder<Fluid, RefinedT4Fuel> REFINED_T4_FLUID_FLOWING = FLUIDS.register("refined_t4_fluid_flowing",
-            RefinedT4Fuel.Flowing::new);
     public static final DeferredHolder<Fluid, RefinedT4Fuel> REFINED_T4_FLUID_SOURCE = FLUIDS.register("refined_t4_fluid_source",
-            RefinedT4Fuel.Source::new);
+            RefinedT4Fuel::new);
     public static final DeferredHolder<Block, LiquidBlock> REFINED_T4_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("refined_t4_fluid_block",
             RefinedT4FuelBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> REFINED_T4_FLUID_BUCKET = BUCKET_ITEMS.registerItem("refined_t4_fluid_bucket",
             props -> new BucketItem(JDTRegistration.REFINED_T4_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -404,14 +375,12 @@ public class JDTRegistration {
     //XP Fluid
     public static final DeferredHolder<FluidType, FluidType> XP_FLUID_TYPE = FLUID_TYPES.register("xp_fluid_type",
             XPFluidType::new);
-    public static final DeferredHolder<Fluid, XPFluid> XP_FLUID_FLOWING = FLUIDS.register("xp_fluid_flowing",
-            XPFluid.Flowing::new);
     public static final DeferredHolder<Fluid, XPFluid> XP_FLUID_SOURCE = FLUIDS.register("xp_fluid_source",
-            XPFluid.Source::new);
+            XPFluid::new);
     public static final DeferredHolder<Block, LiquidBlock> XP_FLUID_BLOCK = FLUID_BLOCKS.registerBlock("xp_fluid_block",
             XPFluidBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).replaceable().noCollision().strength(100.0F)
-                    .pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(BlockSoundSets.EMPTY));
+                    .pushReaction(PushReaction.POPPED).noLootTable().liquid().noSound());
     public static final DeferredHolder<Item, BucketItem> XP_FLUID_BUCKET = BUCKET_ITEMS.registerItem("xp_fluid_bucket",
             props -> new BucketItem(JDTRegistration.XP_FLUID_SOURCE.get(), props),
             () -> new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1));
@@ -475,7 +444,7 @@ public class JDTRegistration {
 
     //Blocks - Raw Resources
     private static Supplier<BlockBehaviour.Properties> rawOreAmethystProps() {
-        return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST).requiresCorrectToolForDrops().noOcclusion().strength(5.0F, 6.0F);
+        return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST_BLOCK).requiresCorrectToolForDrops().noOcclusion().strength(5.0F, 6.0F);
     }
     private static Supplier<BlockBehaviour.Properties> rawOreCoalProps() {
         return () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().noOcclusion().strength(5.0F, 6.0F);
@@ -498,10 +467,10 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, RawCoal_T4> RawCoal_T4 = BLOCKS.registerBlock("raw_coal_t4_ore", RawCoal_T4::new, rawOreCoalProps());
     public static final DeferredHolder<Item, BlockItem> RawCoal_T4_ITEM = ITEMS.registerSimpleBlockItem("raw_coal_t4_ore", RawCoal_T4);
     public static final DeferredHolder<Block, TimeCrystalBlock> TimeCrystalBlock = BLOCKS.registerBlock("time_crystal_block", TimeCrystalBlock::new,
-            () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST).requiresCorrectToolForDrops().strength(1.5F));
+            () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST_BLOCK).requiresCorrectToolForDrops().strength(1.5F));
     public static final DeferredHolder<Item, BlockItem> TimeCrystalBlock_ITEM = ITEMS.registerSimpleBlockItem("time_crystal_block", TimeCrystalBlock);
     public static final DeferredHolder<Block, TimeCrystalBuddingBlock> TimeCrystalBuddingBlock = BLOCKS.registerBlock("time_crystal_budding_block", TimeCrystalBuddingBlock::new,
-            () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST).randomTicks().strength(1.5F));
+            () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST_BLOCK).randomTicks().strength(1.5F));
     public static final DeferredHolder<Item, BlockItem> TimeCrystalBuddingBlock_ITEM = ITEMS.registerSimpleBlockItem("time_crystal_budding_block", TimeCrystalBuddingBlock);
     public static final DeferredHolder<Block, TimeCrystalCluster> TimeCrystalCluster = BLOCKS.registerBlock("time_crystal_cluster",
             props -> new TimeCrystalCluster(7.0F, 3.0F, props),
@@ -511,7 +480,7 @@ public class JDTRegistration {
                     .sound(BlockSoundSets.AMETHYST_CLUSTER)
                     .strength(1.5F)
                     .lightLevel(p_152632_ -> 5)
-                    .pushReaction(PushReaction.DESTROY));
+                    .pushReaction(PushReaction.POPPED));
     public static final DeferredHolder<Item, BlockItem> TimeCrystalCluster_ITEM = ITEMS.registerSimpleBlockItem("time_crystal_cluster", TimeCrystalCluster);
     public static final DeferredHolder<Block, TimeCrystalCluster> TimeCrystalCluster_Small = BLOCKS.registerBlock("time_crystal_cluster_small",
             props -> new TimeCrystalCluster(3.0F, 4.0F, props),
@@ -533,7 +502,7 @@ public class JDTRegistration {
         return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).requiresCorrectToolForDrops().strength(5.0F, 6.0F);
     }
     private static Supplier<BlockBehaviour.Properties> amethystResourceProps() {
-        return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST).requiresCorrectToolForDrops().strength(5.0F, 6.0F);
+        return () -> BlockBehaviour.Properties.of().sound(BlockSoundSets.AMETHYST_BLOCK).requiresCorrectToolForDrops().strength(5.0F, 6.0F);
     }
     private static Supplier<BlockBehaviour.Properties> coalResourceProps() {
         return () -> BlockBehaviour.Properties.of().requiresCorrectToolForDrops().strength(5.0F, 6.0F);
@@ -548,15 +517,15 @@ public class JDTRegistration {
     public static final DeferredHolder<Block, EclipseAlloyBlock> EclipseAlloyBlock = BLOCKS.registerBlock("eclipsealloy_block", EclipseAlloyBlock::new, metalResourceProps());
     public static final DeferredHolder<Item, BlockItem> EclipseAlloyBlock_ITEM = ITEMS.registerSimpleBlockItem("eclipsealloy_block", EclipseAlloyBlock);
     public static final DeferredHolder<Block, CoalBlock_T1> CoalBlock_T1 = BLOCKS.registerBlock("coalblock_t1", CoalBlock_T1::new, coalResourceProps());
-    public static final DeferredHolder<Item, BlockItem> CoalBlock_T1_ITEM = ITEMS.registerSimpleBlockItem("coalblock_t1", CoalBlock_T1);
+    public static final DeferredHolder<Item, BlockItem> CoalBlock_T1_ITEM = ITEMS.registerSimpleBlockItem("coalblock_t1", CoalBlock_T1, () -> new Item.Properties().component(DataComponents.COOKING_FUEL, FuelHelper.constant(48000)));
     public static final DeferredHolder<Block, CoalBlock_T2> CoalBlock_T2 = BLOCKS.registerBlock("coalblock_t2", CoalBlock_T2::new, coalResourceProps());
-    public static final DeferredHolder<Item, BlockItem> CoalBlock_T2_ITEM = ITEMS.registerSimpleBlockItem("coalblock_t2", CoalBlock_T2);
+    public static final DeferredHolder<Item, BlockItem> CoalBlock_T2_ITEM = ITEMS.registerSimpleBlockItem("coalblock_t2", CoalBlock_T2, () -> new Item.Properties().component(DataComponents.COOKING_FUEL, FuelHelper.constant(144000)));
     public static final DeferredHolder<Block, CoalBlock_T3> CoalBlock_T3 = BLOCKS.registerBlock("coalblock_t3", CoalBlock_T3::new, coalResourceProps());
-    public static final DeferredHolder<Item, BlockItem> CoalBlock_T3_ITEM = ITEMS.registerSimpleBlockItem("coalblock_t3", CoalBlock_T3);
+    public static final DeferredHolder<Item, BlockItem> CoalBlock_T3_ITEM = ITEMS.registerSimpleBlockItem("coalblock_t3", CoalBlock_T3, () -> new Item.Properties().component(DataComponents.COOKING_FUEL, FuelHelper.constant(432000)));
     public static final DeferredHolder<Block, CoalBlock_T4> CoalBlock_T4 = BLOCKS.registerBlock("coalblock_t4", CoalBlock_T4::new, coalResourceProps());
-    public static final DeferredHolder<Item, BlockItem> CoalBlock_T4_ITEM = ITEMS.registerSimpleBlockItem("coalblock_t4", CoalBlock_T4);
+    public static final DeferredHolder<Item, BlockItem> CoalBlock_T4_ITEM = ITEMS.registerSimpleBlockItem("coalblock_t4", CoalBlock_T4, () -> new Item.Properties().component(DataComponents.COOKING_FUEL, FuelHelper.constant(1296000)));
     public static final DeferredHolder<Block, CharcoalBlock> CharcoalBlock = BLOCKS.registerBlock("charcoal", CharcoalBlock::new, coalResourceProps());
-    public static final DeferredHolder<Item, BlockItem> CharcoalBlock_ITEM = ITEMS.registerSimpleBlockItem("charcoal", CharcoalBlock);
+    public static final DeferredHolder<Item, BlockItem> CharcoalBlock_ITEM = ITEMS.registerSimpleBlockItem("charcoal", CharcoalBlock, () -> new Item.Properties().component(DataComponents.COOKING_FUEL, FuelHelper.constant(16000)));
 
     //BlockEntities (Not TileEntities - Honest)
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GooBlockBE_Tier1>> GooBlockBE_Tier1 = BLOCK_ENTITIES.register("gooblock_tier1", () -> net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(GooBlockBE_Tier1::new, GooBlock_Tier1.get()).build());
@@ -600,16 +569,16 @@ public class JDTRegistration {
     public static final DeferredHolder<Item, BlazeGoldIngot> BlazegoldIngot = ITEMS.registerItem("blazegold_ingot", BlazeGoldIngot::new, Item.Properties::new);
     public static final DeferredHolder<Item, Celestigem> Celestigem = ITEMS.registerItem("celestigem", Celestigem::new, Item.Properties::new);
     public static final DeferredHolder<Item, EclipseAlloyIngot> EclipseAlloyIngot = ITEMS.registerItem("eclipsealloy_ingot", EclipseAlloyIngot::new, Item.Properties::new);
-    public static final DeferredHolder<Item, Coal_T1> Coal_T1 = ITEMS.registerItem("coal_t1", Coal_T1::new, Item.Properties::new);
-    public static final DeferredHolder<Item, Coal_T2> Coal_T2 = ITEMS.registerItem("coal_t2", Coal_T2::new, Item.Properties::new);
-    public static final DeferredHolder<Item, Coal_T3> Coal_T3 = ITEMS.registerItem("coal_t3", Coal_T3::new, Item.Properties::new);
-    public static final DeferredHolder<Item, Coal_T4> Coal_T4 = ITEMS.registerItem("coal_t4", Coal_T4::new, Item.Properties::new);
+    public static final DeferredHolder<Item, Coal_T1> Coal_T1 = ITEMS.registerItem("coal_t1", Coal_T1::new, () -> new Item.Properties().component(DataComponents.COOKING_FUEL, FuelHelper.constant(4800)));
+    public static final DeferredHolder<Item, Coal_T2> Coal_T2 = ITEMS.registerItem("coal_t2", Coal_T2::new, () -> new Item.Properties().component(DataComponents.COOKING_FUEL, FuelHelper.constant(14400)));
+    public static final DeferredHolder<Item, Coal_T3> Coal_T3 = ITEMS.registerItem("coal_t3", Coal_T3::new, () -> new Item.Properties().component(DataComponents.COOKING_FUEL, FuelHelper.constant(43200)));
+    public static final DeferredHolder<Item, Coal_T4> Coal_T4 = ITEMS.registerItem("coal_t4", Coal_T4::new, () -> new Item.Properties().component(DataComponents.COOKING_FUEL, FuelHelper.constant(129600)));
     public static final DeferredHolder<Item, PolymorphicCatalyst> PolymorphicCatalyst = ITEMS.registerItem("polymorphic_catalyst", PolymorphicCatalyst::new, Item.Properties::new);
     public static final DeferredHolder<Item, PortalFluidCatalyst> PortalFluidCatalyst = ITEMS.registerItem("portal_fluid_catalyst", PortalFluidCatalyst::new, Item.Properties::new);
     public static final DeferredHolder<Item, TimeCrystal> TimeCrystal = ITEMS.registerItem("time_crystal", TimeCrystal::new, Item.Properties::new);
 
     //Items
-    public static final DeferredHolder<Item, FuelCanister> Fuel_Canister = ITEMS.registerItem("fuel_canister", FuelCanister::new, () -> new Item.Properties().stacksTo(1));
+    public static final DeferredHolder<Item, FuelCanister> Fuel_Canister = ITEMS.registerItem("fuel_canister", FuelCanister::new, () -> new Item.Properties().stacksTo(1).component(DataComponents.COOKING_FUEL, FuelHelper.constant(0)));
     public static final DeferredHolder<Item, PocketGenerator> Pocket_Generator = ITEMS.registerItem("pocket_generator", PocketGenerator::new, () -> new Item.Properties().stacksTo(1));
     public static final DeferredHolder<Item, FerricoreWrench> FerricoreWrench = ITEMS.registerItem("ferricore_wrench", FerricoreWrench::new, () -> new Item.Properties().stacksTo(1));
     public static final DeferredHolder<Item, TotemOfDeathRecall> TotemOfDeathRecall = ITEMS.registerItem("totem_of_death_recall", TotemOfDeathRecall::new, () -> new Item.Properties().stacksTo(1));
@@ -790,7 +759,7 @@ public class JDTRegistration {
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath(MODID, "paradox_entity"))));
 
     //Attributes
-    public static final Holder<Attribute> PHASE = ATTRIBUTES.register("phase", () -> new RangedAttribute("justdirethings.phase", 0D, 0D, Double.MAX_VALUE).setSyncable(true));
+    public static final DeferredHolder<Attribute, Attribute> PHASE = ATTRIBUTES.register("phase", () -> new RangedAttribute("justdirethings.phase", 0D, 0D, Double.MAX_VALUE).setSyncable(true));
 
 
     //Containers

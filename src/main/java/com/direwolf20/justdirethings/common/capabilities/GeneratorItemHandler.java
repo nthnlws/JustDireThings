@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.capabilities;
 
+import com.direwolf20.justdirethings.compat.common.FuelHelper;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -28,6 +29,6 @@ public class GeneratorItemHandler extends ItemStacksResourceHandler {
         if (resource.isEmpty()) return false;
         Level level = holder == null ? null : holder.getLevel();
         if (level == null) return true;
-        return level.fuelValues().burnDuration(resource.toStack()) > 0;
+        return FuelHelper.isFuel(resource.toStack());
     }
 }

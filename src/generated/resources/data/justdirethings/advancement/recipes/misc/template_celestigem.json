@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:template_celestigem"
+        "recipes": "justdirethings:template_celestigem"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -77,6 +77,6 @@ public interface CollisionMixin {
     }
 
     default boolean shouldPassThroughWalls(Player player) {
-        return player.getAttributeValue(JDTRegistration.PHASE) > 0;
+        return player.getAttributeValue(JDTRegistration.PHASE.getDelegate()) > 0;
     }
 }

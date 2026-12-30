@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:template_ferricore-duplicate"
+        "recipes": "minecraft:template_ferricore-duplicate"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

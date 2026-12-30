@@ -90,7 +90,7 @@ public class Helpers {
             //pStack.mineBlock(level, removedBlockState, pos, player); Removed because I handle this below, and its only ever called from MY tools
             boolean removed = removeBlock(serverLevel, player, pos, removedBlockState, canHarvest);
             if (canHarvest && removed) {
-                block.playerDestroy(level, player, pos, removedBlockState, blockEntity, pStack);
+                block.playerDestroy(serverLevel, (net.minecraft.server.level.ServerPlayer) player, pos, removedBlockState, blockEntity, pStack);
             }
             if (damageTool && destroySpeed != 0.0F) {
                 damageTool(pStack, pPlayer);

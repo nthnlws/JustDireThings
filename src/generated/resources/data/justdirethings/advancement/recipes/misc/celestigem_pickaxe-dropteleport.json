@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_pickaxe-dropteleport"
+        "recipes": "justdirethings:celestigem_pickaxe-dropteleport"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

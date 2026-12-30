@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_orexray"
+        "recipes": "justdirethings:upgrade_orexray"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

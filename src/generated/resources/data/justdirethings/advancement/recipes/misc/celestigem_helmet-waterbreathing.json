@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_helmet-waterbreathing"
+        "recipes": "justdirethings:celestigem_helmet-waterbreathing"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

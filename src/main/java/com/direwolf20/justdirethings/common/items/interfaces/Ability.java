@@ -1,8 +1,8 @@
 package com.direwolf20.justdirethings.common.items.interfaces;
 
+import java.util.function.Supplier;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
-import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -159,7 +159,7 @@ public enum Ability {
     final CustomSettingType customSettingType;
     CustomSettingType2 customSettingType2 = CustomSettingType2.NONE;
     final UseType useType;
-    private Holder<Item> upgradeItem;
+    private Supplier<? extends Item> upgradeItem;
     // Dynamic parameter map
     private static final Map<Ability, AbilityParams> dynamicParams = new EnumMap<>(Ability.class);
     public AbilityAction action;  // Functional interface for action
@@ -183,12 +183,12 @@ public enum Ability {
         this(settingType, durabilityCost, feCost, useType, bindingType, CustomSettingType.NONE);
     }
 
-    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, Holder<Item> upgradeItem) {
+    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, Supplier<? extends Item> upgradeItem) {
         this(settingType, durabilityCost, feCost, useType, bindingType, CustomSettingType.NONE);
         this.upgradeItem = upgradeItem;
     }
 
-    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, CustomSettingType customSettingType, Holder<Item> upgradeItem) {
+    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, CustomSettingType customSettingType, Supplier<? extends Item> upgradeItem) {
         this(settingType, durabilityCost, feCost, useType, bindingType, customSettingType);
         this.upgradeItem = upgradeItem;
     }
@@ -198,7 +198,7 @@ public enum Ability {
         this.action = action;
     }
 
-    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, AbilityAction action, CustomSettingType customSettingType, Holder<Item> upgradeItem) {
+    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, AbilityAction action, CustomSettingType customSettingType, Supplier<? extends Item> upgradeItem) {
         this(settingType, durabilityCost, feCost, useType, bindingType, customSettingType);
         this.action = action;
         this.upgradeItem = upgradeItem;
@@ -209,7 +209,7 @@ public enum Ability {
         this.cooldownIcon = cooldownIcon;
     }
 
-    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, CustomSettingType customSettingType, Identifier cooldownIcon, Holder<Item> upgradeItem) {
+    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, CustomSettingType customSettingType, Identifier cooldownIcon, Supplier<? extends Item> upgradeItem) {
         this(settingType, durabilityCost, feCost, useType, bindingType, customSettingType);
         this.cooldownIcon = cooldownIcon;
         this.upgradeItem = upgradeItem;
@@ -221,7 +221,7 @@ public enum Ability {
         this.cooldownIcon = cooldownIcon;
     }
 
-    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, AbilityAction action, CustomSettingType customSettingType, Identifier cooldownIcon, Holder<Item> upgradeItem) {
+    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, AbilityAction action, CustomSettingType customSettingType, Identifier cooldownIcon, Supplier<? extends Item> upgradeItem) {
         this(settingType, durabilityCost, feCost, useType, bindingType, customSettingType);
         this.action = action;
         this.cooldownIcon = cooldownIcon;
@@ -233,7 +233,7 @@ public enum Ability {
         this.useOnAction = useOnAction;
     }
 
-    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, UseOnAbilityAction useOnAction, CustomSettingType customSettingType, Holder<Item> upgradeItem) {
+    Ability(SettingType settingType, int durabilityCost, int feCost, UseType useType, BindingType bindingType, UseOnAbilityAction useOnAction, CustomSettingType customSettingType, Supplier<? extends Item> upgradeItem) {
         this(settingType, durabilityCost, feCost, useType, bindingType, customSettingType);
         this.useOnAction = useOnAction;
         this.upgradeItem = upgradeItem;
@@ -303,13 +303,13 @@ public enum Ability {
         return upgradeItem != null;
     }
 
-    public Holder<Item> getUpgradeItem() {
+    public Supplier<? extends Item> getUpgradeItem() {
         return upgradeItem;
     }
 
     public static Ability getAbilityFromUpgradeItem(Item item) {
         for (Ability ability : values()) {
-            if (ability.getUpgradeItem() != null && ability.getUpgradeItem().value() == item) {
+            if (ability.getUpgradeItem() != null && ability.getUpgradeItem().get() == item) {
                 return ability;
             }
         }

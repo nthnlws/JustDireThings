@@ -24,7 +24,7 @@ public class NumberButton extends BaseButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         graphics.fill(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height, BORDER_ARGB);
         graphics.fill(this.getX() + 1, this.getY() + 1, this.getX() + this.width - 1, this.getY() + this.height - 1, FILL_ARGB);
         Font font = Minecraft.getInstance().font;

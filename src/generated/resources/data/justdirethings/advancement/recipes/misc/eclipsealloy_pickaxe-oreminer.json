@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_pickaxe-oreminer"
+        "recipes": "justdirethings:eclipsealloy_pickaxe-oreminer"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

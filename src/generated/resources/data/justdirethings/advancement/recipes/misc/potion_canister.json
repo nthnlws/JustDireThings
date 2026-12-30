@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:potion_canister"
+        "recipes": "justdirethings:potion_canister"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

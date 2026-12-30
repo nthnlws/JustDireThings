@@ -1,10 +1,10 @@
 package com.direwolf20.justdirethings.client.screens.widgets;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ToggleButtonFactory.TextureLocalization;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 
@@ -47,9 +47,9 @@ public class ToggleButton extends BaseButton {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         int color = tints != null ? tints[getTexturePosition()] : ARGB.white(this.alpha);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, textureLocalizations.get(getTexturePosition()).texture(),
+        graphics.blit(GuiPipeline.TEXTURED, textureLocalizations.get(getTexturePosition()).texture(),
                 this.getX(), this.getY(), 0.0F, 0.0F, width, height, width, height, color);
     }
 

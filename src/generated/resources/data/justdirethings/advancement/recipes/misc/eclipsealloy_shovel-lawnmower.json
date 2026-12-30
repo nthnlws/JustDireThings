@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_shovel-lawnmower"
+        "recipes": "justdirethings:eclipsealloy_shovel-lawnmower"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

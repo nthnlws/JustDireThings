@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:bow_eclipsealloy-splash"
+        "recipes": "justdirethings:bow_eclipsealloy-splash"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.direwolf20.justdirethings.client.screens.basescreens.BaseMachineScreen;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ToggleButtonFactory;
 import com.direwolf20.justdirethings.client.screens.widgets.GrayscaleButton;
@@ -11,7 +12,6 @@ import com.direwolf20.justdirethings.common.network.data.ExperienceHolderSetting
 import com.direwolf20.justdirethings.util.ExperienceUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -94,10 +94,10 @@ public class ExperienceHolderScreen extends BaseMachineScreen<ExperienceHolderCo
         int barX = topSectionLeft + (topSectionWidth / 2) - (182 / 2);
         int barY = topSectionTop + topSectionHeight - 15;
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, barX, barY, 182, 5);
+        graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, barX, barY, 182, 5);
         int partialAmount = (int) (ExperienceUtils.getProgressToNextLevel(experienceHolderBE.exp) * 183.0F);
         if (partialAmount > 0) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_PROGRESS_SPRITE, 182, 5, 0, 0, barX, barY, partialAmount, 5);
+            graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_PROGRESS_SPRITE, 182, 5, 0, 0, barX, barY, partialAmount, 5);
         }
         String s = String.valueOf(ExperienceUtils.getLevelFromTotalExperience(experienceHolderBE.exp));
         int j = topSectionLeft + (topSectionWidth / 2) - font.width(s) / 2;

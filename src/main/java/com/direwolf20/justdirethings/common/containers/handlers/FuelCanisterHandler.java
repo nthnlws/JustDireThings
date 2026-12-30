@@ -1,23 +1,24 @@
 package com.direwolf20.justdirethings.common.containers.handlers;
 
+import com.direwolf20.justdirethings.compat.common.FuelHelper;
 import com.direwolf20.justdirethings.common.items.FuelCanister;
 import com.direwolf20.justdirethings.util.ModTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.entity.FuelValues;
+import net.minecraft.world.level.Level;
 import com.direwolf20.justdirethings.compat.transfer.item.ItemResource;
 import com.direwolf20.justdirethings.compat.transfer.item.ItemStacksResourceHandler;
 
 public class FuelCanisterHandler extends ItemStacksResourceHandler {
     public ItemStack stack;
-    private final FuelValues fuelValues;
+    private final Level level;
     private boolean consuming;
 
-    public FuelCanisterHandler(int size, ItemStack itemStack, FuelValues fuelValues) {
+    public FuelCanisterHandler(int size, ItemStack itemStack, Level level) {
         super(size);
         this.stack = itemStack;
-        this.fuelValues = fuelValues;
+        this.level = level;
     }
 
     @Override
@@ -31,7 +32,7 @@ public class FuelCanisterHandler extends ItemStacksResourceHandler {
         int amount = getAmountAsInt(slot);
         if (stack.isEmpty() || resource.isEmpty() || amount <= 0) return;
         ItemStack fuelStack = resource.toStack(amount);
-        int consumed = FuelCanister.incrementFuel(stack, fuelStack, fuelValues);
+        int consumed = FuelCanister.incrementFuel(stack, fuelStack, level);
         if (consumed <= 0) return;
         int remaining = amount - consumed;
         consuming = true;
@@ -53,7 +54,7 @@ public class FuelCanisterHandler extends ItemStacksResourceHandler {
         ItemStack probe = resource.toStack();
         if (probe.is(ModTags.Items.FUEL_CANISTER_DENY)) return false;
         if (resource.getItem().getCraftingRemainder() != null) return false;
-        return fuelValues.burnDuration(probe) > 0;
+        return FuelHelper.isFuel(probe);
     }
 
     @Override

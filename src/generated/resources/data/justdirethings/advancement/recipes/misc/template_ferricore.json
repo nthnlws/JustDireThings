@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:template_ferricore"
+        "recipes": "justdirethings:template_ferricore"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

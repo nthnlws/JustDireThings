@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:inventory_holder"
+        "recipes": "justdirethings:inventory_holder"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

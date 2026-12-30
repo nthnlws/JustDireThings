@@ -60,11 +60,11 @@ public class EnergyTransmitterRenderer extends AreaAffectingBER<EnergyTransmitte
         Direction direction = state.facing;
         poseStack.pushPose();
         poseStack.translate(0.5f + (direction.getStepX() * 0.3f), 0.5f + (direction.getStepY() * 0.3f), 0.5f + (direction.getStepZ() * 0.3f));
-        poseStack.mulPose(Axis.XP.rotationDegrees(direction.getStepZ() * -90));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(direction.getStepX() * 90));
-        poseStack.mulPose(Axis.XP.rotationDegrees(direction.getStepY() == 1 ? 0 : 180));
+        poseStack.rotate(Axis.XP.rotationDegrees(direction.getStepZ() * -90));
+        poseStack.rotate(Axis.ZP.rotationDegrees(direction.getStepX() * 90));
+        poseStack.rotate(Axis.XP.rotationDegrees(direction.getStepY() == 1 ? 0 : 180));
         float angle = ((state.millis / 15) % 360);
-        poseStack.mulPose(Axis.YP.rotationDegrees(angle));
+        poseStack.rotate(Axis.YP.rotationDegrees(angle));
         poseStack.scale(.15f, .15f, .15f);
         state.item.submit(poseStack, submitNodeCollector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

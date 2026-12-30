@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_pickaxe"
+        "recipes": "justdirethings:blazegold_pickaxe"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

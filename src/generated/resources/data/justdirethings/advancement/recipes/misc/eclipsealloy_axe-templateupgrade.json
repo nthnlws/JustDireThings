@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_axe-templateupgrade"
+        "recipes": "justdirethings:eclipsealloy_axe-templateupgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

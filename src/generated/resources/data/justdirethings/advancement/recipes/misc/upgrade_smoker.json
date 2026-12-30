@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_smoker"
+        "recipes": "justdirethings:upgrade_smoker"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

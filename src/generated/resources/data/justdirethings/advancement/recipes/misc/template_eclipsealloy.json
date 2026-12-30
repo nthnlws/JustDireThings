@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:template_eclipsealloy"
+        "recipes": "justdirethings:template_eclipsealloy"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

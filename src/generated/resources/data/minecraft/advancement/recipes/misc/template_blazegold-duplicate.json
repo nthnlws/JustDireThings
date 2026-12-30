@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:template_blazegold-duplicate"
+        "recipes": "minecraft:template_blazegold-duplicate"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

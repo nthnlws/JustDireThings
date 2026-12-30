@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_helmet-mindfog"
+        "recipes": "justdirethings:blazegold_helmet-mindfog"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -1,7 +1,8 @@
 {
-  "parent": "minecraft:block/template_farmland",
+  "parent": "minecraft:block/template_cube_bottom_top_indented",
   "textures": {
-    "dirt": "justdirethings:block/goosoilside_tier3",
+    "bottom": "justdirethings:block/goosoilside_tier3",
+    "side": "justdirethings:block/goosoilside_tier3",
     "top": "justdirethings:block/goofarmland_tier3"
   }
 }

@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.blockentities.basebe;
 
+import net.minecraft.core.HolderGetter;
 import com.direwolf20.justdirethings.common.containers.handlers.FilterBasicHandler;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
 import com.direwolf20.justdirethings.util.MiscHelpers;
@@ -187,7 +188,7 @@ public class BaseMachineBE extends BlockEntity implements Clearable {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return saveCustomOnly(provider);
     }
 

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_axe-smelter"
+        "recipes": "justdirethings:blazegold_axe-smelter"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

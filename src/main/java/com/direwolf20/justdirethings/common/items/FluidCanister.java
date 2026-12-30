@@ -5,7 +5,7 @@ import com.direwolf20.justdirethings.common.items.datacomponents.JustDireDataCom
 import com.direwolf20.justdirethings.common.items.interfaces.FluidContainingItem;
 import com.direwolf20.justdirethings.util.MagicHelpers;
 import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -215,7 +215,7 @@ public class FluidCanister extends Item implements FluidContainingItem {
             if (fluidHandler == null) return false;
             Fluid fluid = liquidBlock.fluid;
             FluidResource stored = fluidHandler.getResource(0);
-            if (!liquidBlock.fluid.isSource(liquidBlock.fluid.getSource(false)) || (!stored.isEmpty() && stored.getFluid() != fluid))
+            if (!blockstate1.getFluidState().isSource() || (!stored.isEmpty() && stored.getFluid() != fluid))
                 return false;
 
             FluidResource resource = FluidResource.of(fluid);
@@ -251,8 +251,8 @@ public class FluidCanister extends Item implements FluidContainingItem {
         boolean canBeReplaced = blockState.canBeReplaced(fluid);
 
         if (!blockState.isAir() && !canBeReplaced) {
-            if (block instanceof LiquidBlockContainer liquidBlockContainer && liquidBlockContainer.canPlaceLiquid(player, level, pos, blockState, fluid)) {
-                liquidBlockContainer.placeLiquid(level, pos, blockState, flowingFluid.getSource(false));
+            if (block instanceof LiquidBlockContainer liquidBlockContainer && liquidBlockContainer.canPlaceLiquid(player, level, pos, blockState, flowingFluid.getSource())) {
+                liquidBlockContainer.placeLiquid(level, pos, blockState, flowingFluid.getSource());
                 playEmptySound(player, level, pos, fluid);
                 return true;
             }
@@ -278,7 +278,7 @@ public class FluidCanister extends Item implements FluidContainingItem {
     protected void playEmptySound(@Nullable Player pPlayer, LevelAccessor pLevel, BlockPos pPos, Fluid fluid) {
         SoundEvent soundevent = com.direwolf20.justdirethings.compat.fluids.FluidTypes.get(fluid).getSound(pPlayer, pLevel instanceof Level l ? l : null, pPos, com.direwolf20.justdirethings.compat.common.SoundActions.BUCKET_EMPTY);
         if (soundevent == null)
-            soundevent = fluid.is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
+            soundevent = fluid.defaultFluidState().is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
         pLevel.playSound(pPlayer, pPos, soundevent, SoundSource.BLOCKS, 1.0F, 1.0F);
         pLevel.gameEvent(pPlayer, GameEvent.FLUID_PLACE, pPos);
     }
@@ -292,7 +292,7 @@ public class FluidCanister extends Item implements FluidContainingItem {
     }
 
     protected boolean canBlockContainFluid(@Nullable Player player, Level worldIn, BlockPos posIn, BlockState blockstate, Fluid fluid) {
-        return blockstate.getBlock() instanceof LiquidBlockContainer && ((LiquidBlockContainer) blockstate.getBlock()).canPlaceLiquid(player, worldIn, posIn, blockstate, fluid);
+        return blockstate.getBlock() instanceof LiquidBlockContainer && ((LiquidBlockContainer) blockstate.getBlock()).canPlaceLiquid(player, worldIn, posIn, blockstate, fluid.defaultFluidState());
     }
 
     public static SimpleFluidContent getFluidData(ItemStack itemStack) {
@@ -319,7 +319,7 @@ public class FluidCanister extends Item implements FluidContainingItem {
     public static int getFluidColor(ItemStack itemStack) {
         SimpleFluidContent fluidData = getFluidData(itemStack);
         if (fluidData != null && !fluidData.isEmpty()) {
-            if (fluidData.getFluid().isSame(Fluids.LAVA)) //Special case lava
+            if (fluidData.getFluid() == Fluids.LAVA) //Special case lava
                 return 0xFFFF4500;
             int tint = com.direwolf20.justdirethings.compat.client.FluidModelHelper.getFluidColor(fluidData.getFluid());
             return tint | 0xFF000000;

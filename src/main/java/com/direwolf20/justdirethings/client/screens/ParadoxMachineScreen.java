@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.client.screens.basescreens.BaseMachineScreen;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ToggleButtonFactory;
@@ -15,7 +16,6 @@ import com.direwolf20.justdirethings.util.MagicHelpers;
 import com.direwolf20.justdirethings.util.MiscTools;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -82,14 +82,14 @@ public class ParadoxMachineScreen extends BaseMachineScreen<ParadoxMachineContai
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         if (baseMachineBE instanceof ParadoxMachineBE paradoxMachineBE) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED, PARADOXBAR, topSectionLeft + topSectionWidth - 18 - 5, topSectionTop + 5, 0.0F, 0.0F, 18, 72, 36, 72);
+            graphics.blit(GuiPipeline.TEXTURED, PARADOXBAR, topSectionLeft + topSectionWidth - 18 - 5, topSectionTop + 5, 0.0F, 0.0F, 18, 72, 36, 72);
             float maxEnergy = paradoxMachineBE.getMaxParadoxEnergy(), height = 70;
             if (maxEnergy > 0 && paradoxMachineBE.paradoxEnergy > 0) {
                 float remaining = (paradoxMachineBE.paradoxEnergy * height) / maxEnergy;
                 long time = System.currentTimeMillis();
                 int rgb = Color.HSBtoRGB((time % 10800L) / 10800.0f, 1.0f, 1.0f);
                 int rainbowArgb = 0xFF000000 | (rgb & 0x00FFFFFF);
-                graphics.blit(RenderPipelines.GUI_TEXTURED, PARADOXBAR,
+                graphics.blit(GuiPipeline.TEXTURED, PARADOXBAR,
                         topSectionLeft + topSectionWidth - 18 - 5 + 1,
                         topSectionTop + getEnergyBarOffset() + 72 - 2 - (int) remaining,
                         19.0F, 69.0F - remaining, 17, (int) remaining + 1, 17, (int) remaining + 1, 36, 72, rainbowArgb);

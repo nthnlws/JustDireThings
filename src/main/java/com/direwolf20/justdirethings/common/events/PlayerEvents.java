@@ -35,8 +35,8 @@ public class PlayerEvents {
             EnumSet<Ability> abilities = toggleableTool.getAbilities();
             for (Ability ability : abilities) {
                 if (ToggleableTool.hasUpgrade(itemStack, ability) && ability.requiresUpgrade() && itemStack.getMaxDamage() - itemStack.getDamageValue() <= 1) {
-                    ItemStack upgradeStack = new ItemStack(ability.getUpgradeItem());
-                    player.drop(upgradeStack, true);
+                    ItemStack upgradeStack = new ItemStack(ability.getUpgradeItem().get());
+                    player.drop(upgradeStack, true, net.minecraft.util.Prediction.PREDICTED);
                 }
             }
         }

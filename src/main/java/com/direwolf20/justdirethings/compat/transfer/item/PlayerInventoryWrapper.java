@@ -45,7 +45,7 @@ public class PlayerInventoryWrapper implements ResourceHandler<ItemResource> {
 
     public void placeItemBackInInventory(ItemResource resource, int amount, TransactionContext tx) {
         if (resource.isEmpty() || amount <= 0) return;
-        inventory.placeItemBackInInventory(resource.toStack(amount));
+        inventory.placeItemBackInInventory(resource.toStack(amount), net.minecraft.util.Prediction.SERVER_ONLY);
     }
 
     @Override

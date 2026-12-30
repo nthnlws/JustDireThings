@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_shovel-templateupgrade"
+        "recipes": "justdirethings:eclipsealloy_shovel-templateupgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

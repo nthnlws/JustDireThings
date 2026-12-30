@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:unstable_portal_fluid_block-fluiddrop"
+        "recipes": "justdirethings:unstable_portal_fluid_block-fluiddrop"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

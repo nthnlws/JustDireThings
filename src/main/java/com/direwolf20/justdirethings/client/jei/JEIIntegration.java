@@ -89,14 +89,14 @@ public class JEIIntegration implements IModPlugin {
 
         //Ore to Resources
         registration.addRecipes(OreToResourceCategory.TYPE,
-                List.of(new OreToResourceRecipe(JDTRegistration.RawFerricoreOre.get(), new ItemStack(JDTRegistration.RawFerricore)),
-                        new OreToResourceRecipe(JDTRegistration.RawBlazegoldOre.get(), new ItemStack(JDTRegistration.RawBlazegold)),
-                        new OreToResourceRecipe(JDTRegistration.RawCelestigemOre.get(), new ItemStack(JDTRegistration.Celestigem)),
-                        new OreToResourceRecipe(JDTRegistration.RawEclipseAlloyOre.get(), new ItemStack(JDTRegistration.RawEclipseAlloy)),
-                        new OreToResourceRecipe(JDTRegistration.RawCoal_T1.get(), new ItemStack(JDTRegistration.Coal_T1)),
-                        new OreToResourceRecipe(JDTRegistration.RawCoal_T2.get(), new ItemStack(JDTRegistration.Coal_T2)),
-                        new OreToResourceRecipe(JDTRegistration.RawCoal_T3.get(), new ItemStack(JDTRegistration.Coal_T3)),
-                        new OreToResourceRecipe(JDTRegistration.RawCoal_T4.get(), new ItemStack(JDTRegistration.Coal_T4))
+                List.of(new OreToResourceRecipe(JDTRegistration.RawFerricoreOre.get(), new ItemStack(JDTRegistration.RawFerricore.get())),
+                        new OreToResourceRecipe(JDTRegistration.RawBlazegoldOre.get(), new ItemStack(JDTRegistration.RawBlazegold.get())),
+                        new OreToResourceRecipe(JDTRegistration.RawCelestigemOre.get(), new ItemStack(JDTRegistration.Celestigem.get())),
+                        new OreToResourceRecipe(JDTRegistration.RawEclipseAlloyOre.get(), new ItemStack(JDTRegistration.RawEclipseAlloy.get())),
+                        new OreToResourceRecipe(JDTRegistration.RawCoal_T1.get(), new ItemStack(JDTRegistration.Coal_T1.get())),
+                        new OreToResourceRecipe(JDTRegistration.RawCoal_T2.get(), new ItemStack(JDTRegistration.Coal_T2.get())),
+                        new OreToResourceRecipe(JDTRegistration.RawCoal_T3.get(), new ItemStack(JDTRegistration.Coal_T3.get())),
+                        new OreToResourceRecipe(JDTRegistration.RawCoal_T4.get(), new ItemStack(JDTRegistration.Coal_T4.get()))
                 ));
 
     }

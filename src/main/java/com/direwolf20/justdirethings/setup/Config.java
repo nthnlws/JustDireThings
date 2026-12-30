@@ -136,7 +136,7 @@ public class Config {
         playerAccessorConfig();
         timeCrystalConfig();
         SERVER_CONFIG = SERVER_BUILDER.build();
-        ConfigRegistry.INSTANCE.register(JustDireThings.MODID, ModConfig.Type.SERVER, SERVER_CONFIG);
+        ConfigRegistry.INSTANCE.register(JustDireThings.MODID, ModConfig.Type.SYNCED, SERVER_CONFIG);
     }
 
     private static void overlayConfig() {

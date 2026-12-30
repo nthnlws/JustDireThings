@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_boots-templateupgrade"
+        "recipes": "justdirethings:blazegold_boots-templateupgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

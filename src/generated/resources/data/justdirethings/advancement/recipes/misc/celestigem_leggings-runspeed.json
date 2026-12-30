@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_leggings-runspeed"
+        "recipes": "justdirethings:celestigem_leggings-runspeed"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

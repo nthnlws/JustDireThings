@@ -48,9 +48,9 @@ public class PortalProjectileRender extends EntityRenderer<PortalProjectile, Por
         poseStack.pushPose();
         float f2 = state.ageTicks;
         poseStack.translate(0.0D, 0.15F, 0.0D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(Mth.sin(f2 * 0.1F) * 180.0F));
-        poseStack.mulPose(Axis.XP.rotationDegrees(Mth.cos(f2 * 0.1F) * 180.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(Mth.sin(f2 * 0.15F) * 360.0F));
+        poseStack.rotate(Axis.YP.rotationDegrees(Mth.sin(f2 * 0.1F) * 180.0F));
+        poseStack.rotate(Axis.XP.rotationDegrees(Mth.cos(f2 * 0.1F) * 180.0F));
+        poseStack.rotate(Axis.ZP.rotationDegrees(Mth.sin(f2 * 0.15F) * 360.0F));
         poseStack.scale(0.5f, 0.5f, 0.5f);
 
         this.model.setupAnim(state);
@@ -58,7 +58,7 @@ public class PortalProjectileRender extends EntityRenderer<PortalProjectile, Por
                 this.model, state, poseStack,
                 RenderTypes.entityTranslucent(TEXTURE),
                 state.lightCoords, OverlayTexture.NO_OVERLAY,
-                state.outlineColor, null);
+                -1, null, state.outlineColor);
 
         poseStack.popPose();
         super.submit(state, poseStack, submitNodeCollector, camera);

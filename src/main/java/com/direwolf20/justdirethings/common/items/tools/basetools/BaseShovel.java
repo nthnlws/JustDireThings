@@ -32,12 +32,12 @@ import java.util.stream.Collectors;
 
 import static com.direwolf20.justdirethings.util.TooltipHelpers.*;
 
-public class BaseShovel extends ShovelItem implements ToggleableTool, LeftClickableTool {
+public class BaseShovel extends Item implements ToggleableTool, LeftClickableTool {
     protected final EnumSet<Ability> abilities = EnumSet.noneOf(Ability.class);
     protected final Map<Ability, AbilityParams> abilityParams = new EnumMap<>(Ability.class);
 
     public BaseShovel(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Properties pProperties) {
-        super(material, attackDamageBaseline, attackSpeedBaseline, pProperties);
+        super(pProperties.shovel(material, attackDamageBaseline, attackSpeedBaseline));
     }
 
     @Override

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_axe-dropteleport"
+        "recipes": "justdirethings:eclipsealloy_axe-dropteleport"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

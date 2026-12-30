@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.items.interfaces;
 
+import com.direwolf20.justdirethings.compat.common.EntityLookup;
 import com.direwolf20.justdirethings.client.renderactions.ThingFinder;
 import com.direwolf20.justdirethings.common.blockentities.EclipseGateBE;
 import com.direwolf20.justdirethings.common.entities.DecoyEntity;
@@ -237,7 +238,7 @@ public class AbilityMethods {
                 player.teleportTo(shiftPosition.x, shiftPosition.y, shiftPosition.z);
             }
             player.setDeltaMovement(Vec3.ZERO);
-            player.hurtMarked = true;
+            player.syncVelocity = true;
             player.resetFallDistance();
             PacketDistributor.sendToPlayer((ServerPlayer) player, new ClientSoundPayload(SoundEvents.PLAYER_TELEPORT.location(), 1f, 1f));
             level.playSound(player, BlockPos.containing(shiftPosition), SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS, 1F, 1.0F);
@@ -291,7 +292,7 @@ public class AbilityMethods {
             // Set the player's motion based on the look direction and burst strength
             player.setDeltaMovement(lookDirection.x * burstStrength, lookDirection.y * burstStrength, lookDirection.z * burstStrength);
             serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(player));
-            //player.hurtMarked = true; //This tells the server to move the client
+            //player.syncVelocity = true; //This tells the server to move the client
             player.resetFallDistance();
             // Optionally, you could add some effects or sounds here
             damageTool(itemStack, player, Ability.AIRBURST, multiplier);
@@ -550,7 +551,7 @@ public class AbilityMethods {
 
             if (entity instanceof Mob mob) {
                 if (!itemStack.has(ENTITIYTYPE.get())) return false;
-                EntityType<?> newType = EntityType.byString(itemStack.get(ENTITIYTYPE.get())).orElse(null);
+                EntityType<?> newType = EntityLookup.byString(itemStack.get(ENTITIYTYPE.get())).orElse(null);
                 if (newType == null) return false;
 
                 // Spawn new mob at the same location
@@ -619,7 +620,7 @@ public class AbilityMethods {
                 if (distance != 0) {
                     dx /= distance;
                     dz /= distance;
-                    mob.knockback(strength, -dx, -dz);
+                    mob.knockback(strength, -dx, -dz, player.damageSources().playerAttack(player), 0.0F);
                 }
             }
             Helpers.playSoundToAll(player, SoundEvents.MACE_SMASH_GROUND, .5F, 1.0F);
@@ -656,7 +657,7 @@ public class AbilityMethods {
         if (itemStack.getItem() instanceof ToggleableTool toggleableTool && toggleableTool.canUseAbilityAndDurability(itemStack, Ability.DEBUFFREMOVER)) {
             AbilityParams abilityParams = toggleableTool.getAbilityParams(Ability.DEBUFFREMOVER);
             ToggleableTool.addCooldown(itemStack, Ability.DEBUFFREMOVER, abilityParams.cooldown, false);
-            Helpers.playSoundToAll(player, SoundEvents.WANDERING_TRADER_DRINK_MILK, 1.0F, 1.0F);
+            Helpers.playSoundToAll(player, SoundEvents.WANDERING_TRADER_DRINK_MILK.value(), 1.0F, 1.0F);
             List<Holder<MobEffect>> negativeEffects = new ArrayList<>();
             for (Holder<MobEffect> mobEffect : player.getActiveEffectsMap().keySet()) {
                 if (mobEffect.value().getCategory() == MobEffectCategory.HARMFUL)

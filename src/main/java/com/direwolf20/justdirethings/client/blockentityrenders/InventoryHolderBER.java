@@ -112,7 +112,7 @@ public class InventoryHolderBER extends AreaAffectingBER<InventoryHolderBE, Inve
         poseStack.translate(0.5, 1.0, 0.5);
         poseStack.scale(0.5F, 0.5F, 0.5F);
         float rotation = (System.currentTimeMillis() % 7200L) / 20.0F;
-        poseStack.mulPose(Axis.YP.rotationDegrees(rotation));
+        poseStack.rotate(Axis.YP.rotationDegrees(rotation));
         this.dispatcher.submit(state.mockPlayerState, camera, 0.0, 0.0, 0.0, poseStack, submitNodeCollector);
         poseStack.popPose();
     }

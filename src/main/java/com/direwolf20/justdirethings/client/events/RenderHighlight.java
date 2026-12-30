@@ -4,7 +4,7 @@ import com.direwolf20.justdirethings.common.items.interfaces.ToggleableTool;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -21,7 +21,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class RenderHighlight {
-    public static void renderExtraOutlines(PoseStack poseStack, MultiBufferSource bufferSource, Vec3 cameraPos, BlockPos targetPos) {
+    public static void renderExtraOutlines(PoseStack poseStack, SubmitNodeCollector collector, Vec3 cameraPos, BlockPos targetPos) {
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         if (player == null) return;
@@ -35,15 +35,15 @@ public class RenderHighlight {
         extras.remove(targetPos);
         if (extras.isEmpty()) return;
 
-        VertexConsumer buffer = bufferSource.getBuffer(RenderTypes.lines());
         for (BlockPos blockPos : extras) {
             BlockState state = level.getBlockState(blockPos);
-            renderHitOutline(poseStack, buffer, player, cameraPos.x(), cameraPos.y(), cameraPos.z(), level, blockPos, state);
+            collector.submitCustomGeometry(poseStack, RenderTypes.lines(), (pose, buffer) ->
+                    renderHitOutline(pose, buffer, player, cameraPos.x(), cameraPos.y(), cameraPos.z(), level, blockPos, state));
         }
     }
 
     private static void renderHitOutline(
-            PoseStack pPoseStack,
+            PoseStack.Pose posestack$pose,
             VertexConsumer pConsumer,
             Entity pEntity,
             double pCamX,
@@ -54,7 +54,7 @@ public class RenderHighlight {
             BlockState pState
     ) {
         renderShape(
-                pPoseStack,
+                posestack$pose,
                 pConsumer,
                 pState.getShape(level, pPos, CollisionContext.of(pEntity)),
                 (double) pPos.getX() - pCamX,
@@ -68,7 +68,7 @@ public class RenderHighlight {
     }
 
     private static void renderShape(
-            PoseStack pPoseStack,
+            PoseStack.Pose posestack$pose,
             VertexConsumer pConsumer,
             VoxelShape pShape,
             double pX,
@@ -79,7 +79,6 @@ public class RenderHighlight {
             float pBlue,
             float pAlpha
     ) {
-        PoseStack.Pose posestack$pose = pPoseStack.last();
         pShape.forAllEdges(
                 (p_234280_, p_234281_, p_234282_, p_234283_, p_234284_, p_234285_) -> {
                     float f = (float) (p_234283_ - p_234280_);

@@ -40,8 +40,8 @@ public class EventKeyInput {
 
         ItemStack portalGun = PortalGunV2.getPortalGunv2(mc.player);
         if (!portalGun.isEmpty()) {
-            if (!(mc.screen instanceof AdvPortalRadialMenu) && KeyBindings.toggleTool.consumeClick()) {
-                mc.setScreen(new AdvPortalRadialMenu(portalGun));
+            if (!(mc.gui.screen() instanceof AdvPortalRadialMenu) && KeyBindings.toggleTool.consumeClick()) {
+                mc.gui.setScreen(new AdvPortalRadialMenu(portalGun));
             }
         }
 
@@ -55,7 +55,7 @@ public class EventKeyInput {
 
     public static void onKeyPress(int key) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.screen != null)
+        if (mc.level == null || mc.player == null || mc.gui.screen() != null)
             return;
         Player player = mc.player;
         int totalSize = mc.player.getInventory().getContainerSize();
@@ -69,7 +69,7 @@ public class EventKeyInput {
 
     public static void onMousePress(int button) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null || mc.screen != null || button == 0 || button == 1)
+        if (mc.level == null || mc.player == null || mc.gui.screen() != null || button == 0 || button == 1)
             return;
         Player player = mc.player;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {

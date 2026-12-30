@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:time_crystal_9x9"
+        "recipes": "justdirethings:time_crystal_9x9"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

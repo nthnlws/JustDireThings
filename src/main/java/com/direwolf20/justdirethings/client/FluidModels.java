@@ -31,20 +31,20 @@ public final class FluidModels {
     }
 
     public static void register() {
-        registerPair(JDTRegistration.POLYMORPHIC_FLUID_SOURCE, JDTRegistration.POLYMORPHIC_FLUID_FLOWING, STILL_POLYMORPHIC, FLOW_POLYMORPHIC, () -> currentRainbowArgb(0f));
-        registerPair(JDTRegistration.PORTAL_FLUID_SOURCE, JDTRegistration.PORTAL_FLUID_FLOWING, STILL, FLOW, () -> 0xFF00DD00);
-        registerPair(JDTRegistration.UNSTABLE_PORTAL_FLUID_SOURCE, JDTRegistration.UNSTABLE_PORTAL_FLUID_FLOWING, STILL, FLOW, () -> 0xFF9400D3);
-        registerPair(JDTRegistration.TIME_FLUID_SOURCE, JDTRegistration.TIME_FLUID_FLOWING, STILL, FLOW, () -> 0x7700FF00);
-        registerPair(JDTRegistration.XP_FLUID_SOURCE, JDTRegistration.XP_FLUID_FLOWING, STILL, FLOW, () -> 0xFF32CD32);
-        registerPair(JDTRegistration.UNREFINED_T2_FLUID_SOURCE, JDTRegistration.UNREFINED_T2_FLUID_FLOWING, STILL, FLOW, () -> 0xFF8B4500);
-        registerPair(JDTRegistration.REFINED_T2_FLUID_SOURCE, JDTRegistration.REFINED_T2_FLUID_FLOWING, STILL, FLOW, () -> 0xFF8B0000);
-        registerPair(JDTRegistration.UNREFINED_T3_FLUID_SOURCE, JDTRegistration.UNREFINED_T3_FLUID_FLOWING, STILL, FLOW, () -> 0xFF64D5AD);
-        registerPair(JDTRegistration.REFINED_T3_FLUID_SOURCE, JDTRegistration.REFINED_T3_FLUID_FLOWING, STILL, FLOW, () -> 0xFF40C7C7);
-        registerPair(JDTRegistration.UNREFINED_T4_FLUID_SOURCE, JDTRegistration.UNREFINED_T4_FLUID_FLOWING, STILL, FLOW, () -> 0xFF36484A);
-        registerPair(JDTRegistration.REFINED_T4_FLUID_SOURCE, JDTRegistration.REFINED_T4_FLUID_FLOWING, STILL, FLOW, () -> 0xFF1B2027);
+        registerFluid(JDTRegistration.POLYMORPHIC_FLUID_SOURCE, STILL_POLYMORPHIC, FLOW_POLYMORPHIC, () -> currentRainbowArgb(0f));
+        registerFluid(JDTRegistration.PORTAL_FLUID_SOURCE, STILL, FLOW, () -> 0xFF00DD00);
+        registerFluid(JDTRegistration.UNSTABLE_PORTAL_FLUID_SOURCE, STILL, FLOW, () -> 0xFF9400D3);
+        registerFluid(JDTRegistration.TIME_FLUID_SOURCE, STILL, FLOW, () -> 0x7700FF00);
+        registerFluid(JDTRegistration.XP_FLUID_SOURCE, STILL, FLOW, () -> 0xFF32CD32);
+        registerFluid(JDTRegistration.UNREFINED_T2_FLUID_SOURCE, STILL, FLOW, () -> 0xFF8B4500);
+        registerFluid(JDTRegistration.REFINED_T2_FLUID_SOURCE, STILL, FLOW, () -> 0xFF8B0000);
+        registerFluid(JDTRegistration.UNREFINED_T3_FLUID_SOURCE, STILL, FLOW, () -> 0xFF64D5AD);
+        registerFluid(JDTRegistration.REFINED_T3_FLUID_SOURCE, STILL, FLOW, () -> 0xFF40C7C7);
+        registerFluid(JDTRegistration.UNREFINED_T4_FLUID_SOURCE, STILL, FLOW, () -> 0xFF36484A);
+        registerFluid(JDTRegistration.REFINED_T4_FLUID_SOURCE, STILL, FLOW, () -> 0xFF1B2027);
     }
 
-    private static void registerPair(Supplier<? extends Fluid> still, Supplier<? extends Fluid> flowing, Material stillMat, Material flowMat, IntSupplier colorSupplier) {
+    private static void registerFluid(Supplier<? extends Fluid> still, Material stillMat, Material flowMat, IntSupplier colorSupplier) {
         BlockTintSource tint = new BlockTintSource() {
             @Override
             public int color(BlockState state) {
@@ -58,9 +58,7 @@ public final class FluidModels {
         };
         FluidModel.Unbaked model = new FluidModel.Unbaked(stillMat, flowMat, OVERLAY, tint);
         FluidRenderingRegistry.register(still.get(), model);
-        FluidRenderingRegistry.register(flowing.get(), model);
         FluidModelHelper.registerColor(still.get(), colorSupplier);
-        FluidModelHelper.registerColor(flowing.get(), colorSupplier);
     }
 
     public static int currentRainbowArgb(float partialTicks) {

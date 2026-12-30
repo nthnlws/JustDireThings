@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:bow_eclipsealloy-lingering"
+        "recipes": "justdirethings:bow_eclipsealloy-lingering"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

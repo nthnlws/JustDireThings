@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.items;
 
+import com.direwolf20.justdirethings.compat.common.EntityLookup;
 import com.direwolf20.justdirethings.common.items.interfaces.*;
 import com.direwolf20.justdirethings.setup.Config;
 import com.direwolf20.justdirethings.util.MagicHelpers;
@@ -123,7 +124,7 @@ public class PolymorphicWandV2 extends BaseToggleableTool implements LeftClickab
         buffer.add(Component.translatable("justdirethings.polymorphicfluidamt", MagicHelpers.formatted(fluidHandler.getAmountAsInt(0)), MagicHelpers.formatted(fluidHandler.getCapacityAsInt(0, fluidHandler.getResource(0)))).withStyle(ChatFormatting.GREEN));
 
         if (stack.has(ENTITIYTYPE.get())) {
-            EntityType<?> newType = EntityType.byString(stack.get(ENTITIYTYPE.get())).orElse(null);
+            EntityType<?> newType = EntityLookup.byString(stack.get(ENTITIYTYPE.get())).orElse(null);
             if (newType != null) {
                 buffer.add(Component.translatable("justdirethings.polymorphset", newType.getDescription())
                         .withStyle(ChatFormatting.AQUA));

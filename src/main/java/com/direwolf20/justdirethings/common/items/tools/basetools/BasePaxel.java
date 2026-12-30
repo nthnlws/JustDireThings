@@ -1,6 +1,6 @@
 package com.direwolf20.justdirethings.common.items.tools.basetools;
 
-import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -106,12 +106,12 @@ public class BasePaxel extends BasePickaxe {
         }
         BlockState scraped = com.direwolf20.justdirethings.compat.common.ToolModifiedStateHelper.getToolModifiedState(oldState, context, ItemAbilities.AXE_SCRAPE, false);
         if (scraped != null) {
-            spawnSoundAndParticle(level, pos, player, oldState, SoundEvents.AXE_SCRAPE, 3005);
+            spawnSoundAndParticle(level, pos, player, oldState, SoundEvents.AXE_SCRAPE.value(), 3005);
             return Optional.of(scraped);
         }
         BlockState waxOff = com.direwolf20.justdirethings.compat.common.ToolModifiedStateHelper.getToolModifiedState(oldState, context, ItemAbilities.AXE_WAX_OFF, false);
         if (waxOff != null) {
-            spawnSoundAndParticle(level, pos, player, oldState, SoundEvents.AXE_WAX_OFF, 3004);
+            spawnSoundAndParticle(level, pos, player, oldState, SoundEvents.AXE_WAX_OFF.value(), 3004);
             return Optional.of(waxOff);
         }
         return Optional.empty();

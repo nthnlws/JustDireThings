@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_shovel-templateupgrade"
+        "recipes": "justdirethings:blazegold_shovel-templateupgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

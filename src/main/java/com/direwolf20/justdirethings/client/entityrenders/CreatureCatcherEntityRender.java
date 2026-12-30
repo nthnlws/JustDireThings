@@ -92,7 +92,7 @@ public class CreatureCatcherEntityRender extends ThrownItemRenderer<CreatureCatc
         s.tickCount = entity.tickCount;
         s.partialTick = partialTicks;
 
-        var camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+        var camera = Minecraft.getInstance().gameRenderer.mainCamera();
         if (camera != null && camera.entity() != null) {
             s.cameraDistSqr = camera.entity().distanceToSqr(entity);
         } else {
@@ -148,9 +148,9 @@ public class CreatureCatcherEntityRender extends ThrownItemRenderer<CreatureCatc
         if (s.tickCount < 2 && s.cameraDistSqr < 12.25) return;
 
         poseStack.pushPose();
-        poseStack.mulPose(camera.orientation);
+        poseStack.rotate(camera.orientation);
         float multiplier = (10f * s.shrinkingTime) % 360f;
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F + multiplier));
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F + multiplier));
         ItemStackRenderState itemToRender = s.showEmptyCatcherItem ? s.emptyCatcherItem : s.item;
         itemToRender.submit(poseStack, submitNodeCollector, s.lightCoords, OverlayTexture.NO_OVERLAY, s.outlineColor);
         poseStack.popPose();
@@ -186,7 +186,7 @@ public class CreatureCatcherEntityRender extends ThrownItemRenderer<CreatureCatc
         float mobScale = mob.state.scale;
         poseStack.scale(mobScale, mobScale, mobScale);
         if (!mob.state.hasPose(Pose.SLEEPING)) {
-            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - mob.state.bodyRot));
+            poseStack.rotate(Axis.YP.rotationDegrees(180.0F - mob.state.bodyRot));
         }
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         poseStack.translate(0.0F, -1.501F, 0.0F);
@@ -195,7 +195,7 @@ public class CreatureCatcherEntityRender extends ThrownItemRenderer<CreatureCatc
         int overlayCoords = LivingEntityRenderer.getOverlayCoords(mob.state, 0.0F);
 
         submitNodeCollector.submitModel(mob.model, mob.state, poseStack, renderType,
-                s.lightCoords, overlayCoords, -1, null, 0, null);
+                s.lightCoords, overlayCoords, -1, null, 0);
 
         // Layers (e.g. sheep wool, armor, eyes) need their own submit pass after the base model.
         if (!mob.renderer.layers.isEmpty()) {

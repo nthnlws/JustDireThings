@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:eclipsealloy_ingot_smelted"
+        "recipes": "minecraft:eclipsealloy_ingot_smelted"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

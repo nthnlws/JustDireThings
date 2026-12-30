@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_helmet-waterbreathing"
+        "recipes": "justdirethings:eclipsealloy_helmet-waterbreathing"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

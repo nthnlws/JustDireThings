@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_axe-dropteleport"
+        "recipes": "justdirethings:celestigem_axe-dropteleport"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.direwolf20.justdirethings.client.screens.basescreens.BaseMachineScreen;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ToggleButtonFactory;
 import com.direwolf20.justdirethings.client.screens.widgets.GrayscaleButton;
@@ -9,7 +10,6 @@ import com.direwolf20.justdirethings.common.containers.BlockBreakerT2Container;
 import com.direwolf20.justdirethings.common.network.data.BreakerPayload;
 import com.direwolf20.justdirethings.common.network.data.DirectionSettingPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -50,7 +50,7 @@ public class BlockBreakerT2Screen extends BaseMachineScreen<BlockBreakerT2Contai
     protected void drawMachineSlot(GuiGraphicsExtractor graphics, Slot slot) {
         ItemStack itemStack = slot.getItem();
         if (itemStack.isEmpty())
-            graphics.blit(RenderPipelines.GUI_TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 18.0F, 0.0F, 18, 18, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, JUSTSLOT, leftPos + slot.x - 1, topPos + slot.y - 1, 18.0F, 0.0F, 18, 18, 256, 256);
         else
             super.drawMachineSlot(graphics, slot);
     }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_debuffremover"
+        "recipes": "justdirethings:upgrade_debuffremover"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

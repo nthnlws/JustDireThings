@@ -44,7 +44,7 @@ public class ToolSettingContainer extends BaseContainer {
 
         for (int k = 0; k < 4; ++k) {
             final EquipmentSlot equipmentslot = SLOT_IDS[k];
-            Slot armorSlot = new Slot(playerInventory, 39 - k, 44 + k * 18, 66) {
+            Slot armorSlot = new Slot(playerInventory, 39 - k, 44 + k * 18, 66, Slot.Section.EQUIPMENT) {
                 @Override
                 public void setByPlayer(ItemStack p_270969_, ItemStack p_299918_) {
                     onEquipItem(playerEntity, equipmentslot, p_270969_, p_299918_);
@@ -70,7 +70,7 @@ public class ToolSettingContainer extends BaseContainer {
             this.addSlot(armorSlot);
         }
 
-        Slot shieldSlot = new Slot(playerInventory, 40, 44 + 4 * 18, 66) {
+        Slot shieldSlot = new Slot(playerInventory, 40, 44 + 4 * 18, 66, Slot.Section.EQUIPMENT) {
             @Override
             public void setByPlayer(ItemStack p_270479_, ItemStack p_299920_) {
                 onEquipItem(playerEntity, EquipmentSlot.OFFHAND, p_270479_, p_299920_);

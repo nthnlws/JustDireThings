@@ -25,7 +25,7 @@ public class FuelCanisterContainer extends BaseContainer {
     public FuelCanisterContainer(int windowId, Inventory playerInventory, Player player, ItemStack fuelCanister) {
         super(JDTRegistration.FuelCanister_Container.get(), windowId);
         playerEntity = player;
-        this.handler = new FuelCanisterHandler(SLOTS, fuelCanister, player.level().fuelValues());
+        this.handler = new FuelCanisterHandler(SLOTS, fuelCanister, player.level());
         this.fuelCanisterItemstack = fuelCanister;
         if (handler != null)
             addSlotRange(handler, handler::set, 0, 80, 35, 1, 18);

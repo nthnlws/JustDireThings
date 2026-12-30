@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:ferricore_wrench"
+        "recipes": "justdirethings:ferricore_wrench"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

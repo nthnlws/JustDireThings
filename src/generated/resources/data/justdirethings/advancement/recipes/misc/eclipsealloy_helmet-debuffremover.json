@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_helmet-debuffremover"
+        "recipes": "justdirethings:eclipsealloy_helmet-debuffremover"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

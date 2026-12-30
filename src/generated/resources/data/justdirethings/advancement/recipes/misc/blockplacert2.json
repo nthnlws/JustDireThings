@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blockplacert2"
+        "recipes": "justdirethings:blockplacert2"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -24,3 +24,4 @@ accessible	field	net/minecraft/client/gui/screens/Screen	renderables	Ljava/util/
 accessible	field	net/minecraft/client/KeyMapping	key	Lcom/mojang/blaze3d/platform/InputConstants$Key;
 accessible	field	net/minecraft/world/level/Level	random	Lnet/minecraft/util/RandomSource;
 accessible	method	net/minecraft/world/level/block/Block	popExperience	(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;I)V
+accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	quads	Lnet/minecraft/client/resources/model/geometry/ItemQuads;

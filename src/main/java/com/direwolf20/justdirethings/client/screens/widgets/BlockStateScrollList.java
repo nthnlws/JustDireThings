@@ -87,9 +87,9 @@ public class BlockStateScrollList extends ObjectSelectionList<BlockStateScrollLi
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         renderContentBackground(graphics);
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTicks);
+        super.extractWidgetRenderState(graphics);
     }
 
     protected void renderContentBackground(GuiGraphicsExtractor graphics) {
@@ -120,7 +120,7 @@ public class BlockStateScrollList extends ObjectSelectionList<BlockStateScrollLi
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float partialTick) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             Component name = Component.literal(stripControlCodes(property.getName()));
             Component value = Component.literal(stripControlCodes(isAny ? "ANY" : this.currentValue.toString()));
             Font font = this.parent.getFontRenderer();

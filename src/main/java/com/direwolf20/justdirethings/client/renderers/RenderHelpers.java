@@ -2,8 +2,7 @@ package com.direwolf20.justdirethings.client.renderers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -16,6 +15,7 @@ import net.minecraft.world.phys.AABB;
 import org.joml.Matrix4f;
 
 import java.awt.*;
+import java.util.function.Function;
 
 public class RenderHelpers {
     public static final Identifier DUMMY_TEXTURE = Identifier.fromNamespaceAndPath("neoforge", "white");
@@ -24,7 +24,7 @@ public class RenderHelpers {
     private static float dummyV0 = 0F;
     private static float dummyV1 = 1F;
 
-    public static void renderLines(PoseStack matrix, BlockPos startPos, BlockPos endPos, Color color, MultiBufferSource buffer) {
+    public static void renderLines(PoseStack matrix, BlockPos startPos, BlockPos endPos, Color color, Function<RenderType, VertexConsumer> buffer) {
         //We want to draw from the starting position to the (ending position)+1
         int x = Math.min(startPos.getX(), endPos.getX()), y = Math.min(startPos.getY(), endPos.getY()), z = Math.min(startPos.getZ(), endPos.getZ());
 
@@ -32,7 +32,7 @@ public class RenderHelpers {
         int dy = (startPos.getY() > endPos.getY()) ? startPos.getY() + 1 : endPos.getY() + 1;
         int dz = (startPos.getZ() > endPos.getZ()) ? startPos.getZ() + 1 : endPos.getZ() + 1;
 
-        VertexConsumer builder = buffer.getBuffer(OurRenderTypes.lines());
+        VertexConsumer builder = buffer.apply(OurRenderTypes.lines());
 
         matrix.pushPose();
         Matrix4f matrix4f = matrix.last().pose();
@@ -68,7 +68,7 @@ public class RenderHelpers {
         matrix.popPose();
     }
 
-    public static void renderLines(PoseStack matrix, AABB aabb, Color color, MultiBufferSource buffer) {
+    public static void renderLines(PoseStack matrix, AABB aabb, Color color, Function<RenderType, VertexConsumer> buffer) {
         //We want to draw from the starting position to the (ending position)+1
         float x = (float) aabb.minX;
         float y = (float) aabb.minY;
@@ -77,7 +77,7 @@ public class RenderHelpers {
         float dy = (float) aabb.maxY;
         float dz = (float) aabb.maxZ;
 
-        VertexConsumer builder = buffer.getBuffer(OurRenderTypes.lines());
+        VertexConsumer builder = buffer.apply(OurRenderTypes.lines());
 
         matrix.pushPose();
         Matrix4f matrix4f = matrix.last().pose();
@@ -113,53 +113,7 @@ public class RenderHelpers {
         matrix.popPose();
     }
 
-    public static void renderLines(PoseStack matrix, BlockPos startPos, BlockPos endPos, Color color) {
-        //We want to draw from the starting position to the (ending position)+1
-        int x = Math.min(startPos.getX(), endPos.getX()), y = Math.min(startPos.getY(), endPos.getY()), z = Math.min(startPos.getZ(), endPos.getZ());
-
-        int dx = (startPos.getX() > endPos.getX()) ? startPos.getX() + 1 : endPos.getX() + 1;
-        int dy = (startPos.getY() > endPos.getY()) ? startPos.getY() + 1 : endPos.getY() + 1;
-        int dz = (startPos.getZ() > endPos.getZ()) ? startPos.getZ() + 1 : endPos.getZ() + 1;
-
-        MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer builder = buffer.getBuffer(OurRenderTypes.lines());
-
-        matrix.pushPose();
-        Matrix4f matrix4f = matrix.last().pose();
-        PoseStack.Pose matrix3f = matrix.last();
-        int colorRGB = color.getRGB();
-        final float lineWidth = 2.0F;
-
-        builder.addVertex(matrix4f, x, y, z).setColor(colorRGB).setNormal(matrix3f, 1.0F, 0.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, y, z).setColor(colorRGB).setNormal(matrix3f, 1.0F, 0.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, y, z).setColor(colorRGB).setNormal(matrix3f, 0.0F, 1.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, dy, z).setColor(colorRGB).setNormal(matrix3f, 0.0F, 1.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, y, z).setColor(colorRGB).setNormal(matrix3f, 0.0F, 0.0F, 1.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, y, dz).setColor(colorRGB).setNormal(matrix3f, 0.0F, 0.0F, 1.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, y, z).setColor(colorRGB).setNormal(matrix3f, 0.0F, 1.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, dy, z).setColor(colorRGB).setNormal(matrix3f, 0.0F, 1.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, dy, z).setColor(colorRGB).setNormal(matrix3f, -1.0F, 0.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, dy, z).setColor(colorRGB).setNormal(matrix3f, -1.0F, 0.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, dy, z).setColor(colorRGB).setNormal(matrix3f, 0.0F, 0.0F, 1.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, dy, dz).setColor(colorRGB).setNormal(matrix3f, 0.0F, 0.0F, 1.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, dy, dz).setColor(colorRGB).setNormal(matrix3f, 0.0F, -1.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, y, dz).setColor(colorRGB).setNormal(matrix3f, 0.0F, -1.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, y, dz).setColor(colorRGB).setNormal(matrix3f, 1.0F, 0.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, y, dz).setColor(colorRGB).setNormal(matrix3f, 1.0F, 0.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, y, dz).setColor(colorRGB).setNormal(matrix3f, 0.0F, 0.0F, -1.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, y, z).setColor(colorRGB).setNormal(matrix3f, 0.0F, 0.0F, -1.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, x, dy, dz).setColor(colorRGB).setNormal(matrix3f, 1.0F, 0.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, dy, dz).setColor(colorRGB).setNormal(matrix3f, 1.0F, 0.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, y, dz).setColor(colorRGB).setNormal(matrix3f, 0.0F, 1.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, dy, dz).setColor(colorRGB).setNormal(matrix3f, 0.0F, 1.0F, 0.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, dy, z).setColor(colorRGB).setNormal(matrix3f, 0.0F, 0.0F, 1.0F).setLineWidth(lineWidth);
-        builder.addVertex(matrix4f, dx, dy, dz).setColor(colorRGB).setNormal(matrix3f, 0.0F, 0.0F, 1.0F).setLineWidth(lineWidth);
-
-        buffer.endBatch(OurRenderTypes.lines()); // @mcp: draw = finish
-        matrix.popPose();
-    }
-
-    public static void renderBoxSolid(PoseStack pose, Matrix4f matrix, MultiBufferSource buffer, BlockPos pos, float r, float g, float b, float alpha) {
+    public static void renderBoxSolid(PoseStack pose, Matrix4f matrix, Function<RenderType, VertexConsumer> buffer, BlockPos pos, float r, float g, float b, float alpha) {
         double x = pos.getX() - 0.001;
         double y = pos.getY() - 0.001;
         double z = pos.getZ() - 0.001;
@@ -170,7 +124,7 @@ public class RenderHelpers {
         renderBoxSolid(pose.last(), matrix, buffer, x, y, z, xEnd, yEnd, zEnd, r, g, b, alpha);
     }
 
-    public static void renderFaceSolid(PoseStack pose, Matrix4f matrix, MultiBufferSource buffer, BlockPos pos, Direction direction, float r, float g, float b, float alpha) {
+    public static void renderFaceSolid(PoseStack pose, Matrix4f matrix, Function<RenderType, VertexConsumer> buffer, BlockPos pos, Direction direction, float r, float g, float b, float alpha) {
         double x = pos.getX() - 0.001;
         double y = pos.getY() - 0.001;
         double z = pos.getZ() - 0.001;
@@ -206,7 +160,7 @@ public class RenderHelpers {
         }
     }
 
-    public static void renderBoxSolid(PoseStack pose, Matrix4f matrix, MultiBufferSource buffer, AABB aabb, float r, float g, float b, float alpha) {
+    public static void renderBoxSolid(PoseStack pose, Matrix4f matrix, Function<RenderType, VertexConsumer> buffer, AABB aabb, float r, float g, float b, float alpha) {
         float minX = (float) aabb.minX;
         float minY = (float) aabb.minY;
         float minZ = (float) aabb.minZ;
@@ -217,7 +171,7 @@ public class RenderHelpers {
         renderBoxSolid(pose.last(), matrix, buffer, minX, minY, minZ, maxX, maxY, maxZ, r, g, b, alpha);
     }
 
-    public static void renderBoxSolidOpaque(PoseStack pose, Matrix4f matrix, MultiBufferSource buffer, AABB aabb, float r, float g, float b, float alpha) {
+    public static void renderBoxSolidOpaque(PoseStack pose, Matrix4f matrix, Function<RenderType, VertexConsumer> buffer, AABB aabb, float r, float g, float b, float alpha) {
         float minX = (float) aabb.minX;
         float minY = (float) aabb.minY;
         float minZ = (float) aabb.minZ;
@@ -229,8 +183,8 @@ public class RenderHelpers {
     }
 
     //This one does not block water
-    public static void renderBoxSolid(PoseStack.Pose pose, Matrix4f matrix, MultiBufferSource buffer, double x, double y, double z, double xEnd, double yEnd, double zEnd, float red, float green, float blue, float alpha) {
-        VertexConsumer builder = buffer.getBuffer(OurRenderTypes.TRANSPARENT_BOX);
+    public static void renderBoxSolid(PoseStack.Pose pose, Matrix4f matrix, Function<RenderType, VertexConsumer> buffer, double x, double y, double z, double xEnd, double yEnd, double zEnd, float red, float green, float blue, float alpha) {
+        VertexConsumer builder = buffer.apply(OurRenderTypes.TRANSPARENT_BOX);
 
         //careful: mc want's it's vertices to be defined CCW - if you do it the other way around weird cullling issues will arise
         //CCW herby counts as if you were looking at it from the outside
@@ -279,8 +233,8 @@ public class RenderHelpers {
     }
 
     //This one blocks water
-    public static void renderBoxSolidOpaque(PoseStack.Pose pose, Matrix4f matrix, MultiBufferSource buffer, double x, double y, double z, double xEnd, double yEnd, double zEnd, float red, float green, float blue, float alpha) {
-        VertexConsumer builder = buffer.getBuffer(net.minecraft.client.renderer.rendertype.RenderTypes.debugQuads());
+    public static void renderBoxSolidOpaque(PoseStack.Pose pose, Matrix4f matrix, Function<RenderType, VertexConsumer> buffer, double x, double y, double z, double xEnd, double yEnd, double zEnd, float red, float green, float blue, float alpha) {
+        VertexConsumer builder = buffer.apply(net.minecraft.client.renderer.rendertype.RenderTypes.debugQuads());
 
         //careful: mc want's it's vertices to be defined CCW - if you do it the other way around weird cullling issues will arise
         //CCW herby counts as if you were looking at it from the outside
@@ -336,8 +290,8 @@ public class RenderHelpers {
         dummyV1 = sprite.getV1();
     }
 
-    public static void renderSphere(PoseStack poseStack, MultiBufferSource bufferSource, Color color, float radius, int light) {
-        VertexConsumer builder = bufferSource.getBuffer(OurRenderTypes.TRIANGLE_STRIP);
+    public static void renderSphere(PoseStack poseStack, Function<RenderType, VertexConsumer> bufferSource, Color color, float radius, int light) {
+        VertexConsumer builder = bufferSource.apply(OurRenderTypes.TRIANGLE_STRIP);
         Matrix4f matrix = poseStack.last().pose();
         PoseStack.Pose matrixPose = poseStack.last();
 
@@ -388,8 +342,8 @@ public class RenderHelpers {
         }
     }
 
-    public static void renderVortex(PoseStack poseStack, MultiBufferSource bufferSource, int light, Color color, float maxRadius, int segments, int layers, int tickCount, float thickness, float heightFactor) {
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(OurRenderTypes.LINES);
+    public static void renderVortex(PoseStack poseStack, Function<RenderType, VertexConsumer> bufferSource, int light, Color color, float maxRadius, int segments, int layers, int tickCount, float thickness, float heightFactor) {
+        VertexConsumer vertexConsumer = bufferSource.apply(OurRenderTypes.LINES);
         Matrix4f matrix = poseStack.last().pose();
         PoseStack.Pose pose = poseStack.last();
 

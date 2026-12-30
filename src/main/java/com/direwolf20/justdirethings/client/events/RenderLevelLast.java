@@ -10,13 +10,12 @@ import com.direwolf20.justdirethings.compat.client.RenderLevelStageEvent;
 import com.direwolf20.justdirethings.util.NBTHelpers;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
 
 import java.awt.*;
 
@@ -55,8 +54,7 @@ public class RenderLevelLast {
 
     public static void renderSelectedBlock(RenderLevelStageEvent event, BlockPos pos, Direction direction) {
         final Minecraft mc = Minecraft.getInstance();
-        MultiBufferSource.BufferSource buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-        Vec3 view = mc.gameRenderer.getMainCamera().position();
+        Vec3 view = mc.gameRenderer.mainCamera().position();
 
         PoseStack matrix = event.getPoseStack();
         matrix.pushPose();
@@ -67,13 +65,23 @@ public class RenderLevelLast {
         matrix.translate(-0.005f, -0.005f, -0.005f);
         matrix.scale(1.01f, 1.01f, 1.01f);
 
-        Matrix4f positionMatrix = matrix.last().pose();
-        RenderHelpers.renderBoxSolid(matrix, positionMatrix, buffer, BlockPos.ZERO, 0, 1, 0, 0.25f);
-        RenderHelpers.renderFaceSolid(matrix, positionMatrix, buffer, BlockPos.ZERO, direction, 0, 0, 1, 0.25f);
-        RenderHelpers.renderLines(matrix, BlockPos.ZERO, BlockPos.ZERO, Color.WHITE, buffer);
+        // Geometry is submitted per render type and drawn later with the captured pose
+        SubmitNodeCollector collector = event.getSubmitNodeCollector();
+        collector.submitCustomGeometry(matrix, OurRenderTypes.TRANSPARENT_BOX, (pose, buffer) -> {
+            PoseStack local = copyOf(pose);
+            RenderHelpers.renderBoxSolid(local, local.last().pose(), type -> buffer, BlockPos.ZERO, 0, 1, 0, 0.25f);
+            RenderHelpers.renderFaceSolid(local, local.last().pose(), type -> buffer, BlockPos.ZERO, direction, 0, 0, 1, 0.25f);
+        });
+        collector.submitCustomGeometry(matrix, OurRenderTypes.lines(), (pose, buffer) ->
+                RenderHelpers.renderLines(copyOf(pose), BlockPos.ZERO, BlockPos.ZERO, Color.WHITE, type -> buffer));
         matrix.popPose();
 
         matrix.popPose();
-        buffer.endBatch(OurRenderTypes.TRANSPARENT_BOX);
+    }
+
+    private static PoseStack copyOf(PoseStack.Pose pose) {
+        PoseStack stack = new PoseStack();
+        stack.last().set(pose);
+        return stack;
     }
 }

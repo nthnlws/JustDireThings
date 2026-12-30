@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:coal_t1_9x9"
+        "recipes": "justdirethings:coal_t1_9x9"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

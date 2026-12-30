@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.items.tools.basetools;
 
+import net.minecraft.world.phys.Vec3;
 import com.direwolf20.justdirethings.common.items.interfaces.*;
 import com.direwolf20.justdirethings.setup.Config;
 import com.direwolf20.justdirethings.util.MiningCollect;
@@ -34,12 +35,12 @@ import java.util.stream.Collectors;
 
 import static com.direwolf20.justdirethings.util.TooltipHelpers.*;
 
-public class BaseHoe extends HoeItem implements ToggleableTool, LeftClickableTool {
+public class BaseHoe extends Item implements ToggleableTool, LeftClickableTool {
     protected final EnumSet<Ability> abilities = EnumSet.noneOf(Ability.class);
     protected final Map<Ability, AbilityParams> abilityParams = new EnumMap<>(Ability.class);
 
     public BaseHoe(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Properties pProperties) {
-        super(material, attackDamageBaseline, attackSpeedBaseline, pProperties);
+        super(pProperties.hoe(material, attackDamageBaseline, attackSpeedBaseline));
     }
 
     @Override
@@ -53,7 +54,7 @@ public class BaseHoe extends HoeItem implements ToggleableTool, LeftClickableToo
             List<BlockPos> affectedBlocks = MiningCollect.collect(player, pContext.getClickedPos(), ToggleableTool.getTargetLookDirection(player), player.level(), ToggleableTool.getToolValue(useStack, Ability.HAMMER.getName()), MiningCollect.SizeMode.AUTO, useStack);
             for (BlockPos blockPos : affectedBlocks) {
                 BlockState oldState = level.getBlockState(blockPos);
-                UseOnContext useOnContext = new UseOnContext(pContext.getLevel(), player, pContext.getHand(), useStack, new BlockHitResult(blockPos.getCenter(), pContext.getClickedFace(), blockPos, pContext.isInside()));
+                UseOnContext useOnContext = new UseOnContext(pContext.getLevel(), player, pContext.getHand(), useStack, new BlockHitResult(Vec3.atCenterOf(blockPos), pContext.getClickedFace(), blockPos, pContext.isInside()));
                 super.useOn(useOnContext);
                 bindSoil(useOnContext);
                 if (!level.isClientSide())

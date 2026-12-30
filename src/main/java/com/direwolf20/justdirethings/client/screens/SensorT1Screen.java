@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.direwolf20.justdirethings.client.screens.basescreens.BaseMachineScreen;
 import com.direwolf20.justdirethings.client.screens.basescreens.SensorScreenInterface;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ToggleButtonFactory;
@@ -15,7 +16,6 @@ import com.direwolf20.justdirethings.util.MiscTools;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
@@ -79,10 +79,10 @@ public class SensorT1Screen extends BaseMachineScreen<SensorT1Container> impleme
     }
 
     @Override
-    protected boolean hasClickedOutside(double mouseX, double mouseY, int guiLeftIn, int guiTopIn) {
+    protected boolean hasClickedOutside(double mouseX, double mouseY) {
         if (showBlockStates && MiscTools.inBounds(topSectionLeft - 101, topSectionTop, 100, topSectionHeight, mouseX, mouseY))
             return false;
-        return super.hasClickedOutside(mouseX, mouseY, guiLeftIn, guiTopIn);
+        return super.hasClickedOutside(mouseX, mouseY);
     }
 
     @Override
@@ -149,7 +149,7 @@ public class SensorT1Screen extends BaseMachineScreen<SensorT1Container> impleme
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         validateItemStackCache();
         if (showBlockStates) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SOCIALBACKGROUND, topSectionLeft - 100, topSectionTop, 100, topSectionHeight);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SOCIALBACKGROUND, topSectionLeft - 100, topSectionTop, 100, topSectionHeight);
             if (blockStateSlot != -1 && !filterStack(blockStateSlot).equals(scrollPanel.getStateStack()))
                 refreshStateWindow();
         }

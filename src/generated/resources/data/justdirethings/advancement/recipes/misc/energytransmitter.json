@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:energytransmitter"
+        "recipes": "justdirethings:energytransmitter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

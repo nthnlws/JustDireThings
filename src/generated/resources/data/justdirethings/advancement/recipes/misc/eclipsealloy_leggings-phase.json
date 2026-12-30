@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_leggings-phase"
+        "recipes": "justdirethings:eclipsealloy_leggings-phase"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

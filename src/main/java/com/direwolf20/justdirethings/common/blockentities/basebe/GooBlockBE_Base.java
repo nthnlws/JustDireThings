@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.blockentities.basebe;
 
+import net.minecraft.core.HolderGetter;
 import com.direwolf20.justdirethings.client.particles.gooexplodeparticle.GooExplodeParticleData;
 import com.direwolf20.justdirethings.datagen.recipes.GooSpreadRecipe;
 import com.direwolf20.justdirethings.setup.Config;
@@ -150,7 +151,7 @@ public class GooBlockBE_Base extends BlockEntity {
             level.setBlockAndUpdate(getBlockPos().relative(direction), output);
         updateSideCounter(direction, -1);
         sidedDurations.put(direction, -1);
-        level.playSound(null, getBlockPos(), SoundEvents.SCULK_BLOCK_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, getBlockPos(), SoundEvents.SCULK.breakSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
         killGoo();
     }
 
@@ -254,7 +255,7 @@ public class GooBlockBE_Base extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return saveCustomOnly(provider);
     }
 

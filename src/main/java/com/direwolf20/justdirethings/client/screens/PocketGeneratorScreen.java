@@ -1,5 +1,8 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import com.direwolf20.justdirethings.compat.common.FuelHelper;
+import net.minecraft.client.gui.GuiPipeline;
+import com.direwolf20.justdirethings.compat.client.LegacyContainerScreen;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.common.blocks.resources.CoalBlock_T1;
 import com.direwolf20.justdirethings.common.containers.PocketGeneratorContainer;
@@ -14,14 +17,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.entity.FuelValues;
 import com.direwolf20.justdirethings.compat.capabilities.Capabilities;
 import com.direwolf20.justdirethings.compat.transfer.access.ItemAccess;
 import com.direwolf20.justdirethings.compat.transfer.energy.EnergyHandler;
@@ -29,7 +30,7 @@ import com.direwolf20.justdirethings.compat.transfer.energy.EnergyHandler;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PocketGeneratorScreen extends AbstractContainerScreen<PocketGeneratorContainer> {
+public class PocketGeneratorScreen extends LegacyContainerScreen<PocketGeneratorContainer> {
     private final Identifier GUI = Identifier.fromNamespaceAndPath(JustDireThings.MODID, "textures/gui/pocketgenerator.png");
 
     protected final PocketGeneratorContainer container;
@@ -72,8 +73,7 @@ public class PocketGeneratorScreen extends AbstractContainerScreen<PocketGenerat
     protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (this.menu.getCarried().isEmpty() && this.hoveredSlot != null && this.hoveredSlot.hasItem()) {
             ItemStack fuelStack = this.hoveredSlot.getItem();
-            FuelValues fuelValues = minecraft != null && minecraft.level != null ? minecraft.level.fuelValues() : null;
-            int burnTime = fuelValues != null ? fuelValues.burnDuration(fuelStack) : 0;
+            int burnTime = FuelHelper.burnTime(minecraft.level, fuelStack);
             if (burnTime > 0) {
                 int fuelBurnMultiplier = 1;
                 if (fuelStack.getItem() instanceof Coal_T1 direCoal) {
@@ -107,7 +107,7 @@ public class PocketGeneratorScreen extends AbstractContainerScreen<PocketGenerat
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
         int relX = (this.width - this.imageWidth) / 2;
         int relY = (this.height - this.imageHeight) / 2;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, relX, relY, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, GUI, relX, relY, 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
 
         this.pocketGenerator = container.playerEntity.getMainHandItem();
         if (pocketGenerator.isEmpty() || !(pocketGenerator.getItem() instanceof PocketGenerator))
@@ -120,14 +120,14 @@ public class PocketGeneratorScreen extends AbstractContainerScreen<PocketGenerat
         int maxHeight = 13;
         if (maxBurn > 0) {
             int remaining = (counter * maxHeight) / maxBurn;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, leftPos + 80, topPos + 17 + 13 - remaining, 176.0F, 13.0F - remaining, 14, remaining + 1, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, GUI, leftPos + 80, topPos + 17 + 13 - remaining, 176.0F, 13.0F - remaining, 14, remaining + 1, 256, 256);
         }
 
         int maxEnergy = energyStorage.getCapacityAsInt();
         int height = 70;
         if (maxEnergy > 0) {
             int remaining = (energyStorage.getAmountAsInt() * height) / maxEnergy;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, GUI, leftPos + 8, topPos + 78 - remaining, 176.0F, 84.0F - remaining, 16, remaining + 1, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, GUI, leftPos + 8, topPos + 78 - remaining, 176.0F, 84.0F - remaining, 16, remaining + 1, 256, 256);
         }
     }
 

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_chestplate-extinguish"
+        "recipes": "justdirethings:celestigem_chestplate-extinguish"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -29,7 +29,7 @@ import static net.minecraft.world.level.block.CactusBlock.AGE;
 
 public class GooSoilBase extends FarmlandBlock {
     public GooSoilBase(Properties properties) {
-        super(properties);
+        super(Blocks.DIRT, properties);
     }
 
     @Override
@@ -124,7 +124,7 @@ public class GooSoilBase extends FarmlandBlock {
                 BlockState fruitState = pLevel.getBlockState(testPos);
                 if (fruitState.is(attachedStemBlock.fruit)) {
                     BlockEntity blockEntity = pLevel.getBlockEntity(cropPos);
-                    drops.addAll(Block.getDrops(fruitState, pLevel, testPos, blockEntity));
+                    drops.addAll(Block.getDrops(fruitState, pLevel, testPos, blockEntity, null, ItemStack.EMPTY));
                     pLevel.destroyBlock(testPos, false);
                 }
             }
@@ -146,7 +146,7 @@ public class GooSoilBase extends FarmlandBlock {
             for (int i = posToCheck.size() - 1; i >= 0; i--) {
                 BlockPos clearPos = posToCheck.get(i);
                 BlockEntity blockEntity = pLevel.getBlockEntity(clearPos);
-                drops.addAll(Block.getDrops(pLevel.getBlockState(clearPos), pLevel, clearPos, blockEntity));
+                drops.addAll(Block.getDrops(pLevel.getBlockState(clearPos), pLevel, clearPos, blockEntity, null, ItemStack.EMPTY));
                 pLevel.destroyBlock(clearPos, false);
             }
         }
@@ -157,7 +157,7 @@ public class GooSoilBase extends FarmlandBlock {
         List<ItemStack> drops = new ArrayList<>();
         if (crop.getBlock() instanceof VegetationBlock) {
             BlockEntity blockEntity = pLevel.getBlockEntity(cropPos);
-            List<ItemStack> potentialDrops = Block.getDrops(crop, pLevel, cropPos, blockEntity);
+            List<ItemStack> potentialDrops = Block.getDrops(crop, pLevel, cropPos, blockEntity, null, ItemStack.EMPTY);
             if (potentialDrops.isEmpty())
                 return drops;
             if (potentialDrops.size() > 1 || potentialDrops.get(0).getCount() > 1) {
@@ -178,7 +178,7 @@ public class GooSoilBase extends FarmlandBlock {
             if (cropBlock.isMaxAge(crop)) {
                 BlockState placeState = Blocks.AIR.defaultBlockState();
                 BlockEntity blockEntity = pLevel.getBlockEntity(cropPos);
-                drops.addAll(Block.getDrops(crop, pLevel, cropPos, blockEntity));
+                drops.addAll(Block.getDrops(crop, pLevel, cropPos, blockEntity, null, ItemStack.EMPTY));
                 for (ItemStack drop : drops) {
                     if (drop.getItem() instanceof BlockItem blockItem) {
                         placeState = blockItem.getBlock().defaultBlockState();
@@ -192,7 +192,7 @@ public class GooSoilBase extends FarmlandBlock {
         } else if (crop.is(Blocks.NETHER_WART) && crop.getValue(NetherWartBlock.AGE) == NetherWartBlock.MAX_AGE) {
             BlockState placeState = Blocks.AIR.defaultBlockState();
             BlockEntity blockEntity = pLevel.getBlockEntity(cropPos);
-            drops.addAll(Block.getDrops(crop, pLevel, cropPos, blockEntity));
+            drops.addAll(Block.getDrops(crop, pLevel, cropPos, blockEntity, null, ItemStack.EMPTY));
             for (ItemStack drop : drops) {
                 if (drop.getItem() instanceof BlockItem blockItem) {
                     placeState = blockItem.getBlock().defaultBlockState();
@@ -214,7 +214,7 @@ public class GooSoilBase extends FarmlandBlock {
             for (int i = posToCheck.size() - 1; i >= 0; i--) {
                 BlockPos clearPos = posToCheck.get(i);
                 BlockEntity blockEntity = pLevel.getBlockEntity(clearPos);
-                drops.addAll(Block.getDrops(pLevel.getBlockState(clearPos), pLevel, clearPos, blockEntity));
+                drops.addAll(Block.getDrops(pLevel.getBlockState(clearPos), pLevel, clearPos, blockEntity, null, ItemStack.EMPTY));
                 pLevel.destroyBlock(clearPos, false);
             }
         }*/

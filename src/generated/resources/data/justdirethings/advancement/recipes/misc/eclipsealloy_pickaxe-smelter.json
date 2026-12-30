@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_pickaxe-smelter"
+        "recipes": "justdirethings:eclipsealloy_pickaxe-smelter"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

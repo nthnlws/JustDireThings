@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_sword-smoker"
+        "recipes": "justdirethings:celestigem_sword-smoker"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_shovel-smelter"
+        "recipes": "justdirethings:eclipsealloy_shovel-smelter"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

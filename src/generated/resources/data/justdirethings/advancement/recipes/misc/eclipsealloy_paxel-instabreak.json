@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_paxel-instabreak"
+        "recipes": "justdirethings:eclipsealloy_paxel-instabreak"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

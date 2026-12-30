@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_pickaxe-oreminer"
+        "recipes": "justdirethings:celestigem_pickaxe-oreminer"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

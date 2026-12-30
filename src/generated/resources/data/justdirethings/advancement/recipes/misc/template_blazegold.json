@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:template_blazegold"
+        "recipes": "justdirethings:template_blazegold"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_boots-negatefalldamage"
+        "recipes": "justdirethings:eclipsealloy_boots-negatefalldamage"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

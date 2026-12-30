@@ -541,7 +541,7 @@ public interface ToggleableTool extends ToggleableItem {
                         }
                         if (!bindingSuccess) {
                             pContext.getPlayer().sendOverlayMessage(Component.translatable("justdirethings.bindfailed").withStyle(ChatFormatting.RED));
-                            Helpers.playSoundToAll(player, SoundEvents.ANVIL_BREAK, 1.0F, 1.0F);
+                            Helpers.playSoundToAll(player, SoundEvents.ANVIL.breakSound().orElseThrow().value(), 1.0F, 1.0F);
                         }
                     }
                 }

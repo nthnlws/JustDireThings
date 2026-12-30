@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:ferricore_boots-stepheight"
+        "recipes": "justdirethings:ferricore_boots-stepheight"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

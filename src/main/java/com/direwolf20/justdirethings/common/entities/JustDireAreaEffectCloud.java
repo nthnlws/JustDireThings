@@ -69,7 +69,7 @@ public class JustDireAreaEffectCloud extends Entity implements TraceableEntity {
 
     public void setRadius(float radius) {
         if (!this.level().isClientSide()) {
-            this.getEntityData().set(DATA_RADIUS, Mth.clamp(radius, 0.0F, 32.0F));
+            this.getEntityData().set(DATA_RADIUS, Math.clamp(radius, 0.0F, 32.0F));
         }
     }
 
@@ -231,15 +231,15 @@ public class JustDireAreaEffectCloud extends Entity implements TraceableEntity {
                                     this.victims.put(livingentity, this.tickCount + this.reapplicationDelay);
                                     boolean affectedAnything = false;
                                     for (MobEffectInstance mobeffectinstance : list) {
-                                        if (mobeffectinstance.getEffect().value().getCategory() == MobEffectCategory.HARMFUL && getOwner() != null && livingentity.is(getOwner()))
+                                        if (mobeffectinstance.getEffect().value().getCategory() == MobEffectCategory.HARMFUL && getOwner() != null && livingentity == getOwner())
                                             continue;
-                                        if (mobeffectinstance.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL && getOwner() != null && !livingentity.is(getOwner()))
+                                        if (mobeffectinstance.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL && getOwner() != null && livingentity != getOwner())
                                             continue;
-                                        if (mobeffectinstance.getEffect().value().isInstantenous()) {
+                                        if (mobeffectinstance.getEffect().value().isInstantaneous()) {
                                             if (this.level() instanceof ServerLevel sl)
                                                 mobeffectinstance.getEffect()
                                                         .value()
-                                                        .applyInstantenousEffect(sl, this, this.getOwner(), livingentity, mobeffectinstance.getAmplifier(), 0.5);
+                                                        .applyInstantaneousEffect(sl, this, this.getOwner(), livingentity, mobeffectinstance.getAmplifier(), 0.5);
                                         } else {
                                             livingentity.addEffect(new MobEffectInstance(mobeffectinstance), this);
                                         }
@@ -366,7 +366,7 @@ public class JustDireAreaEffectCloud extends Entity implements TraceableEntity {
 
     @Override
     public PushReaction getPistonPushReaction() {
-        return PushReaction.IGNORE;
+        return PushReaction.IGNORE_ENTITY;
     }
 
     @Override

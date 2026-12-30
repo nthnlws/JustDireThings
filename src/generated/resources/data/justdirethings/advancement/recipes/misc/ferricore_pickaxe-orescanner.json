@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:ferricore_pickaxe-orescanner"
+        "recipes": "justdirethings:ferricore_pickaxe-orescanner"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

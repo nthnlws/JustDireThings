@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_lavaimmunity"
+        "recipes": "justdirethings:upgrade_lavaimmunity"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

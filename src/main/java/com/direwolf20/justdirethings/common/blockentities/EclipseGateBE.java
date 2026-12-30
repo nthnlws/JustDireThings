@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.common.blockentities;
 
+import net.minecraft.core.HolderGetter;
 import com.direwolf20.justdirethings.setup.JDTRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -52,7 +53,7 @@ public class EclipseGateBE extends BlockEntity {
             return;
         }
         if (!realBlock.canSurvive(level, getBlockPos())) {
-            List<ItemStack> drops = Block.getDrops(realBlock, (ServerLevel) level, getBlockPos(), null);
+            List<ItemStack> drops = Block.getDrops(realBlock, (ServerLevel) level, getBlockPos(), null, null, ItemStack.EMPTY);
             for (ItemStack returnedItem : drops) {
                 ItemEntity itementity = new ItemEntity(level, getBlockPos().getX(), getBlockPos().getY(), getBlockPos().getZ(), returnedItem);
                 itementity.setPickUpDelay(40);
@@ -98,7 +99,7 @@ public class EclipseGateBE extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         return saveCustomOnly(provider);
     }
 

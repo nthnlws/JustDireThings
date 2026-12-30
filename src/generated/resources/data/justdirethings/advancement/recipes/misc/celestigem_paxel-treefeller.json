@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_paxel-treefeller"
+        "recipes": "justdirethings:celestigem_paxel-treefeller"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

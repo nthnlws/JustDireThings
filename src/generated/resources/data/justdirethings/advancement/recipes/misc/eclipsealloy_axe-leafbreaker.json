@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_axe-leafbreaker"
+        "recipes": "justdirethings:eclipsealloy_axe-leafbreaker"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

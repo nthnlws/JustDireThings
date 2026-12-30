@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.util;
 
+import net.minecraft.world.phys.Vec3;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.common.items.tools.basetools.BaseHoe;
 import net.minecraft.core.BlockPos;
@@ -96,7 +97,7 @@ public class MiningCollect {
         if (level.getBlockEntity(pos) != null)
             return false;
         if (tool.getItem() instanceof BaseHoe && player instanceof Player player1) {
-            UseOnContext useOnContext = new UseOnContext(level, player1, InteractionHand.MAIN_HAND, tool, new BlockHitResult(pos.getCenter(), side, pos, false));
+            UseOnContext useOnContext = new UseOnContext(level, player1, InteractionHand.MAIN_HAND, tool, new BlockHitResult(Vec3.atCenterOf(pos), side, pos, false));
             BlockState toolModifiedState = com.direwolf20.justdirethings.compat.common.ToolModifiedStateHelper.getToolModifiedState(level.getBlockState(pos), useOnContext, com.direwolf20.justdirethings.compat.common.ItemAbilities.HOE_TILL, true);
             if (toolModifiedState != null)
                 return true;

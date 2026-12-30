@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:pocket_generator"
+        "recipes": "justdirethings:pocket_generator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:ferricore_shovel-skysweeper"
+        "recipes": "justdirethings:ferricore_shovel-skysweeper"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

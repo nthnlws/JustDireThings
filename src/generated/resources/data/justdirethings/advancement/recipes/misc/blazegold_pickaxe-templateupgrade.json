@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:blazegold_pickaxe-templateupgrade"
+        "recipes": "justdirethings:blazegold_pickaxe-templateupgrade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

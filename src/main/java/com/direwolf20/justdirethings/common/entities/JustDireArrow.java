@@ -592,13 +592,13 @@ public class JustDireArrow extends AbstractArrow {
 
                         for (MobEffectInstance mobeffectinstance : p_330815_) {
                             Holder<MobEffect> holder = mobeffectinstance.getEffect();
-                            if (holder.value().getCategory() == MobEffectCategory.HARMFUL && getOwner() != null && livingentity.is(getOwner()))
+                            if (holder.value().getCategory() == MobEffectCategory.HARMFUL && getOwner() != null && livingentity == getOwner())
                                 continue;
-                            if (holder.value().getCategory() == MobEffectCategory.BENEFICIAL && getOwner() != null && !livingentity.is(getOwner()))
+                            if (holder.value().getCategory() == MobEffectCategory.BENEFICIAL && getOwner() != null && livingentity != getOwner())
                                 continue;
-                            if (holder.value().isInstantenous()) {
+                            if (holder.value().isInstantaneous()) {
                                 if (this.level() instanceof ServerLevel serverLevel)
-                                    holder.value().applyInstantenousEffect(serverLevel, this, this.getOwner(), livingentity, mobeffectinstance.getAmplifier(), d1);
+                                    holder.value().applyInstantaneousEffect(serverLevel, this, this.getOwner(), livingentity, mobeffectinstance.getAmplifier(), d1);
                             } else {
                                 int i = mobeffectinstance.mapDuration(p_267930_ -> (int) (d1 * (double) p_267930_ + 0.5));
                                 MobEffectInstance mobeffectinstance1 = new MobEffectInstance(
@@ -638,9 +638,9 @@ public class JustDireArrow extends AbstractArrow {
         PotionContents potioncontents = this.getPotionContents();
         if (potioncontents.potion().isPresent()) {
             for (MobEffectInstance mobeffectinstance : potioncontents.potion().get().value().getEffects()) {
-                if (mobeffectinstance.getEffect().value().getCategory() == MobEffectCategory.HARMFUL && getOwner() != null && living.is(getOwner()))
+                if (mobeffectinstance.getEffect().value().getCategory() == MobEffectCategory.HARMFUL && getOwner() != null && living == getOwner())
                     continue;
-                if (mobeffectinstance.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL && getOwner() != null && !living.is(getOwner()))
+                if (mobeffectinstance.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL && getOwner() != null && living != getOwner())
                     continue;
                 living.addEffect(
                         new MobEffectInstance(

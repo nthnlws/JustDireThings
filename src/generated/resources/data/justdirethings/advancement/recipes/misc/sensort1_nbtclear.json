@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:sensort1_nbtclear"
+        "recipes": "justdirethings:sensort1_nbtclear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

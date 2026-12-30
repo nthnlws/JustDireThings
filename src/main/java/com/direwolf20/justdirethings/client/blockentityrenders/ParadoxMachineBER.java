@@ -93,7 +93,7 @@ public class ParadoxMachineBER extends AreaAffectingBER<ParadoxMachineBE, Parado
         Map<Vec3, LivingEntity> rawEntities;
 
         if (state.isRunning) {
-            float alpha = Mth.clamp(0.05f + (blockEntity.timeRunning / (float) blockEntity.getRunTime()) * 0.95f, 0.05f, 1.0f);
+            float alpha = Math.clamp(0.05f + (blockEntity.timeRunning / (float) blockEntity.getRunTime()) * 0.95f, 0.05f, 1.0f);
             state.runningAlpha = alpha;
             state.runningIntAlpha = (int) (alpha * 255);
             blocks = blockEntity.restoringBlocks;
@@ -260,7 +260,7 @@ public class ParadoxMachineBER extends AreaAffectingBER<ParadoxMachineBE, Parado
             float scale = mob.state.scale;
             poseStack.scale(scale, scale, scale);
             if (!mob.state.hasPose(Pose.SLEEPING)) {
-                poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - mob.state.bodyRot));
+                poseStack.rotate(Axis.YP.rotationDegrees(180.0F - mob.state.bodyRot));
             }
             poseStack.scale(-1.0F, -1.0F, 1.0F);
             poseStack.translate(0.0F, -1.501F, 0.0F);
@@ -269,7 +269,7 @@ public class ParadoxMachineBER extends AreaAffectingBER<ParadoxMachineBE, Parado
             int overlayCoords = LivingEntityRenderer.getOverlayCoords(mob.state, 0.0F);
 
             collector.submitModel(mob.model, mob.state, poseStack, renderType,
-                    mob.state.lightCoords, overlayCoords, tintedColor, null, 0, null);
+                    mob.state.lightCoords, overlayCoords, tintedColor, null, 0);
 
             // Intentionally skipping RenderLayer submission (wool, armor, eyes, etc.) — layers submit
             // their own models with their own colors and ignore our alpha, so they'd appear fully opaque

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_boots-stepheight"
+        "recipes": "justdirethings:eclipsealloy_boots-stepheight"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

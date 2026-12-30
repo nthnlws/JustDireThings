@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_blank"
+        "recipes": "justdirethings:upgrade_blank"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

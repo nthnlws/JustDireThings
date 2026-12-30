@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_runspeed"
+        "recipes": "justdirethings:upgrade_runspeed"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

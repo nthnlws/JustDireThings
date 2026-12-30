@@ -5,6 +5,6 @@ import net.minecraft.world.item.ItemStack;
 
 public class ModScreens {
     public static void openMachineSettingsCopierScreen(ItemStack itemstack) {
-        Minecraft.getInstance().setScreen(new MachineSettingsCopierScreen(itemstack));
+        Minecraft.getInstance().gui.setScreen(new MachineSettingsCopierScreen(itemstack));
     }
 }

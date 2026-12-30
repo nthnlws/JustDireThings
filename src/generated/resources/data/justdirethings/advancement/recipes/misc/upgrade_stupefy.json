@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_stupefy"
+        "recipes": "justdirethings:upgrade_stupefy"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

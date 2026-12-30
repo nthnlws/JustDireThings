@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:upgrade_phase"
+        "recipes": "justdirethings:upgrade_phase"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

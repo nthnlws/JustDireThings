@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:ferricore_chestplate"
+        "recipes": "justdirethings:ferricore_chestplate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

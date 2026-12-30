@@ -1,5 +1,6 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import net.minecraft.client.gui.GuiPipeline;
 import com.direwolf20.justdirethings.client.screens.basescreens.BaseMachineScreen;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ToggleButtonFactory;
 import com.direwolf20.justdirethings.client.screens.widgets.GrayscaleButton;
@@ -12,7 +13,6 @@ import com.direwolf20.justdirethings.common.network.data.InventoryHolderSettings
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -110,16 +110,19 @@ public class InventoryHolderScreen extends BaseMachineScreen<InventoryHolderCont
     }
 
     @Override
-    protected void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
+    protected boolean replaceSlot(GuiGraphicsExtractor graphics, Slot slot) {
         if (slot instanceof InventoryHolderSlot && slot.getItem().isEmpty() && !ghostStack(slot.getContainerSlot()).isEmpty()) {
             ItemStack showStack = ghostStack(slot.getContainerSlot());
             graphics.fakeItem(showStack, slot.x, slot.y);
             graphics.itemDecorations(Minecraft.getInstance().font, showStack, slot.x, slot.y);
             graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, GHOST_OVERLAY_ARGB);
-        } else {
-            super.extractSlot(graphics, slot, mouseX, mouseY);
+            return true;
         }
+        return false;
+    }
 
+    @Override
+    protected void decorateSlot(GuiGraphicsExtractor graphics, Slot slot) {
         if (slot.getContainerSlot() == renderedSlot && slot instanceof InventoryHolderSlot) {
             graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 1, SELECTED_BORDER_ARGB);
             graphics.fill(slot.x, slot.y + 15, slot.x + 16, slot.y + 16, SELECTED_BORDER_ARGB);
@@ -147,7 +150,7 @@ public class InventoryHolderScreen extends BaseMachineScreen<InventoryHolderCont
 
     @Override
     public void renderInventorySection(GuiGraphicsExtractor graphics, int relX, int relY) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SOCIALBACKGROUND, relX, relY + 83 - 8, this.imageWidth, this.imageHeight - 55);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SOCIALBACKGROUND, relX, relY + 83 - 8, this.imageWidth, this.imageHeight - 55);
     }
 
     @Override
@@ -157,12 +160,12 @@ public class InventoryHolderScreen extends BaseMachineScreen<InventoryHolderCont
                 if (hoveredSlot.getContainerSlot() >= 27 && hoveredSlot.getContainerSlot() <= 35) {
                     renderedSlot = hoveredSlot.getContainerSlot();
                     saveSettings();
-                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
                     return true;
                 }
             } else {
                 ClientPacketDistributor.sendToServer(new InventoryHolderSaveSlotPayload(hoveredSlot.getContainerSlot()));
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F));
                 return true;
             }
         }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_sword-glowing"
+        "recipes": "justdirethings:eclipsealloy_sword-glowing"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

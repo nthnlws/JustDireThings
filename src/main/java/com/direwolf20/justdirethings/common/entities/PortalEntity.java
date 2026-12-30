@@ -420,13 +420,13 @@ public class PortalEntity extends Entity {
                 double offset = entityHeightFraction * linkedPortal.getBoundingBox().getXsize();
                 double buffer = entityBB.getXsize() / 2 + Shapes.EPSILON;
                 // Don't collide in wall next to top/bottom of floor/ceiling portal
-                offset = Mth.clamp(offset, buffer, linkedPortal.getBoundingBox().getXsize() - buffer);
+                offset = Math.clamp(offset, buffer, linkedPortal.getBoundingBox().getXsize() - buffer);
                 teleportTo = new Vec3(linkedPortal.getBoundingBox().minX + offset, linkedPortal.getY(), linkedPortal.getZ());
             } else {
                 double offset = entityHeightFraction * linkedPortal.getBoundingBox().getZsize();
                 double buffer = entityBB.getZsize() / 2 + Shapes.EPSILON;
                 // Don't collide in wall next to top/bottom of floor/ceiling portal
-                offset = Mth.clamp(offset, buffer, linkedPortal.getBoundingBox().getZsize() - buffer);
+                offset = Math.clamp(offset, buffer, linkedPortal.getBoundingBox().getZsize() - buffer);
                 teleportTo = new Vec3(linkedPortal.getX(), linkedPortal.getY(), linkedPortal.getBoundingBox().minZ + offset);
             }
         } else {

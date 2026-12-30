@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:celestigem_boots-groundstomp"
+        "recipes": "justdirethings:celestigem_boots-groundstomp"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

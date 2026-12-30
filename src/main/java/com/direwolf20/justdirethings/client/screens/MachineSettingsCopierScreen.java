@@ -1,5 +1,7 @@
 package com.direwolf20.justdirethings.client.screens;
 
+import net.minecraft.client.gui.GuiPipeline;
+import com.direwolf20.justdirethings.compat.client.LegacyScreen;
 import com.direwolf20.justdirethings.JustDireThings;
 import com.direwolf20.justdirethings.client.screens.standardbuttons.ToggleButtonFactory;
 import com.direwolf20.justdirethings.client.screens.widgets.BaseButton;
@@ -11,13 +13,12 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import com.direwolf20.justdirethings.compat.network.ClientPacketDistributor;
 
-public class MachineSettingsCopierScreen extends Screen {
+public class MachineSettingsCopierScreen extends LegacyScreen {
     private static final int TITLE_TEXT_ARGB = 0xFF404040;
 
     public static final Identifier SOCIALBACKGROUND = Identifier.fromNamespaceAndPath(JustDireThings.MODID, "background");
@@ -82,8 +83,8 @@ public class MachineSettingsCopierScreen extends Screen {
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         super.extractBackground(graphics, mouseX, mouseY, partialTicks);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SOCIALBACKGROUND, topSectionLeft, topSectionTop - 20, topSectionWidth, 20);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SOCIALBACKGROUND, topSectionLeft, topSectionTop, topSectionWidth, topSectionHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SOCIALBACKGROUND, topSectionLeft, topSectionTop - 20, topSectionWidth, 20);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SOCIALBACKGROUND, topSectionLeft, topSectionTop, topSectionWidth, topSectionHeight);
 
         Component title = copyMachineSettingsItemstack.getItem().getName(copyMachineSettingsItemstack);
         int titleX = topSectionLeft + 20 + ((topSectionWidth - 40) / 2) - this.font.width(title) / 2;

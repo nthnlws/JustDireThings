@@ -26,7 +26,7 @@ public abstract class LightTextureMixin {
         if (helmet.getItem() instanceof ToggleableTool toggleableTool && toggleableTool.canUseAbilityAndDurability(helmet, Ability.NIGHTVISION)) {
             return true; // Custom night vision effect
         }
-        if (instance.getAttributeValue(JDTRegistration.PHASE) > 0) {
+        if (instance.getAttributeValue(JDTRegistration.PHASE.getDelegate()) > 0) {
             return true; // Phase: behave like spectator for lightmap purposes
         }
 
@@ -42,7 +42,7 @@ public abstract class LightTextureMixin {
         if (helmet.getItem() instanceof ToggleableTool toggleableTool && toggleableTool.canUseAbilityAndDurability(helmet, Ability.NIGHTVISION)) {
             return 1f; // Custom night vision effect
         }
-        if (livingEntity.getAttributeValue(JDTRegistration.PHASE) > 0) {
+        if (livingEntity.getAttributeValue(JDTRegistration.PHASE.getDelegate()) > 0) {
             return 1f; // Phase: behave like spectator for lightmap purposes
         }
 

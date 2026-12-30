@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "justdirethings:eclipsealloy_shovel-hammer"
+        "recipes": "justdirethings:eclipsealloy_shovel-hammer"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

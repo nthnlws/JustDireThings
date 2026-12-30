@@ -24,7 +24,7 @@ public class AlwaysVisibleParticle extends SingleQuadParticle {
     // render through solid geometry. The `translucent` flag being false matches OPAQUE_PARTICLE,
     // which is the pipeline we derived from.
     private static final Layer ALWAYS_ON_LAYER = new Layer(false, TextureAtlas.LOCATION_PARTICLES,
-            OurRenderTypes.ALWAYS_VISIBLE_PARTICLE_PIPELINE);
+            stage -> stage == null ? OurRenderTypes.ALWAYS_VISIBLE_PARTICLE_PIPELINE : null);
 
     public AlwaysVisibleParticle(ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed, Identifier resourceLocation) {
         super(pLevel, pX, pY, pZ, resolveSprite(resourceLocation));
